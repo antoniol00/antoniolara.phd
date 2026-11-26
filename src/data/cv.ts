@@ -86,6 +86,15 @@ export const education: TimelineEntry[] = [
 
 export const researchExperience: TimelineEntry[] = [
   {
+    period: 'Current',
+    role: 'FPU Predoctoral Researcher',
+    logo: logos.uma,
+    where: 'University of Málaga — NICS Lab, Dept. of Languages and Computer Science',
+    location: 'Málaga, Spain',
+    summary:
+      'PhD research on AI for cybersecurity under a predoctoral FPU contract (Spanish Ministry of Science, Innovation and Universities).',
+  },
+  {
     period: 'Feb 2026 – Apr 2026',
     role: 'Visiting Researcher',
     logo: logos.waikato,
@@ -134,15 +143,6 @@ export const industryExperience: TimelineEntry[] = [
 
 export const awards: TimelineEntry[] = [
   {
-    period: 'Aug 2026',
-    role: 'Awarded Project — Chair of Cybersecurity, University of Málaga & Google (VirusTotal)',
-    logo: logos.google,
-    where: 'Competitive call of the UMA–Google Cybersecurity Chair',
-    location: 'Málaga, Spain',
-    summary:
-      'Project AgentAPT: an LLM agent with tool calling that interrogates Google Threat Intelligence / VirusTotal sandboxes to attribute malware samples to APT groups. Presented with the other awarded projects at the Google Safety Engineering Center (GSEC) Málaga, Sep. 2026.',
-  },
-  {
     period: 'Current',
     role: 'FPU Predoctoral Fellowship (Formación de Profesorado Universitario)',
     logo: logos.ministerio,
@@ -150,6 +150,15 @@ export const awards: TimelineEntry[] = [
     location: 'Spain',
     summary:
       'Highly competitive national doctoral contract. Host: Dept. of Languages and Computer Science, ETSI Informática, University of Málaga.',
+  },
+  {
+    period: 'Aug 2026',
+    role: 'Awarded Project — Chair of Cybersecurity, University of Málaga & Google (VirusTotal)',
+    logo: logos.google,
+    where: 'Competitive call of the UMA–Google Cybersecurity Chair',
+    location: 'Málaga, Spain',
+    summary:
+      'Project AgentAPT: an LLM agent with tool calling that interrogates Google Threat Intelligence / VirusTotal sandboxes to attribute malware samples to APT groups. Presented with the other awarded projects at the Google Safety Engineering Center (GSEC) Málaga, Sep. 2026.',
   },
   {
     period: '2022 – 2024',
