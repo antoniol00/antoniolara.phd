@@ -2,10 +2,10 @@ export const site = {
   name: 'Antonio Lara Gutiérrez',
   firstName: 'Antonio',
   lastName: 'Lara Gutiérrez',
-  title: 'PhD Candidate & FPU Predoctoral Researcher',
+  title: 'PhD Student & FPU Predoctoral Researcher',
   tagline: 'AI for Cybersecurity',
   description:
-    'PhD candidate and FPU predoctoral researcher at the University of Málaga (NICS Lab), working at the intersection of Artificial Intelligence and Cybersecurity.',
+    'PhD student and FPU predoctoral researcher at the University of Málaga (NICS Lab), working at the intersection of Artificial Intelligence and Cybersecurity.',
   email: 'alara@uma.es',
 };
 

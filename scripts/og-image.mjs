@@ -29,7 +29,7 @@ const svg = `
   <rect width="${W}" height="${H}" fill="url(#bg)"/>
   <rect width="${W}" height="${H}" fill="url(#glow)"/>
   <g fill="#a9cbef" fill-opacity="0.22" mask="url(#m)">${dots.join('')}</g>
-  <text x="80" y="170" font-family="Segoe UI" font-size="20" font-weight="700" letter-spacing="5" fill="#7fb0e3">PHD CANDIDATE · AI FOR CYBERSECURITY</text>
+  <text x="80" y="170" font-family="Segoe UI" font-size="20" font-weight="700" letter-spacing="5" fill="#7fb0e3">PHD STUDENT · AI FOR CYBERSECURITY</text>
   <text x="76" y="262" font-family="Segoe UI" font-size="78" font-weight="300" fill="#e5ebf2">Antonio</text>
   <text x="76" y="346" font-family="Segoe UI" font-size="78" font-weight="700" fill="#ffffff">Lara Gutiérrez</text>
   <rect x="80" y="382" width="90" height="4" rx="2" fill="#7fb0e3"/>

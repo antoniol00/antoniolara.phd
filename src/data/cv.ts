@@ -26,7 +26,7 @@ const logos = {
 } satisfies Record<string, Logo>;
 
 export const researchProfile =
-  'PhD candidate and FPU predoctoral researcher at the University of Málaga (NICS Lab). My research lies at the intersection of Artificial Intelligence and Cybersecurity, with emphasis on concept-drift detection and adaptation in AI-driven threat detection systems; multimodal malware classification and attribution through static, dynamic and visual feature fusion; generative models (GANs and LLMs) for adversarial robustness of intrusion detection and for adaptive cyber deception; and LLM agents for automated threat intelligence. My goal is to build robust, verifiable and maintainable AI defenses against advanced cyber threats.';
+  'PhD student and FPU predoctoral researcher at the University of Málaga (NICS Lab). My research lies at the intersection of Artificial Intelligence and Cybersecurity, with emphasis on concept-drift detection and adaptation in AI-driven threat detection systems; multimodal malware classification and attribution through static, dynamic and visual feature fusion; generative models (GANs and LLMs) for adversarial robustness of intrusion detection and for adaptive cyber deception; and LLM agents for automated threat intelligence. My goal is to build robust, verifiable and maintainable AI defenses against advanced cyber threats.';
 
 export interface TimelineEntry {
   period: string;
