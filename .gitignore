@@ -8,6 +8,15 @@ node_modules/
 # logs
 npm-debug.log*
 
+# LaTeX build files (docs/cv.tex)
+docs/*.aux
+docs/*.log
+docs/*.out
+docs/*.fls
+docs/*.fdb_latexmk
+docs/*.xdv
+docs/*.synctex.gz
+
 # environment
 .env
 .env.*

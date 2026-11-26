@@ -1,4 +1,4 @@
-// Source: docs/cv.pdf (last updated September 2026).
+// Source: docs/cv.tex (last updated November 2026).
 import type { ImageMetadata } from 'astro';
 import eoi from '../assets/logos/eoi.png';
 import etsi from '../assets/logos/etsi-informatica.png';

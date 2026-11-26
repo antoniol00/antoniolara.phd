@@ -23,7 +23,10 @@ npm run build    # static output in dist/
 - `src/data/authors.ts` — ORCID iDs of co-authors, linked from author names.
 - `src/data/gallery.ts` — gallery photos hosted on Flickr, grouped by country (from each photo's
   Flickr embed code: page URL, image URL and size). Countries without photos show a placeholder.
-- `public/cv-antonio-lara-gutierrez.pdf` — downloadable CV (source files in `docs/`).
+- `public/cv-antonio-lara-gutierrez.pdf` — downloadable CV, built from `docs/cv.tex` (XeLaTeX or
+  LuaLaTeX). Rebuild with `tectonic -X compile docs/cv.tex` (or `latexmk -xelatex`, or Overleaf with
+  the XeLaTeX compiler) and copy the PDF over both `docs/cv.pdf` and
+  `public/cv-antonio-lara-gutierrez.pdf`. When adding a publication, update it here too.
 
 ## Deployment
 
