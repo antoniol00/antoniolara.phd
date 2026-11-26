@@ -134,7 +134,7 @@ export const industryExperience: TimelineEntry[] = [
 
 export const awards: TimelineEntry[] = [
   {
-    period: 'Jul 2026',
+    period: 'Aug 2026',
     role: 'Awarded Project — Chair of Cybersecurity, University of Málaga & Google (VirusTotal)',
     logo: logos.google,
     where: 'Competitive call of the UMA–Google Cybersecurity Chair',
