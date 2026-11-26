@@ -1,30 +1,36 @@
 ---
 import Icon from './Icon.astro';
 import { nav, site } from '../data/site';
-import { url } from '../lib/url';
+import { langs, languages, localizePath, stripLang, type Lang } from '../i18n/config';
+import { ui } from '../i18n/ui';
+import { localUrl, withoutBase } from '../lib/url';
 
-const current = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isActive = (href: string) => {
-  const target = url(href).replace(/\/$/, '') || '/';
-  return current === target;
-};
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const current = withoutBase(Astro.url.pathname);
+const page = stripLang(current);
+const isActive = (href: string) => current === localizePath(href, lang);
 ---
 
 <header class="site-header" id="site-header" transition:name="site-header">
   <div class="container bar">
-    <a href={url('/')} class="brand" transition:name="brand">
+    <a href={localUrl('/', lang)} class="brand" transition:name="brand">
       {site.firstName} <strong>{site.lastName}</strong>
     </a>
 
-    <nav class="desktop-nav" aria-label="Main">
+    <nav class="desktop-nav" aria-label={t.header.main}>
       {
         nav.map((item) => (
           <a
-            href={url(item.href)}
+            href={localUrl(item.href, lang)}
             class:list={['nav-link', { active: isActive(item.href) }]}
             aria-current={isActive(item.href) ? 'page' : undefined}
           >
-            {item.label}
+            {t.nav[item.key]}
             {isActive(item.href) && <span class="indicator" transition:name="nav-indicator" />}
           </a>
         ))
@@ -32,7 +38,32 @@ const isActive = (href: string) => {
     </nav>
 
     <div class="tools">
-      <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
+      <details class="lang-menu" data-lang-menu>
+        <summary class="lang-btn" aria-label={`${t.header.language}: ${languages[lang].name}`} title={t.header.language}>
+          <Icon name="globe" size={17} />
+          <span class="code">{languages[lang].short}</span>
+          <Icon name="chevron-down" size={13} class="chev" />
+        </summary>
+        <ul class="lang-list" aria-label={t.header.language}>
+          {
+            langs.map((l) => (
+              <li>
+                <a
+                  href={localUrl(page, l)}
+                  hreflang={languages[l].tag}
+                  lang={languages[l].tag}
+                  aria-current={l === lang ? 'true' : undefined}
+                  data-lang-link
+                >
+                  <span class="name">{languages[l].name}</span>
+                  <span class="short">{languages[l].short}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+      <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label={t.header.toggleTheme}>
         <Icon name="sun" size={18} class="sun" />
         <Icon name="moon" size={18} class="moon" />
       </button>
@@ -42,7 +73,9 @@ const isActive = (href: string) => {
         data-menu-toggle
         aria-expanded="false"
         aria-controls="mobile-nav"
-        aria-label="Open menu"
+        aria-label={t.header.openMenu}
+        data-open-label={t.header.openMenu}
+        data-close-label={t.header.closeMenu}
       >
         <Icon name="menu" size={20} class="open" />
         <Icon name="close" size={20} class="shut" />
@@ -51,16 +84,16 @@ const isActive = (href: string) => {
   </div>
 
   <div class="mobile-panel" id="mobile-nav" data-menu-panel>
-    <nav class="container mobile-nav" aria-label="Main (mobile)">
+    <nav class="container mobile-nav" aria-label={t.header.mainMobile}>
       {
         nav.map((item, i) => (
           <a
-            href={url(item.href)}
+            href={localUrl(item.href, lang)}
             class:list={['m-link', { active: isActive(item.href) }]}
             aria-current={isActive(item.href) ? 'page' : undefined}
             style={`--i: ${i}`}
           >
-            {item.label}
+            {t.nav[item.key]}
           </a>
         ))
       }
@@ -109,13 +142,50 @@ const isActive = (href: string) => {
     const setOpen = (open: boolean) => {
       header.classList.toggle('menu-open', open);
       menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menuBtn.setAttribute('aria-label', (open ? menuBtn.dataset.closeLabel : menuBtn.dataset.openLabel) ?? '');
     };
     menuBtn.addEventListener('click', () => setOpen(!header.classList.contains('menu-open')));
     header.querySelectorAll('.m-link').forEach((a) => a.addEventListener('click', () => setOpen(false)));
     document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+
+    // Language menu: close it when clicking elsewhere or pressing Escape. These document
+    // listeners belong to this page's header and are removed before the next page swap.
+    langAbort?.abort();
+    langAbort = new AbortController();
+    const { signal } = langAbort;
+    const langMenu = header.querySelector<HTMLDetailsElement>('[data-lang-menu]')!;
+    document.addEventListener(
+      'click',
+      (e) => {
+        if (langMenu.open && !langMenu.contains(e.target as Node)) langMenu.open = false;
+      },
+      { signal },
+    );
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key === 'Escape' && langMenu.open) {
+          langMenu.open = false;
+          langMenu.querySelector('summary')?.focus();
+        }
+      },
+      { signal },
+    );
   }
+  let langAbort: AbortController | undefined;
   document.addEventListener('astro:page-load', initHeader);
+  document.addEventListener('astro:before-swap', () => langAbort?.abort());
+
+  // Switching language keeps the place on the page (#J4, #2026-11-paper-jnca…): ids are the
+  // same in every language. Capture phase, so it runs before the client router follows the link.
+  document.addEventListener(
+    'click',
+    (e) => {
+      const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[data-lang-link]');
+      if (a && location.hash) a.hash = location.hash;
+    },
+    true,
+  );
 </script>
 
 <style>
@@ -217,6 +287,74 @@ const isActive = (href: string) => {
   :global(:root[data-theme='dark']) .theme-toggle :global(.sun) { opacity: 0; transform: rotate(90deg) scale(0.5); }
   :global(:root[data-theme='dark']) .theme-toggle :global(.moon) { opacity: 1; transform: none; }
 
+  /* Language menu */
+  .lang-menu { position: relative; }
+  .lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    height: 2.25rem;
+    padding: 0 0.6rem;
+    border-radius: 999px;
+    list-style: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--fg-soft);
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+  }
+  .lang-btn::-webkit-details-marker { display: none; }
+  .lang-btn:hover,
+  .lang-menu[open] .lang-btn {
+    color: var(--accent);
+    background-color: var(--accent-tint);
+  }
+  .lang-btn :global(.chev) { transition: transform 0.3s var(--ease); }
+  .lang-menu[open] .lang-btn :global(.chev) { transform: rotate(180deg); }
+  .lang-list {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    right: 0;
+    z-index: 40;
+    min-width: 10rem;
+    list-style: none;
+    padding: 0.35rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background-color: var(--bg);
+    box-shadow: var(--shadow-lg);
+    animation: lang-pop 0.2s var(--ease);
+  }
+  @keyframes lang-pop {
+    from { opacity: 0; transform: translateY(-4px); }
+  }
+  .lang-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    color: var(--fg-soft);
+  }
+  .lang-list a:hover {
+    color: var(--accent);
+    background-color: var(--accent-tint);
+  }
+  .lang-list a[aria-current] {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .lang-list .short {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--fg-mute);
+  }
+
   .menu-toggle { display: none; }
   .menu-toggle :global(.shut) { opacity: 0; transform: rotate(-90deg); }
   .site-header:global(.menu-open) .menu-toggle :global(.open) { opacity: 0; transform: rotate(90deg); }
@@ -250,11 +388,11 @@ const isActive = (href: string) => {
     transition-delay: calc(var(--i) * 40ms + 80ms);
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     .desktop-nav { display: none; }
     .menu-toggle { display: grid; }
   }
-  @media (min-width: 761px) {
+  @media (min-width: 901px) {
     .mobile-panel { display: none; }
   }
 </style>

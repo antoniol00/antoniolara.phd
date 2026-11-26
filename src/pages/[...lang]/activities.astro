@@ -1,32 +1,31 @@
 ---
 import { render } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
-import ActivityCalendar from '../components/ActivityCalendar.astro';
-import {
-  categoryLabels,
-  formatRange,
-  getActivities,
-  monthKey,
-  monthLabel,
-  parseDate,
-  type ActivityEntry,
-} from '../lib/activities';
-import { url } from '../lib/url';
-import { getPublicationLabels } from '../lib/publications';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import ActivityCalendar from '../../components/ActivityCalendar.astro';
+import { langFromParam, langStaticPaths } from '../../i18n/config';
+import { longMonthYear, shortMonth } from '../../i18n/format';
+import { linkLabel, ui } from '../../i18n/ui';
+import { categories as categoryOrder, formatRange, getActivities, monthKey, parseDate, type Activity } from '../../lib/activities';
+import { localUrl } from '../../lib/url';
+import { getPublicationLabels } from '../../lib/publications';
 
-const activities = await getActivities();
+export const getStaticPaths = langStaticPaths;
+
+const lang = langFromParam(Astro.params.lang);
+const t = ui[lang];
+const activities = await getActivities(lang);
 const pubLabels = await getPublicationLabels();
 
 interface Rendered {
-  entry: ActivityEntry;
+  entry: Activity;
   Content: Awaited<ReturnType<typeof render>>['Content'];
   start: ReturnType<typeof parseDate>;
   end?: ReturnType<typeof parseDate>;
 }
 
-const categories = Object.entries(categoryLabels)
-  .map(([key, label]) => ({ key, label, count: activities.filter((a) => a.data.category === key).length }))
+const categories = categoryOrder
+  .map((key) => ({ key, label: t.activities.categories[key], count: activities.filter((a) => a.data.category === key).length }))
   .filter((c) => c.count > 0);
 
 // year → month → entries, newest first (activities are already sorted).
@@ -34,38 +33,35 @@ const years: { year: number; months: { key: string; label: string; entries: Rend
 for (const entry of activities) {
   const start = parseDate(entry.data.date);
   const end = entry.data.endDate ? parseDate(entry.data.endDate) : undefined;
-  const { Content } = await render(entry);
+  const { Content } = await render(entry.source);
   let y = years.find((g) => g.year === start.year);
   if (!y) years.push((y = { year: start.year, months: [] }));
   const key = monthKey(start);
   let m = y.months.find((g) => g.key === key);
-  if (!m) y.months.push((m = { key, label: monthLabel(start), entries: [] }));
+  if (!m) y.months.push((m = { key, label: longMonthYear(start, lang), entries: [] }));
   m.entries.push({ entry, Content, start, end });
 }
 ---
 
-<BaseLayout title="Activities" description="Talks, awards, conferences and research activity of Antonio Lara Gutiérrez.">
+<BaseLayout lang={lang} title={t.activities.title} description={t.activities.description}>
   <div class="stack">
     <header class="page-header" data-reveal>
-      <span class="eyebrow">Month by month</span>
-      <h1>Activities</h1>
-      <p>
-        Talks, awards, conferences, publications, competitions and research stays, month by month.
-        Pick a year, or use the calendar to jump to any entry.
-      </p>
+      <span class="eyebrow">{t.activities.eyebrow}</span>
+      <h1>{t.activities.title}</h1>
+      <p>{t.activities.intro}</p>
     </header>
 
     <div class="layout">
       <div class="aside-wrap">
         <div class="sticky">
-          <ActivityCalendar items={activities} />
+          <ActivityCalendar items={activities} lang={lang} />
         </div>
       </div>
 
       <div class="feed" data-activity-feed>
-        <div class="filters" role="group" aria-label="Filter by type">
+        <div class="filters" role="group" aria-label={t.activities.filter}>
           <button type="button" class="chip all" aria-pressed="true" data-filter-all>
-            All <span class="n">{activities.length}</span>
+            {t.activities.all} <span class="n">{activities.length}</span>
           </button>
           {
             categories.map((c) => (
@@ -78,7 +74,7 @@ for (const entry of activities) {
         </div>
         {
           years.length > 0 && (
-            <div class="tabs" role="tablist" aria-label="Year">
+            <div class="tabs" role="tablist" aria-label={t.activities.year}>
               {years.map((y, i) => (
                 <button
                   type="button"
@@ -109,7 +105,7 @@ for (const entry of activities) {
               hidden={i !== 0}
             >
               <h2 class="sr-only">{y.year}</h2>
-              <p class="no-results" hidden>No activities of the selected types in {y.year}.</p>
+              <p class="no-results" hidden>{t.activities.noResults(y.year)}</p>
               {y.months.map((m) => (
                 <div class="month" id={`m-${m.key}`} data-month={m.key}>
                   <h3 class="month-label" data-reveal>{m.label}</h3>
@@ -130,11 +126,11 @@ for (const entry of activities) {
                           {start.day ? (
                             <>
                               <span class="day">{start.day}</span>
-                              <span class="mon">{monthLabel(start).slice(0, 3)}</span>
+                              <span class="mon">{shortMonth(start.month, lang).replace(/\.$/, '')}</span>
                             </>
                           ) : (
                             <>
-                              <span class="day small">{monthLabel(start).slice(0, 3)}</span>
+                              <span class="day small">{shortMonth(start.month, lang).replace(/\.$/, '')}</span>
                               <span class="mon">{start.year}</span>
                             </>
                           )}
@@ -142,9 +138,9 @@ for (const entry of activities) {
                         <article class="body">
                           <div class="meta">
                             <span class="cat">
-                              {categoryLabels[entry.data.category]}
+                              {t.activities.categories[entry.data.category]}
                             </span>
-                            <time datetime={entry.data.date}>{formatRange(start, end)}</time>
+                            <time datetime={entry.data.date}>{formatRange(start, end, lang)}</time>
                             {entry.data.location && <span class="loc">· {entry.data.location}</span>}
                           </div>
                           <h4>{entry.data.title}</h4>
@@ -155,12 +151,12 @@ for (const entry of activities) {
                             <div class="links">
                               {entry.data.links.map((l) => (
                                 <a class="pill" href={l.href} target="_blank" rel="noopener">
-                                  <Icon name="external-link" size={12} /> {l.label}
+                                  <Icon name="external-link" size={12} /> {linkLabel(l.label, lang)}
                                 </a>
                               ))}
                               {entry.data.publications.map((key) => (
-                                <a class="pill" href={`${url('/publications')}#${key}`}>
-                                  <Icon name="file-text" size={12} /> Paper · {pubLabels.get(key) ?? key}
+                                <a class="pill" href={`${localUrl('/publications', lang)}#${key}`}>
+                                  <Icon name="file-text" size={12} /> {t.common.paper} · {pubLabels.get(key) ?? key}
                                 </a>
                               ))}
                             </div>
@@ -174,7 +170,7 @@ for (const entry of activities) {
             </section>
           ))
         }
-        {activities.length === 0 && <p class="muted italic">No activities yet.</p>}
+        {activities.length === 0 && <p class="muted italic">{t.activities.empty}</p>}
       </div>
     </div>
   </div>

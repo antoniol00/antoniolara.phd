@@ -31,6 +31,13 @@
   color-scheme: light;
 }
 
+/* Chinese pages: Latin text keeps the site fonts; Chinese characters use a sans-serif system
+   font (also inside the serif stack, which reads better on screen than Song/Ming faces). */
+:root:lang(zh) {
+  --font-sans: 'Source Sans 3', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+  --font-serif: 'Charis SIL', Charter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', Georgia, serif;
+}
+
 /* Dark theme: deep navy night, light-blue accents. Set via html[data-theme]. */
 :root[data-theme='dark'] {
   --bg: #0d1520;

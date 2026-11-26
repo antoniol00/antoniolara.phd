@@ -1,47 +1,42 @@
 ---
 import { Image } from 'astro:assets';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
-import PublicationList from '../components/PublicationList.astro';
-import { site, socials } from '../data/site';
-import { researchInterests } from '../data/cv';
-import { categoryLabels, formatRange, getActivities, parseDate } from '../lib/activities';
-import { getPublications } from '../lib/publications';
-import { url } from '../lib/url';
-import profile from '../assets/profile.png';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import PublicationList from '../../components/PublicationList.astro';
+import { site, socialLabel, socials } from '../../data/site';
+import { getCv } from '../../data/cv';
+import { cvFile, langFromParam, langStaticPaths } from '../../i18n/config';
+import { ui } from '../../i18n/ui';
+import { formatRange, getActivities, parseDate } from '../../lib/activities';
+import { getPublications } from '../../lib/publications';
+import { localUrl, url } from '../../lib/url';
+import profile from '../../assets/profile.png';
 
+export const getStaticPaths = langStaticPaths;
+
+const lang = langFromParam(Astro.params.lang);
+const t = ui[lang];
+const { researchInterests } = getCv(lang);
 const publications = await getPublications();
-const activities = (await getActivities()).slice(0, 4);
+const activities = (await getActivities(lang)).slice(0, 4);
 const selected = publications.filter((p) => p.data.selected);
-
+// Separator between the parts of the role and affiliation lines.
+const sep = lang === 'zh' ? ' · ' : '. ';
 ---
 
-<BaseLayout title="About">
+<BaseLayout lang={lang} title={t.home.title}>
   <div class="stack">
     <section class="hero">
       <div class="intro" data-reveal-stagger="90">
-        <span class="eyebrow">PhD Student · AI for Cybersecurity</span>
+        <span class="eyebrow">{t.site.eyebrow}</span>
         <h1>{site.firstName} <strong>{site.lastName}</strong></h1>
-        <p class="role">PhD Student &amp; FPU Predoctoral Researcher. AI for Cybersecurity</p>
+        <p class="role">{t.site.role}{sep}{t.site.tagline}</p>
         <p class="affiliation">
-          <a href="https://www.nics.uma.es/" target="_blank" rel="noopener">NICS Lab</a>. Dept. of
-          Languages and Computer Science. ETSI Informática,{' '}
-          <a href="https://www.uma.es/" target="_blank" rel="noopener">University of Málaga</a>
+          <a href="https://www.nics.uma.es/" target="_blank" rel="noopener">{t.site.lab}</a>{sep}{t.site.dept}{sep}ETSI Informática{lang === 'zh' ? sep : ', '}<a href="https://www.uma.es/" target="_blank" rel="noopener">{t.site.university}</a>
         </p>
 
         <div class="bio serif">
-          <p>
-            My research lies at the intersection of <strong>Artificial Intelligence</strong> and <strong>Cybersecurity</strong>.
-            I work on <strong>concept-drift</strong> detection and adaptation in AI-driven threat detection
-            systems, <strong>multimodal malware</strong> classification and attribution through static,
-            dynamic and visual feature fusion, <strong>generative models</strong> (GANs and LLMs) for
-            adversarial robustness of intrusion detection and adaptive cyber deception, and <strong>LLM agents</strong>{' '}
-            for automated threat intelligence.
-          </p>
-          <p>
-            My goal is to build robust, verifiable and maintainable AI defenses against advanced
-            cyber threats.
-          </p>
+          {t.home.bio.map((p) => <p set:html={p} />)}
         </div>
 
         <ul class="interests">
@@ -49,19 +44,19 @@ const selected = publications.filter((p) => p.data.selected);
         </ul>
 
         <div class="actions">
-          <a class="button" href={url('/cv-antonio-lara-gutierrez.pdf')} download>
-            <Icon name="file-down" size={16} /> Download CV
+          <a class="button" href={url(cvFile(lang))} download>
+            <Icon name="file-down" size={16} /> {t.common.downloadCv}
           </a>
-          <a class="button ghost" href={url('/publications')}>Publications</a>
+          <a class="button ghost" href={localUrl('/publications', lang)}>{t.nav.publications}</a>
         </div>
-        <ul class="socials" aria-label="Profiles and contact">
+        <ul class="socials" aria-label={t.home.profiles}>
           {
             socials.map((s) => (
               <li>
                 <a
                   href={s.href}
-                  aria-label={s.label}
-                  data-label={s.label}
+                  aria-label={socialLabel(s, t)}
+                  data-label={socialLabel(s, t)}
                   target={s.name === 'email' ? undefined : '_blank'}
                   rel="noopener noreferrer"
                 >
@@ -77,23 +72,23 @@ const selected = publications.filter((p) => p.data.selected);
         <div class="frame">
           <Image
             src={profile}
-            alt={`Portrait of ${site.name}`}
+            alt={t.home.portrait(site.name)}
             width={560}
             height={560}
             loading="eager"
           />
         </div>
         <figcaption>
-          <span>NICS Lab · ETSI Informática</span>
-          <span>University of Málaga, Spain</span>
+          <span>{t.site.lab} · ETSI Informática</span>
+          <span>{t.site.universityCountry}</span>
         </figcaption>
       </figure>
     </section>
 
     <section>
       <div class="section-head" data-reveal>
-        <h2>Activities</h2>
-        <a href={url('/activities')}>All activities →</a>
+        <h2>{t.home.activities}</h2>
+        <a href={localUrl('/activities', lang)}>{t.home.allActivities}</a>
       </div>
       <ul class="activities" data-reveal-stagger="80">
         {
@@ -103,15 +98,16 @@ const selected = publications.filter((p) => p.data.selected);
                 class="act"
                 data-cat={n.data.category}
                 data-spotlight
-                href={`${url('/activities')}#${n.id}`}
+                href={`${localUrl('/activities', lang)}#${n.id}`}
                 transition:name={`act-${n.id}`}
               >
                 <span class="act-meta">
-                  <span class="act-cat">{categoryLabels[n.data.category]}</span>
+                  <span class="act-cat">{t.activities.categories[n.data.category]}</span>
                   <time datetime={n.data.date}>
                     {formatRange(
                       parseDate(n.data.date),
                       n.data.endDate ? parseDate(n.data.endDate) : undefined,
+                      lang,
                     )}
                   </time>
                 </span>
@@ -131,10 +127,10 @@ const selected = publications.filter((p) => p.data.selected);
       selected.length > 0 && (
         <section>
           <div class="section-head" data-reveal>
-            <h2>Selected Publications</h2>
-            <a href={url('/publications')}>View all →</a>
+            <h2>{t.home.selected}</h2>
+            <a href={localUrl('/publications', lang)}>{t.common.viewAll}</a>
           </div>
-          <PublicationList items={selected} />
+          <PublicationList items={selected} lang={lang} />
         </section>
       )
     }

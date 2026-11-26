@@ -1,9 +1,16 @@
 ---
 import type { Publication } from '../lib/publications';
+import type { Lang } from '../i18n/config';
+import { decimal } from '../i18n/format';
+import { ui } from '../i18n/ui';
 
 interface Props {
   items: Publication[];
+  lang: Lang;
 }
+
+const { lang } = Astro.props;
+const t = ui[lang].publications.stats;
 
 const pubs = Astro.props.items.map((p) => p.data);
 const journals = pubs.filter((p) => p.type === 'journal');
@@ -27,18 +34,18 @@ const ifs = journals
 const maxIf = Math.max(...ifs.map((i) => i.value), 1);
 ---
 
-<section class="stats" aria-label="Publications at a glance" data-reveal>
+<section class="stats" aria-label={t.label} data-reveal>
   <div class="panel total">
     <span class="big">{pubs.length}</span>
-    <span class="caption">peer-reviewed publications</span>
+    <span class="caption">{t.total}</span>
     <span class="split">
-      <span><i class="sw journal"></i>{journals.length} JCR journals</span>
-      <span><i class="sw conference"></i>{pubs.length - journals.length} national conferences</span>
+      <span><i class="sw journal"></i>{t.journals(journals.length)}</span>
+      <span><i class="sw conference"></i>{t.conferences(pubs.length - journals.length)}</span>
     </span>
   </div>
 
   <div class="panel">
-    <p class="title">By year</p>
+    <p class="title">{t.byYear}</p>
     <ul class="bars">
       {
         byYear.map((y, i) => (
@@ -56,8 +63,8 @@ const maxIf = Math.max(...ifs.map((i) => i.value), 1);
   </div>
 
   <div class="panel">
-    <p class="title">JCR quartile</p>
-    <div class="stack-bar" role="img" aria-label={quartiles.map((q) => `${q.n} in ${q.q}`).join(', ')}>
+    <p class="title">{t.quartile}</p>
+    <div class="stack-bar" role="img" aria-label={quartiles.map((q) => t.inQuartile(q.n, q.q)).join(', ')}>
       {
         quartiles.map((q, i) => (
           <span
@@ -80,7 +87,7 @@ const maxIf = Math.max(...ifs.map((i) => i.value), 1);
   </div>
 
   <div class="panel">
-    <p class="title">Impact factor</p>
+    <p class="title">{t.impactFactor}</p>
     <ul class="bars">
       {
         ifs.map((j, i) => (
@@ -89,7 +96,7 @@ const maxIf = Math.max(...ifs.map((i) => i.value), 1);
             <span class="track">
               <span class:list={['fill', j.q.toLowerCase()]} style={`--w: ${(j.value / maxIf) * 100}%`} />
             </span>
-            <span class="value">{j.value.toFixed(1)}</span>
+            <span class="value">{decimal(j.value, lang)}</span>
           </li>
         ))
       }

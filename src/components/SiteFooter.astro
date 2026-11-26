@@ -1,34 +1,43 @@
 ---
 import Icon from './Icon.astro';
-import { nav, site, socials } from '../data/site';
-import { url } from '../lib/url';
+import { nav, site, socialLabel, socials } from '../data/site';
+import { cvFile, type Lang } from '../i18n/config';
+import { ui } from '../i18n/ui';
+import { localUrl, url } from '../lib/url';
 
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
 const year = new Date().getFullYear();
+const stop = lang === 'zh' ? '。' : '. ';
 ---
 
 <footer class="site-footer">
   <div class="container grid">
     <div class="about">
-      <a href={url('/')} class="brand">
+      <a href={localUrl('/', lang)} class="brand">
         {site.firstName} <strong>{site.lastName}</strong>
       </a>
-      <p class="role">{site.title}. {site.tagline}.</p>
+      <p class="role">{t.site.role}{stop}{t.site.tagline}{stop.trim()}</p>
       <p class="aff serif">
-        NICS Lab · Dept. of Languages and Computer Science<br />
-        ETSI Informática, University of Málaga
+        {t.site.lab} · {t.site.dept}<br />
+        {t.site.school}
       </p>
-      <a class="button ghost small" href={url('/cv-antonio-lara-gutierrez.pdf')} download>
-        <Icon name="file-down" size={14} /> Download CV
+      <a class="button ghost small" href={url(cvFile(lang))} download>
+        <Icon name="file-down" size={14} /> {t.common.downloadCv}
       </a>
     </div>
 
-    <nav class="col" aria-label="Footer">
-      <p class="col-title">Explore</p>
+    <nav class="col" aria-label={t.footer.nav}>
+      <p class="col-title">{t.footer.explore}</p>
       <ul>
         {
           nav.map((item) => (
             <li>
-              <a href={url(item.href)}>{item.label}</a>
+              <a href={localUrl(item.href, lang)}>{t.nav[item.key]}</a>
             </li>
           ))
         }
@@ -36,7 +45,7 @@ const year = new Date().getFullYear();
     </nav>
 
     <div class="col">
-      <p class="col-title">Contact</p>
+      <p class="col-title">{t.footer.contact}</p>
       <ul>
         <li>
           <a href={`mailto:${site.email}`} class="with-icon">
@@ -46,10 +55,10 @@ const year = new Date().getFullYear();
         </li>
         <li class="with-icon muted">
           <Icon name="map" size={15} />
-          <span>Málaga, Spain</span>
+          <span>{t.site.city}</span>
         </li>
       </ul>
-      <ul class="socials" aria-label="Profiles">
+      <ul class="socials" aria-label={t.footer.profiles}>
         {
           socials
             .filter((s) => s.name !== 'email')
@@ -57,8 +66,8 @@ const year = new Date().getFullYear();
               <li>
                 <a
                   href={s.href}
-                  aria-label={s.label}
-                  title={s.label}
+                  aria-label={socialLabel(s, t)}
+                  title={socialLabel(s, t)}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -74,7 +83,7 @@ const year = new Date().getFullYear();
   <div class="container bottom">
     <p>© {year} {site.name}</p>
     <a href="#top" class="to-top" data-to-top>
-      Back to top <span aria-hidden="true">↑</span>
+      {t.footer.backToTop} <span aria-hidden="true">↑</span>
     </a>
   </div>
 </footer>

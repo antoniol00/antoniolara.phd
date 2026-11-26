@@ -2,14 +2,19 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import CiteButton from './CiteButton.astro';
-import { publicationLink, type Publication } from '../lib/publications';
+import { publicationDetails, publicationLink, titleTranslation, type Publication } from '../lib/publications';
 import { authorOrcids, orcidUrl } from '../data/authors';
+import type { Lang } from '../i18n/config';
+import { decimal } from '../i18n/format';
+import { ui } from '../i18n/ui';
 
 interface Props {
   items: Publication[];
+  lang: Lang;
 }
 
-const { items } = Astro.props;
+const { items, lang } = Astro.props;
+const t = ui[lang];
 const self = 'Lara-Gutiérrez, A.';
 ---
 
@@ -17,6 +22,8 @@ const self = 'Lara-Gutiérrez, A.';
   {
     items.map(({ data: pub }) => {
       const href = publicationLink(pub);
+      const translation = titleTranslation(pub, lang);
+      const details = publicationDetails(pub, lang);
       return (
         <li class="pub" id={pub.key}>
           <div class="side">
@@ -27,10 +34,10 @@ const self = 'Lara-Gutiérrez, A.';
                 href={href}
                 target="_blank"
                 rel="noopener"
-                aria-label={`Open “${pub.title}”`}
-                title="Open publication"
+                aria-label={t.publications.open(pub.title)}
+                title={t.publications.openPublication}
               >
-                <Image src={pub.cover} alt={`${pub.abbr ?? pub.venue} cover`} width={320} />
+                <Image src={pub.cover} alt={t.publications.cover(pub.abbr ?? pub.venue)} width={320} />
               </a>
             ) : (
               <span class="cover placeholder mono" aria-hidden="true">
@@ -48,7 +55,7 @@ const self = 'Lara-Gutiérrez, A.';
                 pub.title
               )}
             </h3>
-            {pub.titleEn && <p class="translation serif">[{pub.titleEn}]</p>}
+            {translation && <p class="translation serif">[{translation}]</p>}
             <p class="authors serif">
               {pub.authors.map((a, i) => (
                 <>
@@ -72,13 +79,13 @@ const self = 'Lara-Gutiérrez, A.';
             </p>
             <p class="venue serif">
               <em>{pub.venue}</em>
-              {pub.details && <span>, {pub.details}</span>}
+              {details && <span>, {details}</span>}
               <span>, {pub.year}.</span>
             </p>
             <div class="meta">
               {pub.jcr && (
                 <span class="badge-jcr">
-                  JCR {pub.jcr.quartile} <span>IF {pub.jcr.impactFactor.toFixed(1)}</span>
+                  JCR {pub.jcr.quartile} <span>{t.publications.if} {decimal(pub.jcr.impactFactor, lang)}</span>
                 </span>
               )}
               {pub.doi && (
@@ -86,7 +93,7 @@ const self = 'Lara-Gutiérrez, A.';
                   <Icon name="external-link" size={12} /> DOI
                 </a>
               )}
-              <CiteButton pub={pub} />
+              <CiteButton pub={pub} lang={lang} />
               {pub.pdf && (
                 <a class="pill" href={pub.pdf} target="_blank" rel="noopener">
                   <Icon name="file-text" size={12} /> PDF
@@ -94,12 +101,12 @@ const self = 'Lara-Gutiérrez, A.';
               )}
               {pub.url && (
                 <a class="pill" href={pub.url} target="_blank" rel="noopener">
-                  <Icon name="external-link" size={12} /> {pub.type === 'conference' ? 'Proceedings' : 'Link'}
+                  <Icon name="external-link" size={12} /> {pub.type === 'conference' ? t.publications.proceedings : t.publications.link}
                 </a>
               )}
               {pub.code && (
                 <a class="pill" href={pub.code} target="_blank" rel="noopener">
-                  <Icon name="github" size={12} /> Code
+                  <Icon name="github" size={12} /> {t.common.code}
                 </a>
               )}
             </div>

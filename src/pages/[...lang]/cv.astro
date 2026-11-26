@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import Timeline from '../../components/Timeline.astro';
+import PublicationList from '../../components/PublicationList.astro';
+import { cvUpdated, getCv } from '../../data/cv';
+import { cvFile, langFromParam, langStaticPaths } from '../../i18n/config';
+import { longMonthYear, parseDate } from '../../i18n/format';
+import { ui } from '../../i18n/ui';
+import { getPublications } from '../../lib/publications';
+import { localUrl, url } from '../../lib/url';
+
+export const getStaticPaths = langStaticPaths;
+
+const lang = langFromParam(Astro.params.lang);
+const t = ui[lang].cv;
+const cv = getCv(lang);
+const publications = await getPublications();
+const pdf = url(cvFile(lang));
+---
+
+<BaseLayout lang={lang} title={t.title} description={t.description}>
+  <div class="stack">
+    <header class="page-header split">
+      <div class="head">
+        <span class="eyebrow">{t.eyebrow}</span>
+        <h1>Antonio <strong>Lara Gutiérrez</strong></h1>
+        <p>{cv.researchProfile}</p>
+        <p class="updated muted">{t.updated(longMonthYear(parseDate(cvUpdated), lang))}</p>
+      </div>
+      <div class="downloads">
+        <a class="button" href={pdf} download>
+          <Icon name="file-down" size={16} /> {t.downloadPdf}
+        </a>
+        <a class="button ghost" href={pdf} target="_blank" rel="noopener">{t.viewInBrowser}</a>
+      </div>
+    </header>
+
+    <section>
+      <h2 class="section-title" data-reveal>{t.education}</h2>
+      <Timeline items={cv.education} />
+    </section>
+
+    <section>
+      <h2 class="section-title" data-reveal>{t.research}</h2>
+      <Timeline items={cv.researchExperience} />
+    </section>
+
+    <section>
+      <div class="section-head" data-reveal>
+        <h2>{t.publications}</h2>
+        <a href={localUrl('/publications', lang)}>{t.byCategory}</a>
+      </div>
+      <PublicationList items={publications} lang={lang} />
+    </section>
+
+    <section>
+      <h2 class="section-title" data-reveal>{t.awards}</h2>
+      <Timeline items={cv.awards} />
+    </section>
+
+    <section>
+      <h2 class="section-title" data-reveal>{t.teaching}</h2>
+      <Timeline items={cv.teaching} />
+    </section>
+
+    <section>
+      <h2 class="section-title" data-reveal>{t.industry}</h2>
+      <Timeline items={cv.industryExperience} />
+    </section>
+
+    <section>
+      <h2 class="section-title" data-reveal>{t.languages}</h2>
+      <ul class="languages" data-reveal-stagger="60">
+        {
+          cv.languages.map((l) => (
+            <li>
+              <span>{l.name}</span>
+              <span class="muted">{l.level}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+  }
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .head .updated {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+  }
+  .downloads {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+  .downloads .button { justify-content: center; }
+
+  .languages {
+    list-style: none;
+  }
+  .languages > li {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    padding-block: 0.4rem;
+    font-size: 0.95rem;
+  }
+  @media (min-width: 768px) {
+    .languages > li {
+      grid-template-columns: 9.5rem 1fr;
+      gap: 1.75rem;
+    }
+    .languages > li > span:first-child { text-align: right; }
+  }
+  .languages > li > span:first-child { font-weight: 600; color: var(--accent); }
+  .languages > li > span:last-child { font-family: var(--font-serif); color: var(--fg-soft); }
+</style>

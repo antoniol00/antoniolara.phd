@@ -1,0 +1,163 @@
+% Shared layout of the CV in every language (docs/cv.tex, cv-es.tex, cv-fr.tex, cv-zh.tex).
+% Each language file loads it after \documentclass and then sets:
+%   \setdefaultlanguage{...}       hyphenation and typography (polyglossia)
+%   \cvfooter{left}{centre}{right} footer texts
+%   \hypersetup{pdftitle=...}      PDF title
+%   \renewcommand{\iflabel}{FI}    label of the impact-factor badge, when not "IF"
+% Fonts: XCharter (body), Source Sans 3 (headings; Source Sans Pro is used if Source Sans 3
+% is not installed) and Font Awesome 5 — all included in TeX Live. Compile with XeLaTeX.
+
+% ---------------------------------------------------------------- packages
+\usepackage[a4paper,hmargin=17.5mm,top=15mm,bottom=19mm,footskip=7mm]{geometry}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setotherlanguage{english}
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage{fontawesome5}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{hyperref}
+
+% ---------------------------------------------------------------- fonts
+\setmainfont{XCharter}[
+  Extension=.otf, Ligatures=TeX,
+  UprightFont=*-Roman, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\IfFontExistsTF{SourceSans3-Regular.otf}
+  {\newcommand{\sansname}{SourceSans3}}
+  {\newcommand{\sansname}{SourceSansPro}}
+\newfontfamily\sans{\sansname}[Extension=.otf, UprightFont=*-Regular, BoldFont=*-Semibold]
+\newfontfamily\sanstracked{\sansname}[Extension=.otf, UprightFont=*-Semibold, LetterSpace=9]
+\linespread{1.055}
+
+% ---------------------------------------------------------------- colours
+\definecolor{accent}{HTML}{1F3A5F}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{muted}{HTML}{5F6670}
+\definecolor{hair}{HTML}{C9CED6}
+\definecolor{good}{HTML}{2E7D6B}
+\definecolor{warn}{HTML}{A6620C}
+
+\hypersetup{
+  hidelinks,
+  pdfauthor={Antonio Lara Gutiérrez},
+  pdfkeywords={AI security, intrusion detection, malware, concept drift, LLM},
+}
+
+% ---------------------------------------------------------------- page style
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\hyphenpenalty=1000 % fewer hyphenated line ends (no font expansion under XeTeX)
+\emergencystretch=1em
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\footerfont}{\sans\scriptsize\color{muted}}
+\newcommand{\cvfooter}[3]{%
+  \fancyfoot[L]{\footerfont #1}\fancyfoot[C]{\footerfont #2}\fancyfoot[R]{\footerfont #3}}
+
+% ---------------------------------------------------------------- layout
+\newlength{\datecol}   \setlength{\datecol}{26mm}   % left column: dates, labels
+\newlength{\colgap}    \setlength{\colgap}{4mm}
+\newlength{\maincol}   \setlength{\maincol}{\dimexpr\textwidth-\datecol-\colgap\relax}
+\newlength{\rowsep}    \setlength{\rowsep}{3.8pt}   % after each entry
+\newlength{\pubsep}    \setlength{\pubsep}{4.9pt}   % after each publication
+
+% A row: a left-column box and a main-column minipage, kept on one page.
+% The depth of the minipage's last line is restored afterwards so that the
+% next line keeps the normal baseline distance.
+\newcommand{\cvrowstart}[1]{%
+  \par\noindent
+  \parbox[t]{\datecol}{\raggedleft\sans\small\linespread{1.15}\selectfont\leavevmode #1}%
+  \hspace{\colgap}%
+  \begin{minipage}[t]{\maincol}}
+\newcommand{\cvrowend}[1]{%
+  \par\xdef\cvdepth{\the\prevdepth}\end{minipage}\par
+  \prevdepth=\cvdepth\relax\vspace{#1}}
+
+% Section heading with a hairline rule, kept on the same page as what follows
+% (\nobreak; entries themselves never split across pages).
+\newcommand{\cvsection}[1]{%
+  \par\vspace{11.4pt}%
+  {\sanstracked\color{accent}\MakeUppercase{#1}\strut\par}%
+  \nobreak\vspace{2pt}{\color{hair}\hrule height 0.6pt}\prevdepth=0pt
+  \nobreak\vspace{1.7pt}}
+
+% Entry: date, title, location, organisation; body = bullets and/or \cvdesc.
+% The location sits at the right of the title line, or right-aligned on the next line
+% when the title is too long (TeXbook's \signed trick).
+\newenvironment{cventry}[4]{%
+  \cvrowstart{\color{muted}#1}%
+  {\sans\bfseries #2}\unskip\nobreak\hfill\penalty50\hskip1em\null\nobreak\hfill
+  {\sans\small\color{muted}#3}\par
+  {\itshape #4}\par}
+  {\cvrowend{\rowsep}}
+
+\newcommand{\cvdesc}[1]{\par\vspace{1pt}{\small #1\par}}
+
+\newenvironment{cvbullets}
+  {\small\begin{itemize}[topsep=3pt, partopsep=0pt, itemsep=1pt, parsep=0pt,
+     leftmargin=9.9pt, labelindent=-1.3pt, labelwidth=6.7pt, labelsep=4.5pt, align=left,
+     label={\color{accent}\scriptsize$\blacktriangleright$}]}
+  {\end{itemize}}
+
+% Header ------------------------------------------------------------------
+\newcommand{\contactsep}{\hspace{0.55em}{\color{hair}|}\hspace{0.55em}}
+% \cvheader{role line}{affiliation line}{city}
+\newcommand{\cvheader}[3]{%
+  {\sans\Huge\color{accent}Antonio \textbf{Lara Gutiérrez}\par}
+  \vspace{3.1pt}
+  {\sans\large #1\par}
+  \vspace{1pt}
+  {\sans\small\color{muted}#2\par}
+  \vspace{5.1pt}
+  {\sans\small
+    {\color{accent}\faMapMarker*}~#3\contactsep
+    {\color{accent}\faPhone*}~+34 628 78 73 78\contactsep
+    \href{mailto:alara@uma.es}{\color{accent}\faEnvelope[regular]~alara@uma.es}\contactsep
+    \href{mailto:antoniolaragutierrez2000@gmail.com}{\color{accent}\faEnvelope[regular]~antoniolaragutierrez2000@gmail.com}\par
+    \vspace{2pt}
+    \href{https://github.com/antoniol00}{\color{accent}\faGithub~github.com/antoniol00}\contactsep
+    \href{https://www.linkedin.com/in/antonio-lara-gutierrez}{\color{accent}\faLinkedin~linkedin.com/in/antonio-lara-gutierrez}\par}
+  \vspace{14pt}
+  {\color{accent}\hrule height 1.1pt}
+  \vspace{5.7pt}}
+
+% Publications ------------------------------------------------------------
+\newcommand{\me}{\textbf{Lara-Gutiérrez, A.}}
+\newcommand{\pubtitle}[1]{\textbf{“#1”}}
+\newcommand{\translation}[1]{{\small\color{muted}[#1]}}
+
+\newcommand{\pubnote}[1]{%
+  {\sans\small\color{muted}#1\par}\nobreak\vspace{-1.9pt}}
+
+\newcommand{\pubgroup}[1]{%
+  \par\vspace{8pt}%
+  {\sans\small\bfseries\color{muted}#1\par}\nobreak\vspace{3.9pt}}
+
+% \pub{label}{reference}{badges} — badges may be empty.
+\newcommand{\pub}[3]{%
+  \cvrowstart{\bfseries\color{accent}[#1]}%
+  #2\par
+  \if\relax\detokenize{#3}\relax\else\vspace{3.1pt}{\small #3\par}\fi
+  \cvrowend{\pubsep}}
+
+% Small tinted labels: \badge{colour}{text}
+\newcommand{\badge}[2]{{%
+  \setlength{\fboxsep}{1.4pt}%
+  \colorbox{#1!13}{\rule[-1.5pt]{0pt}{6.1pt}\sans\scriptsize\bfseries\color{#1}#2}}}
+% \jcr{colour}{quartile}{impact factor}: accent for Q1, good for Q2
+\newcommand{\iflabel}{IF}
+\newcommand{\jcr}[3]{\badge{#1}{JCR #2}\hspace{1.7pt}\badge{muted}{\iflabel{} #3}}
+% DOIs are set as English text (no French spacing before the colon).
+\newcommand{\doi}[1]{\hspace{10pt}\faLink\ \href{https://doi.org/#1}{\sans\color{accent}\textenglish{doi:#1}}}
+% For a paper under review, e.g.:  \badge{warn}{Under review}\hspace{1.7pt}\jcr{accent}{Q1}{7.7}
+
+% Skills ------------------------------------------------------------------
+\newcommand{\skill}[2]{%
+  \cvrowstart{\bfseries\color{muted}#1}%
+  {\small #2\par}%
+  \cvrowend{3pt}}

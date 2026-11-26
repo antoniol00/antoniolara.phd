@@ -1,32 +1,28 @@
 ---
-import { getCollection, render } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
-import { url } from '../lib/url';
-import { getPublicationLabels } from '../lib/publications';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { langFromParam, langStaticPaths } from '../../i18n/config';
+import { linkLabel, ui } from '../../i18n/ui';
+import { getProjects } from '../../lib/projects';
+import { getPublicationLabels } from '../../lib/publications';
+import { localUrl } from '../../lib/url';
 
-const projects = (await getCollection('projects')).sort(
-  (a, b) =>
-    Number(b.data.featured) - Number(a.data.featured) ||
-    b.data.year - a.data.year ||
-    a.data.title.localeCompare(b.data.title),
-);
+export const getStaticPaths = langStaticPaths;
+
+const lang = langFromParam(Astro.params.lang);
+const t = ui[lang];
+const projects = await getProjects(lang);
 const pubLabels = await getPublicationLabels();
-const rendered = await Promise.all(projects.map(async (p) => ({ p, Content: (await render(p)).Content })));
+const rendered = await Promise.all(projects.map(async (p) => ({ p, Content: (await render(p.source)).Content })));
 ---
 
-<BaseLayout
-  title="Projects"
-  description="Research and personal projects by Antonio Lara Gutiérrez: honeypots, GANs, concept drift and malware analysis."
->
+<BaseLayout lang={lang} title={t.projects.title} description={t.projects.description}>
   <div class="stack">
     <header class="page-header" data-reveal>
-      <span class="eyebrow">Code &amp; prototypes</span>
-      <h1>Projects</h1>
-      <p>
-        Open-source tools and research prototypes: generative honeypots, synthetic traffic for
-        intrusion detection, concept-drift adaptation, malware classification and attribution.
-      </p>
+      <span class="eyebrow">{t.projects.eyebrow}</span>
+      <h1>{t.projects.title}</h1>
+      <p>{t.projects.intro}</p>
     </header>
 
     <ul class="grid" data-reveal-stagger="80">
@@ -35,7 +31,7 @@ const rendered = await Promise.all(projects.map(async (p) => ({ p, Content: (awa
           <li class="card" data-spotlight>
             <div class="top">
               <span class="eyebrow">{p.data.year}</span>
-              {p.data.featured && <span class="featured" data-cat="award">Featured</span>}
+              {p.data.featured && <span class="featured" data-cat="award">{t.projects.featured}</span>}
             </div>
             <h2>
               {p.data.repo ? (
@@ -60,17 +56,17 @@ const rendered = await Promise.all(projects.map(async (p) => ({ p, Content: (awa
             <div class="links">
               {p.data.repo && (
                 <a class="pill" href={p.data.repo} target="_blank" rel="noopener">
-                  <Icon name="github" size={12} /> Code
+                  <Icon name="github" size={12} /> {t.common.code}
                 </a>
               )}
               {p.data.links.map((l) => (
                 <a class="pill" href={l.href} target="_blank" rel="noopener">
-                  <Icon name="external-link" size={12} /> {l.label}
+                  <Icon name="external-link" size={12} /> {linkLabel(l.label, lang)}
                 </a>
               ))}
               {p.data.publications.map((key) => (
-                <a class="pill" href={`${url('/publications')}#${key}`}>
-                  <Icon name="file-text" size={12} /> {pubLabels.get(key) ?? 'Paper'}
+                <a class="pill" href={`${localUrl('/publications', lang)}#${key}`}>
+                  <Icon name="file-text" size={12} /> {pubLabels.get(key) ?? t.common.paper}
                 </a>
               ))}
             </div>

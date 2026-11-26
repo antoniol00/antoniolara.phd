@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PublicationList from '../../components/PublicationList.astro';
+import PublicationStats from '../../components/PublicationStats.astro';
+import { langFromParam, langStaticPaths } from '../../i18n/config';
+import { ui } from '../../i18n/ui';
+import { getPublications, publicationTypes } from '../../lib/publications';
+
+export const getStaticPaths = langStaticPaths;
+
+const lang = langFromParam(Astro.params.lang);
+const t = ui[lang].publications;
+const publications = await getPublications();
+const groups = publicationTypes
+  .map((type) => ({
+    label: t.types[type],
+    items: publications.filter((p) => p.data.type === type),
+  }))
+  .filter((g) => g.items.length > 0);
+---
+
+<BaseLayout lang={lang} title={t.title} description={t.description}>
+  <div class="stack">
+    <header class="page-header" data-reveal>
+      <span class="eyebrow">{t.eyebrow}</span>
+      <h1>{t.title}</h1>
+      <p>{t.intro}</p>
+    </header>
+
+    <PublicationStats items={publications} lang={lang} />
+
+    {
+      groups.map((g) => (
+        <section>
+          <div class="section-head" data-reveal>
+            <h2>{g.label}</h2>
+            <span class="count">{g.items.length}</span>
+          </div>
+          <PublicationList items={g.items} lang={lang} />
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+  .count {
+    font-size: 0.8rem;
+    font-weight: 600;
+    min-width: 1.6rem;
+    text-align: center;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    color: var(--accent);
+    background-color: var(--accent-tint);
+  }
+</style>

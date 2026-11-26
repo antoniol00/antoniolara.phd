@@ -1,29 +1,32 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
-import { getGallery } from '../lib/gallery';
-import { url } from '../lib/url';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { langFromParam, langStaticPaths } from '../../i18n/config';
+import { ui } from '../../i18n/ui';
+import { getGallery } from '../../lib/gallery';
+import { url } from '../../lib/url';
 
-const gallery = getGallery();
+export const getStaticPaths = langStaticPaths;
+
+const lang = langFromParam(Astro.params.lang);
+const t = ui[lang].gallery;
+const gallery = getGallery(lang);
 ---
 
-<BaseLayout title="Gallery" description="Photographs by Antonio Lara Gutiérrez, grouped by country.">
+<BaseLayout lang={lang} title={t.title} description={t.description}>
   <div class="stack">
     <header class="page-header" data-reveal>
-      <span class="eyebrow">Photography</span>
-      <h1>Gallery</h1>
-      <p>
-        Photographs taken along the way, grouped by country. All photos are hosted on{' '}
-        <a href="https://www.flickr.com/" target="_blank" rel="noopener">Flickr</a>.
-      </p>
+      <span class="eyebrow">{t.eyebrow}</span>
+      <h1>{t.title}</h1>
+      <p set:html={t.intro} />
       {
         gallery.length > 1 && (
-          <nav class="countries" aria-label="Countries">
+          <nav class="countries" aria-label={t.countries}>
             {gallery.map((g) => (
               <a class="chip" href={`#${g.slug}`}>
                 <img class="flag" src={url(`/flags/${g.flag}.svg`)} alt="" width="20" height="14" />
                 {g.name}
-                <span class="n">{g.photos.length || 'soon'}</span>
+                <span class="n">{g.photos.length || t.soon}</span>
               </a>
             ))}
           </nav>
@@ -40,9 +43,7 @@ const gallery = getGallery();
               {g.name}
             </h2>
             <span class="count">
-              {g.photos.length
-                ? `${g.photos.length} ${g.photos.length === 1 ? 'photo' : 'photos'}`
-                : 'Coming soon'}
+              {g.photos.length ? t.photos(g.photos.length) : t.comingSoon}
             </span>
           </div>
           {g.photos.length === 0 && (
@@ -53,7 +54,7 @@ const gallery = getGallery();
                 <li />
               </ul>
               <p class="ph-text">
-                <Icon name="map" size={16} /> Photos from {g.name} coming soon
+                <Icon name="map" size={16} /> {t.photosFrom(g.name)}
               </p>
             </div>
           )}
@@ -92,12 +93,12 @@ const gallery = getGallery();
     }
   </div>
 
-  <dialog id="lightbox" aria-label="Photo viewer">
+  <dialog id="lightbox" aria-label={t.viewer}>
     <div class="lb-stage">
       <img class="lb-img" alt="" />
-      <button type="button" class="lb-nav prev" data-prev aria-label="Previous photo">‹</button>
-      <button type="button" class="lb-nav next" data-next aria-label="Next photo">›</button>
-      <button type="button" class="lb-close" data-close aria-label="Close">
+      <button type="button" class="lb-nav prev" data-prev aria-label={t.prev}>‹</button>
+      <button type="button" class="lb-nav next" data-next aria-label={t.next}>›</button>
+      <button type="button" class="lb-close" data-close aria-label={t.close}>
         <Icon name="close" size={20} />
       </button>
     </div>
@@ -108,7 +109,7 @@ const gallery = getGallery();
       </div>
       <span class="lb-count"></span>
       <a class="pill lb-flickr" href="#" target="_blank" rel="noopener">
-        <Icon name="external-link" size={12} /> View on Flickr
+        <Icon name="external-link" size={12} /> {t.flickr}
       </a>
     </div>
   </dialog>

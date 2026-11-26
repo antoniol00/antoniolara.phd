@@ -1,53 +1,56 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { defaultLang, type Lang } from '../i18n/config';
+import { parseDate, type ParsedDate } from '../i18n/format';
+
+export { formatRange, parseDate, type ParsedDate } from '../i18n/format';
 
 export type ActivityEntry = CollectionEntry<'activities'>;
+export type Category = ActivityEntry['data']['category'];
 
-export const categoryLabels: Record<ActivityEntry['data']['category'], string> = {
-  award: 'Award',
-  talk: 'Talk',
-  conference: 'Conference',
-  publication: 'Publication',
-  'research-stay': 'Research stay',
-  competition: 'Competition',
-  training: 'Training',
-  event: 'Event',
-  teaching: 'Teaching',
-  other: 'Activity',
-};
-
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const MONTHS_LONG = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
+/** Display order of the category filters. */
+export const categories: Category[] = [
+  'award',
+  'talk',
+  'conference',
+  'publication',
+  'research-stay',
+  'competition',
+  'training',
+  'event',
+  'teaching',
+  'other',
 ];
 
-export interface ParsedDate {
-  year: number;
-  month: number; // 1-12
-  day?: number;
-}
-
-export function parseDate(value: string): ParsedDate {
-  const [y, m, d] = value.split('-').map(Number);
-  return { year: y, month: m, day: d };
+/** An activity with its texts in one language. Render `source` for the body. */
+export interface Activity {
+  id: string;
+  data: ActivityEntry['data'];
+  source: ActivityEntry | CollectionEntry<'activityTranslations'>;
 }
 
 /** Sortable key; month-only dates sort as the end of the month. */
 const sortKey = (d: ParsedDate) => d.year * 10000 + d.month * 100 + (d.day ?? 32);
 
 export const monthKey = (d: ParsedDate) => `${d.year}-${String(d.month).padStart(2, '0')}`;
-export const monthLabel = (d: ParsedDate) => `${MONTHS_LONG[d.month - 1]} ${d.year}`;
-export const shortMonth = (d: ParsedDate) => `${MONTHS[d.month - 1]} ${d.year}`;
 
-/** Human-readable date or range, e.g. "17–21 Mar 2026" or "Sep 2026". */
-export function formatRange(start: ParsedDate, end?: ParsedDate): string {
-  if (!start.day) return shortMonth(start);
-  if (!end || !end.day) return `${start.day} ${shortMonth(start)}`;
-  if (start.year === end.year && start.month === end.month) return `${start.day}–${end.day} ${shortMonth(start)}`;
-  return `${start.day} ${MONTHS[start.month - 1]} – ${end.day} ${shortMonth(end)}`;
-}
-
-export async function getActivities(): Promise<ActivityEntry[]> {
+/** Newest first, with title, summary, location and body in `lang` (English when untranslated). */
+export async function getActivities(lang: Lang): Promise<Activity[]> {
   const items = await getCollection('activities');
-  return items.sort((a, b) => sortKey(parseDate(b.data.date)) - sortKey(parseDate(a.data.date)));
+  const translations =
+    lang === defaultLang ? [] : await getCollection('activityTranslations', (t) => t.id.startsWith(`${lang}/`));
+  const byId = new Map(translations.map((t) => [t.id.slice(lang.length + 1), t]));
+
+  return items
+    .sort((a, b) => sortKey(parseDate(b.data.date)) - sortKey(parseDate(a.data.date)))
+    .map((entry) => {
+      const tr = byId.get(entry.id);
+      if (lang !== defaultLang && !tr) console.warn(`[i18n] activity "${entry.id}" has no ${lang} translation`);
+      return {
+        id: entry.id,
+        data: tr
+          ? { ...entry.data, title: tr.data.title, summary: tr.data.summary, location: tr.data.location ?? entry.data.location }
+          : entry.data,
+        source: tr ?? entry,
+      };
+    });
 }

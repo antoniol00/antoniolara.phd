@@ -1,11 +1,8 @@
+/** Language-independent site data; texts per language live in src/i18n/ui.ts. */
 export const site = {
   name: 'Antonio Lara Gutiérrez',
   firstName: 'Antonio',
   lastName: 'Lara Gutiérrez',
-  title: 'PhD Student & FPU Predoctoral Researcher',
-  tagline: 'AI for Cybersecurity',
-  description:
-    'PhD student and FPU predoctoral researcher at the University of Málaga (NICS Lab), working at the intersection of Artificial Intelligence and Cybersecurity.',
   email: 'alara@uma.es',
 };
 
@@ -23,10 +20,12 @@ export interface Social {
     | 'lab';
   href: string;
   label: string;
+  /** Translated label (src/i18n/ui.ts → social) instead of `label`. */
+  i18n?: 'email' | 'nics';
 }
 
 export const socials: Social[] = [
-  { name: 'email', icon: 'mail', href: `mailto:${site.email}`, label: 'Email' },
+  { name: 'email', icon: 'mail', href: `mailto:${site.email}`, label: 'Email', i18n: 'email' },
   {
     name: 'orcid',
     icon: 'orcid',
@@ -62,6 +61,7 @@ export const socials: Social[] = [
     icon: 'lab',
     href: 'https://www.nics.uma.es/antonio-lara/',
     label: 'NICS Lab profile',
+    i18n: 'nics',
   },
   { name: 'github', icon: 'github', href: 'https://github.com/antoniol00', label: 'GitHub' },
   {
@@ -72,11 +72,16 @@ export const socials: Social[] = [
   },
 ];
 
+/** Main navigation; labels come from src/i18n/ui.ts → nav. */
 export const nav = [
-  { label: 'About', href: '/' },
-  { label: 'Activities', href: '/activities' },
-  { label: 'Publications', href: '/publications' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'CV', href: '/cv' },
-  { label: 'Gallery', href: '/gallery' },
-];
+  { key: 'about', href: '/' },
+  { key: 'activities', href: '/activities' },
+  { key: 'publications', href: '/publications' },
+  { key: 'projects', href: '/projects' },
+  { key: 'cv', href: '/cv' },
+  { key: 'gallery', href: '/gallery' },
+] as const;
+
+/** A social link's label in the given language. */
+export const socialLabel = (s: Social, t: { social: Record<'email' | 'nics', string> }) =>
+  s.i18n ? t.social[s.i18n] : s.label;

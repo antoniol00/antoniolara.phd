@@ -1,16 +1,49 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { defaultLang, langs, languages, localizePath } from '../i18n/config';
+import { ui } from '../i18n/ui';
 import { url } from '../lib/url';
+
+// One 404 page serves every language: it is rendered in English and switches to the
+// language of the requested URL (/es/…, /fr/…, /zh/…) in the browser.
+const texts = Object.fromEntries(
+  langs.map((l) => [
+    l,
+    { ...ui[l].notFound, home: url(localizePath('/', l)), tag: languages[l].tag },
+  ]),
+);
+const t = ui[defaultLang].notFound;
 ---
 
-<BaseLayout title="Not found">
-  <div class="notfound">
+<BaseLayout lang={defaultLang} title={t.title} translated={false}>
+  <div class="notfound" data-notfound>
+    <script type="application/json" data-texts set:html={JSON.stringify(texts)} />
     <span class="eyebrow">404</span>
-    <h1>Page <strong>not found</strong></h1>
-    <p class="soft">The page you are looking for does not exist or has moved.</p>
-    <a href={url('/')}>← Back home</a>
+    <h1 data-heading set:html={t.heading} />
+    <p class="soft" data-text>{t.text}</p>
+    <a href={url('/')} data-back>{t.back}</a>
   </div>
 </BaseLayout>
+
+<script>
+  function localize404() {
+    const root = document.querySelector<HTMLElement>('[data-notfound]');
+    if (!root) return;
+    const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+    const lang = location.pathname.slice(base.length).match(/^\/(es|fr|zh)(\/|$)/)?.[1];
+    if (!lang) return;
+    const t = JSON.parse(root.querySelector('[data-texts]')!.textContent || '{}')[lang];
+    if (!t) return;
+    document.documentElement.lang = t.tag;
+    document.title = document.title.replace(/^[^·]+/, `${t.title} `);
+    root.querySelector('[data-heading]')!.innerHTML = t.heading;
+    root.querySelector('[data-text]')!.textContent = t.text;
+    const back = root.querySelector<HTMLAnchorElement>('[data-back]')!;
+    back.textContent = t.back;
+    back.href = t.home;
+  }
+  document.addEventListener('astro:page-load', localize404);
+</script>
 
 <style>
   .notfound {

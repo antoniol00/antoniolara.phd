@@ -1,0 +1,200 @@
+% 个人简历 — Antonio Lara Gutiérrez（简体中文）
+% → public/cv-antonio-lara-gutierrez-zh.pdf. Shared layout in cv-style.tex; see cv.tex.
+% Chinese text uses the Fandol fonts from TeX Live (Song for body text, Hei for headings,
+% Kai for italics) through xeCJK.
+
+\documentclass[10pt,a4paper]{article}
+\input{cv-style}
+
+\setdefaultlanguage{english}
+\usepackage{xeCJK}
+% Curly quotes around the (English) paper titles are Latin punctuation, not full-width.
+\xeCJKDeclareCharClass{Default}{"2018, "2019, "201C, "201D}
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf, ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\newCJKfontfamily\cjksans{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+% Headings and labels use Source Sans for Latin text and Hei for Chinese.
+\let\sanslatin\sans
+\renewcommand{\sans}{\sanslatin\cjksans}
+\let\sanstrackedlatin\sanstracked
+\renewcommand{\sanstracked}{\sanstrackedlatin\cjksans}
+\linespread{1.15}
+
+\cvfooter{Antonio Lara Gutiérrez • 个人简历}{最后更新：2026年11月}{第 \thepage\ 页，共 \pageref*{LastPage} 页}
+\hypersetup{pdftitle={个人简历 — Antonio Lara Gutiérrez}}
+
+% ==========================================================================
+\begin{document}
+\color{ink}
+
+\cvheader{博士研究生 · FPU 博士前研究员 · 面向网络安全的人工智能}
+  {NICS 实验室 · 语言与计算机科学系 · 马拉加大学计算机工程学院（ETSI Informática）}
+  {西班牙马拉加}
+
+% ---------------------------------------------------------------- 研究概况
+\cvsection{研究概况}
+马拉加大学（NICS 实验室）博士研究生、FPU 博士前研究员。我的研究处于\textbf{人工智能与网络安全}的交叉领域，重点包括：
+（i）基于人工智能的威胁检测系统中的\textbf{概念漂移检测与自适应}；（ii）融合静态、动态与可视化特征的\textbf{多模态恶意软件分类与溯源}；
+（iii）利用\textbf{生成式模型}（GAN 与大语言模型）提升入侵检测的对抗鲁棒性并实现自适应网络欺骗；（iv）面向自动化威胁情报的\textbf{大语言模型智能体}。
+我的目标是构建稳健、可验证且易于维护的人工智能防御体系，以应对高级网络威胁。\par
+\vspace{0.4pt}
+
+% ---------------------------------------------------------------- 教育背景
+\cvsection{教育背景}
+
+\begin{cventry}{2024.09 – 至今}{信息技术博士}{西班牙马拉加}{马拉加大学 — NICS 实验室}
+\begin{cvbullets}
+  \item 研究方向：基于人工智能的恶意软件分析与溯源、基于 GAN 的主动防御、概念漂移自适应以及威胁情报。
+  \item 导师：Carmen Fernández-Gago 博士、Jose A. Onieva 博士。
+  \item 由西班牙科学、创新与大学部 \textbf{FPU 博士前研究合同}资助。
+\end{cvbullets}
+\end{cventry}
+
+\begin{cventry}{2022.07 – 2024.06}{计算机工程硕士（网络安全方向，90 ECTS）}{西班牙马拉加}{马拉加大学}
+\begin{cvbullets}
+  \item 平均成绩 \textbf{9.56\,/\,10}；5 门课程获最高荣誉评级（22.5 ECTS）；\textbf{年级排名第一}（获杰出毕业奖）。
+  \item 硕士论文：\textit{基于人工智能的工业环境动态风险管理与韧性} — \textbf{10/10}，获优秀论文奖。
+\end{cvbullets}
+\end{cventry}
+
+\begin{cventry}{2018.07 – 2022.07}{计算机工程学士（信息技术方向，240 ECTS）}{西班牙马拉加}{马拉加大学}
+\begin{cvbullets}
+  \item 平均成绩 \textbf{9.29\,/\,10}；22 门课程获最高荣誉评级（138 ECTS）；\textbf{年级排名第一}（获杰出毕业奖）。
+  \item 本科论文：\textit{基于移动应用与区块链的电动汽车充电站控制操作可追溯性} — \textbf{10/10（最高荣誉）}，获优秀论文奖。
+\end{cvbullets}
+\end{cventry}
+
+\begin{cventry}{2023.10 – 2024.10}{大数据与商业分析硕士}{西班牙马德里}{西班牙工业组织学院（EOI）}
+\cvdesc{数据驱动战略、商业智能、大数据技术与高级分析。}
+\end{cventry}
+
+% ---------------------------------------------------------------- 论文发表
+\cvsection{论文发表}
+\pubnote{本人姓名以粗体标示。影响因子（IF）与分区数据来自 Journal Citation Reports（JCR）。}
+
+\pubgroup{期刊论文（JCR 收录）}
+
+\pub{J1}{\me, Fernández-Gago, C. \& Onieva, J.\,A.
+  \pubtitle{A framework for drift detection and adaptation in AI-driven anomaly and threat detection systems.}
+  \textit{International Journal of Information Security} (Springer), 24, 199, 2025.}
+  {\jcr{accent}{Q1}{5.0}\doi{10.1007/s10207-025-01118-9}}
+
+\pub{J2}{\me, Fernández-Gago, C. \& Onieva, J.\,A.
+  \pubtitle{Towards maintainable AI-driven network anomaly and threat detection: a comparative analysis of
+    datasets, preprocessing techniques, and model trade-offs.}
+  \textit{Artificial Intelligence Review} (Springer), 2026.}
+  {\jcr{accent}{Q1}{18.8}\doi{10.1007/s10462-026-11667-7}}
+
+\pub{J3}{\me, Fernández-Gago, C. \& Onieva, J.\,A.
+  \pubtitle{Adversarial red teaming and imbalance correction in heterogeneous NIDS: a class-specific adaptive GAN
+    framework.}
+  \textit{Journal of Information Security and Applications} (Elsevier), 102, 104584, 2026.}
+  {\jcr{good}{Q2}{4.4}\doi{10.1016/j.jisa.2026.104584}}
+
+\pub{J4}{\me, Zamorano, J. \& Onieva, J.\,A.
+  \pubtitle{GenPot: a generative honeypot architecture for adaptive web and API interaction.}
+  \textit{Applied Intelligence} (Springer), 56, 419, 2026.}
+  {\jcr{good}{Q2}{3.5}\doi{10.1007/s10489-026-07442-4}}
+
+\pub{J5}{\me, Álvarez, N. \& Onieva, J.\,A.
+  \pubtitle{A scalable multimodal architecture for PE malware classification: Evaluating Early vs.\ Late Fusion
+    on large-scale datasets.}
+  \textit{Journal of Network and Computer Applications} (Elsevier), 2026.}
+  {\jcr{accent}{Q1}{7.7}\doi{10.1016/j.jnca.2026.104626}}
+
+\pubgroup{西班牙国内会议论文}
+
+\pub{C1}{\me, Fernández-Gago, C. \& Onieva, J.\,A.
+  \pubtitle{HoneyV: laboratorio automatizado de análisis de malware basado en honeypots.}
+  \translation{HoneyV：基于蜜罐的自动化恶意软件分析实验平台}
+  \textit{XIX Reunión Española sobre Criptología y Seguridad de la Información (RECSI 2026)}，拉古纳大学，特内里费，
+  2026年3月17–21日。会议论文集，第 326–331 页。}
+  {}
+
+\pub{C2}{\me, Fernández-Gago, C. \& Onieva, J.\,A.
+  \pubtitle{HDDAF: un framework para la detección y adaptación de drift en sistemas de detección de amenazas
+    basados en inteligencia artificial.}
+  \translation{HDDAF：面向基于人工智能的威胁检测系统的漂移检测与自适应框架}
+  \textit{XI Jornadas Nacionales de Investigación en Ciberseguridad (JNIC 2026)}，加泰罗尼亚理工大学，巴塞罗那，
+  2026年5月6–8日。会议论文集，第 88–89 页。}
+  {}
+
+% ---------------------------------------------------------------- 奖项
+\cvsection{奖学金、资助与奖项}
+
+\begin{cventry}{进行中}{FPU 博士前研究资助（Formación de Profesorado Universitario）}{西班牙}{西班牙科学、创新与大学部}
+\cvdesc{竞争激烈的国家级博士研究合同。依托单位：马拉加大学计算机工程学院语言与计算机科学系。}
+\end{cventry}
+
+\begin{cventry}{2026.08}{获奖项目 — 马拉加大学–谷歌（VirusTotal）网络安全讲席}{西班牙马拉加}{UMA–谷歌网络安全讲席竞争性项目征集}
+\cvdesc{\textbf{AgentAPT} 项目：一个具备工具调用能力的大语言模型智能体，通过查询 Google Threat
+  Intelligence\,/\,VirusTotal 沙箱，将恶意软件样本归因到 APT 组织。2026年9月与其他获奖项目一同在马拉加谷歌安全工程中心（GSEC）展示。}
+\end{cventry}
+
+\begin{cventry}{2022 – 2024}{杰出毕业奖（年级第一）}{西班牙马拉加}{马拉加大学计算机工程学院}
+\cvdesc{计算机工程硕士同届学业成绩第一。}
+\end{cventry}
+
+\begin{cventry}{2018 – 2022}{杰出毕业奖（年级第一）及优秀论文奖}{西班牙马拉加}{马拉加大学计算机工程学院}
+\cvdesc{计算机工程本科同届学业成绩第一。}
+\end{cventry}
+
+\begin{cventry}{}{最佳毕业设计奖（第二届）}{西班牙马拉加}{马拉加大学商业与数字化转型讲席}
+\cvdesc{表彰数字化转型与消费者行为领域最优秀的本科及硕士毕业设计。}
+\end{cventry}
+
+% ---------------------------------------------------------------- 科研经历
+\cvsection{科研经历}
+
+\begin{cventry}{进行中}{FPU 博士前研究员}{西班牙马拉加}{马拉加大学 — NICS 实验室，语言与计算机科学系}
+\cvdesc{在西班牙科学、创新与大学部 FPU 博士前研究合同资助下，开展面向网络安全的人工智能博士研究。}
+\end{cventry}
+
+\begin{cventry}{2026.02 – 2026.04}{访问研究员}{新西兰汉密尔顿}{怀卡托大学 — Te Ipu o Te Mahara（人工智能研究所）}
+\cvdesc{在新西兰领先的人工智能研究中心之一，开展关于人工智能安全与智能系统的国际研究访问。}
+\end{cventry}
+
+\begin{cventry}{2024.04 – 至今}{研发工程师 / 研究员}{西班牙马拉加}{马拉加大学 — NICS 实验室（网络、信息与计算机安全）}
+\begin{cvbullets}
+  \item 主导智能威胁检测、主动防御、蜜罐以及基于人工智能的恶意软件分类与溯源等方向的研究。
+  \item 参与与西班牙国家网络安全研究所（INCIBE）合作的国家级公共合作项目。
+\end{cvbullets}
+\end{cventry}
+
+\begin{cventry}{2022.03 – 2023.10}{科研与技术助理}{西班牙马拉加}{马拉加大学 — 语言与计算机科学系}
+\begin{cvbullets}
+  \item 为 INMOCOR 宏语料库科研项目开发私有网站区域与多语言编辑器（Django、MySQL、Linux）。
+  \item 开发 Java/Spring Web 应用及 MLP 回归可视化工具。
+\end{cvbullets}
+\end{cventry}
+
+% ---------------------------------------------------------------- 教学
+\cvsection{教学与学术传播}
+
+\begin{cventry}{2027}{特邀研讨课 — AIR Academy（AIR-Andalusia EDIH）}{西班牙马拉加}{欧洲人工智能与机器人数字创新中心（马拉加大学）}
+\begin{cvbullets}
+  \item \textit{人工智能在异常检测中的应用}（2 小时，联合讲授）— 计划于 2027年4月。
+  \item \textit{人工智能在恶意软件分析中的应用}（2 小时）— 计划于 2027年9月。
+\end{cvbullets}
+\end{cventry}
+
+% ---------------------------------------------------------------- 行业经历
+\cvsection{行业经历}
+
+\begin{cventry}{2023.01 – 2024.01}{初级集成工程师}{西班牙马拉加}{SoftProject Ibérica S.L.}
+\begin{cvbullets}
+  \item 为国际企业客户在 Windows 与 Linux 平台上维护和部署应用。
+  \item 在 CI/CD DevOps 环境中开发演示 Web 应用（XML/XSLT、JavaScript、SQL、JEE）。
+\end{cvbullets}
+\end{cventry}
+
+% ---------------------------------------------------------------- 技能
+\cvsection{技能与语言}
+
+\skill{编程}{Python、Java、C/C++、JavaScript、R、Shell、CUDA、SQL、PHP}
+\skill{机器学习与 AI}{PyTorch、TensorFlow、scikit-learn、LightGBM、XGBoost、SHAP、Grad-CAM；GAN；大语言模型（Gemma、LLaMA、Zephyr）及工具调用智能体}
+\skill{安全}{Metasploit、Wireshark、Snort/Suricata、蜜罐（OpenCanary）、恶意软件沙箱、VirusTotal\,/\,GTI API}
+\skill{科研}{学术写作；实验设计；统计检验；同行评审}
+\skill{语言}{西班牙语（母语）；英语（C2 — 剑桥英语熟练级，207 分）；法语（B1）}
+
+\end{document}

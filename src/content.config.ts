@@ -12,9 +12,14 @@ const publications = defineCollection({
       title: z.string(),
       /** English translation when the original title is in another language. */
       titleEn: z.string().optional(),
+      /** French and Chinese translations of such titles (English is shown when missing). */
+      titleFr: z.string().optional(),
+      titleZh: z.string().optional(),
       authors: z.array(z.string()),
       venue: z.string(),
       details: z.string().optional(),
+      /** `details` in other languages (conference place, dates and pages). */
+      detailsI18n: z.object({ es: z.string(), fr: z.string(), zh: z.string() }).partial().optional(),
       year: z.number(),
       abbr: z.string().optional(),
       /** Journal cover, or conference/publisher logo when no cover exists. */
@@ -85,4 +90,27 @@ const activities = defineCollection({
     }),
 });
 
-export const collections = { publications, projects, activities };
+/*
+ * Translations of activities and projects: src/content/translations/<collection>/<lang>/<id>.md
+ * holds only the translated texts (and body) of the entry with the same id; dates, links and
+ * related publications stay in the original. Missing translations fall back to English.
+ */
+const activityTranslations = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/translations/activities' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    location: z.string().optional(),
+  }),
+});
+
+const projectTranslations = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/translations/projects' }),
+  schema: z.object({
+    title: z.string().optional(),
+    summary: z.string(),
+    tags: z.array(z.string()).optional(),
+  }),
+});
+
+export const collections = { publications, projects, activities, activityTranslations, projectTranslations };

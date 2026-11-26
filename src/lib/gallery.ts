@@ -1,4 +1,5 @@
 import { countries, type Photo } from '../data/gallery';
+import { defaultLang, languages, type Lang } from '../i18n/config';
 
 /*
  * Flickr serves every photo at fixed sizes that share the same secret up to 1024px,
@@ -21,9 +22,12 @@ export interface GalleryPhoto extends Photo {
   full: string;
 }
 
-export function getGallery() {
+/** Countries with their photos; names in `lang` (from the ISO code, English names as written). */
+export function getGallery(lang: Lang) {
+  const names = new Intl.DisplayNames([languages[lang].intl], { type: 'region' });
   return countries.map((c) => ({
-      ...c,
+    ...c,
+    name: lang === defaultLang ? c.name : (names.of(c.flag.toUpperCase()) ?? c.name),
     photos: c.photos.map<GalleryPhoto>((p) => ({ ...p, thumb: thumbUrl(p.src), full: fullUrl(p.src) })),
   }));
 }

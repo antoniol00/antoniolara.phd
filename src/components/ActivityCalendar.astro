@@ -1,10 +1,23 @@
 ---
-import type { ActivityEntry } from '../lib/activities';
+import type { Activity } from '../lib/activities';
+import { languages, type Lang } from '../i18n/config';
+import { ui } from '../i18n/ui';
 
 interface Props {
-  items: ActivityEntry[];
+  items: Activity[];
+  lang: Lang;
 }
 
+const { lang } = Astro.props;
+const t = ui[lang].activities.calendar;
+// Texts for the client script; month names come from Intl in the browser.
+const i18n = {
+  locale: languages[lang].intl,
+  monthInitials: t.monthInitials,
+  nothing: t.nothing,
+  entry: t.entry,
+  entries: t.entries,
+};
 const events = Astro.props.items.map((n) => ({
   id: n.id,
   title: n.data.title,
@@ -14,24 +27,25 @@ const events = Astro.props.items.map((n) => ({
 }));
 ---
 
-<aside class="calendar" data-activity-calendar aria-label="Activity calendar">
+<aside class="calendar" data-activity-calendar aria-label={t.label}>
   <script type="application/json" data-events set:html={JSON.stringify(events)} />
+  <script type="application/json" data-i18n set:html={JSON.stringify(i18n)} />
 
   <div class="card">
     <div class="cal-head">
-      <button type="button" class="nav" data-prev aria-label="Previous month">‹</button>
+      <button type="button" class="nav" data-prev aria-label={t.prev}>‹</button>
       <span class="cal-title" data-title aria-live="polite"></span>
-      <button type="button" class="nav" data-next aria-label="Next month">›</button>
+      <button type="button" class="nav" data-next aria-label={t.next}>›</button>
     </div>
     <div class="weekdays" aria-hidden="true">
-      <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+      {t.weekdays.map((d) => <span>{d}</span>)}
     </div>
     <div class="grid" data-grid role="grid"></div>
     <ul class="month-events" data-month-events></ul>
   </div>
 
   <div class="card years" data-years>
-    <p class="years-title">Activity</p>
+    <p class="years-title">{t.overview}</p>
   </div>
 </aside>
 
@@ -54,7 +68,14 @@ const events = Astro.props.items.map((n) => ({
     category: string;
   }
 
-  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  interface I18n {
+    locale: string;
+    monthInitials: string[];
+    nothing: string;
+    entry: string;
+    entries: string;
+  }
+
   const pad = (n: number) => String(n).padStart(2, '0');
   const ymd = (y: number, m: number, d: number) => `${y}-${pad(m)}-${pad(d)}`;
   const emit = (name: string, detail: unknown) => document.dispatchEvent(new CustomEvent(name, { detail }));
@@ -69,6 +90,13 @@ const events = Astro.props.items.map((n) => ({
     const { signal } = abort;
 
     const events: CalEvent[] = JSON.parse(root.querySelector('[data-events]')!.textContent || '[]');
+    const i18n: I18n = JSON.parse(root.querySelector('[data-i18n]')!.textContent || '{}');
+    const upper = (s: string) => s.charAt(0).toLocaleUpperCase(i18n.locale) + s.slice(1);
+    const fmt = (opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(i18n.locale, { timeZone: 'UTC', ...opts });
+    const monthYear = fmt({ month: 'long', year: 'numeric' });
+    const dayMonth = fmt({ day: 'numeric', month: 'long' });
+    /** "November 2026", "Noviembre de 2026", "2026年11月". */
+    const monthTitle = (y: number, m: number) => upper(monthYear.format(new Date(Date.UTC(y, m - 1, 1))));
     const grid = root.querySelector<HTMLElement>('[data-grid]')!;
     const title = root.querySelector<HTMLElement>('[data-title]')!;
     const list = root.querySelector<HTMLElement>('[data-month-events]')!;
@@ -131,7 +159,7 @@ const events = Astro.props.items.map((n) => ({
     }
 
     function render() {
-      title.textContent = `${MONTHS[viewMonth - 1]} ${viewYear}`;
+      title.textContent = monthTitle(viewYear, viewMonth);
       grid.innerHTML = '';
       const first = new Date(Date.UTC(viewYear, viewMonth - 1, 1));
       const offset = (first.getUTCDay() + 6) % 7; // Monday first
@@ -161,7 +189,7 @@ const events = Astro.props.items.map((n) => ({
           if (!shares(next)) cell.classList.add('range-end');
           const names = dayEvents.map((e) => e.title);
           cell.title = names.join('\n');
-          cell.setAttribute('aria-label', `${d} ${MONTHS[viewMonth - 1]}: ${names.join(', ')}`);
+          cell.setAttribute('aria-label', `${dayMonth.format(new Date(Date.UTC(viewYear, viewMonth - 1, d)))}: ${names.join(', ')}`);
           // Prefer short events over long ranges when a day has both; colour by that event.
           const ordered = [...dayEvents].sort((a, b) => Number(longEvents.has(a)) - Number(longEvents.has(b)));
           cell.dataset.cat = ordered[0].category;
@@ -176,7 +204,7 @@ const events = Astro.props.items.map((n) => ({
       if (monthEvents.length === 0) {
         const li = document.createElement('li');
         li.className = 'empty';
-        li.textContent = 'Nothing this month.';
+        li.textContent = i18n.nothing;
         list.append(li);
       }
       for (const e of monthEvents) {
@@ -238,8 +266,8 @@ const events = Astro.props.items.map((n) => ({
         b.type = 'button';
         b.className = `month level-${Math.min(count, 3)}`;
         b.dataset.month = mk;
-        b.textContent = MONTHS[m - 1][0];
-        b.title = `${MONTHS[m - 1]} ${y}${count ? ` · ${count} ${count === 1 ? 'entry' : 'entries'}` : ''}`;
+        b.textContent = i18n.monthInitials[m - 1];
+        b.title = `${monthTitle(y, m)}${count ? ` · ${count} ${count === 1 ? i18n.entry : i18n.entries}` : ''}`;
         b.addEventListener('click', () => {
           show(y, m, { announce: false });
           emit('activities:goto-month', { year: y, month: m });
