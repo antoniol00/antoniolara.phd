@@ -18,5 +18,6 @@ detailsI18n:
 year: 2026
 abbr: JNIC 2026
 cover: ../../assets/publications/jnic2026.png
+pdf: /papers/jnic2026-hddaf.pdf
 venueUrl: https://www.incibe.es/eventos/JNIC/JNIC2026
 ---

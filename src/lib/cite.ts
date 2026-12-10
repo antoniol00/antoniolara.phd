@@ -86,7 +86,7 @@ function textCitation(pub: Pub): string {
     pub.type === 'journal'
       ? `${s.venue}${s.volume ? ` ${[s.volume, s.article].filter(Boolean).join(', ')}` : ''} (${pub.year}).`
       : `In ${s.venue}${s.pages ? `, pp. ${s.pages}` : ''} (${pub.year}).`;
-  const link = publicationLink(pub);
+  const link = publicationLink(pub, true);
   return [`${textAuthors(pub.authors)} ${title}${/[.?!]$/.test(title) ? '' : '.'}`, where, link]
     .filter(Boolean)
     .join(' ');
@@ -123,7 +123,7 @@ const protect = (s: string) => s.replace(/[\p{L}\p{N}]*\p{Lu}[\p{L}\p{N}]*\p{Lu}
 
 function bibtex(pub: Pub, key: string): string {
   const s = source(pub);
-  const doiUrl = pub.doi ? undefined : publicationLink(pub);
+  const doiUrl = pub.doi ? undefined : publicationLink(pub, true);
   const fields: [string, string | undefined][] = [
     ['author', pub.authors.map(fold).join(' and ')],
     ['title', latex(protect(citedTitle(pub)))],

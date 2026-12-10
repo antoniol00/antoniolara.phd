@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Lang } from '../i18n/config';
+import { url } from './url';
 
 export type Publication = CollectionEntry<'publications'>;
 
@@ -17,9 +18,20 @@ export async function getPublications(): Promise<Publication[]> {
   );
 }
 
+/**
+ * `pdf` is a URL or a file in public/ ("/papers/x.pdf"); the latter gets the base path,
+ * or the full site URL when `absolute` (citations are read outside the site).
+ */
+export function pdfUrl(pdf: string, absolute = false): string {
+  if (!pdf.startsWith('/')) return pdf;
+  return absolute ? new URL(url(pdf), import.meta.env.SITE).href : url(pdf);
+}
+
 /** Where the reader should land: DOI first, then open copies, then the venue. */
-export const publicationLink = (pub: Publication['data']) =>
-  pub.doi ? `https://doi.org/${pub.doi}` : (pub.url ?? pub.pdf ?? pub.venueUrl);
+export const publicationLink = (pub: Publication['data'], absolute = false) =>
+  pub.doi
+    ? `https://doi.org/${pub.doi}`
+    : (pub.url ?? (pub.pdf ? pdfUrl(pub.pdf, absolute) : undefined) ?? pub.venueUrl);
 
 /**
  * Translation of a non-English title for readers of `lang`, or undefined when none is needed:

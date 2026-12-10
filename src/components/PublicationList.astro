@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import CiteButton from './CiteButton.astro';
-import { publicationDetails, publicationLink, titleTranslation, type Publication } from '../lib/publications';
+import { pdfUrl, publicationDetails, publicationLink, titleTranslation, type Publication } from '../lib/publications';
 import { authorOrcids, orcidUrl } from '../data/authors';
 import type { Lang } from '../i18n/config';
 import { decimal } from '../i18n/format';
@@ -95,7 +95,7 @@ const self = 'Lara-Gutiérrez, A.';
               )}
               <CiteButton pub={pub} lang={lang} />
               {pub.pdf && (
-                <a class="pill" href={pub.pdf} target="_blank" rel="noopener">
+                <a class="pill" href={pdfUrl(pub.pdf)} target="_blank" rel="noopener">
                   <Icon name="file-text" size={12} /> PDF
                 </a>
               )}
