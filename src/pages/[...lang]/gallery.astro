@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import { langFromParam, langStaticPaths } from '../../i18n/config';
 import { ui } from '../../i18n/ui';
-import { getGallery } from '../../lib/gallery';
+import { getGallery, type ViewerPhoto } from '../../lib/gallery';
 import { url } from '../../lib/url';
 
 export const getStaticPaths = langStaticPaths;
@@ -11,77 +11,69 @@ export const getStaticPaths = langStaticPaths;
 const lang = langFromParam(Astro.params.lang);
 const t = ui[lang].gallery;
 const gallery = getGallery(lang);
+const shown = gallery.filter((g) => g.photos.length > 0);
+
+// Everything the viewer shows, already in this language (`<` escaped for the inline script).
+const viewerPhotos: ViewerPhoto[] = shown.flatMap((g) => g.photos.map(({ thumbWidth, thumbHeight, ...p }) => p));
+const data = JSON.stringify(viewerPhotos).replace(/</g, '\\u003c');
 ---
 
 <BaseLayout lang={lang} title={t.title} description={t.description}>
   <div class="stack">
     <header class="page-header">
       <h1>{t.title}</h1>
-      <p set:html={t.intro} />
-      {
-        gallery.length > 1 && (
-          <nav class="countries" aria-label={t.countries}>
-            {gallery.map((g) => (
+      <p>{t.intro}</p>
+      <nav class="countries" aria-label={t.countries}>
+        {
+          gallery.map((g) =>
+            g.photos.length ? (
               <a class="chip" href={`#${g.slug}`}>
-                <img class="flag" src={url(`/flags/${g.flag}.svg`)} alt="" width="20" height="14" />
-                {g.name}
-                <span class="n">{g.photos.length || t.soon}</span>
+                <img class="flag" src={url(`/flags/${g.code}.svg`)} alt="" width="20" height="14" />
+                {g.label}
+                <span class="n">{g.photos.length}</span>
               </a>
-            ))}
-          </nav>
-        )
-      }
+            ) : (
+              <span class="chip soon">
+                <img class="flag" src={url(`/flags/${g.code}.svg`)} alt="" width="20" height="14" />
+                {g.label}
+                <span class="n">{t.soon}</span>
+              </span>
+            ),
+          )
+        }
+      </nav>
     </header>
 
     {
-      gallery.map((g) => (
+      shown.map((g) => (
         <section id={g.slug} class="country">
           <div class="section-head">
             <h2>
-              <img class="flag" src={url(`/flags/${g.flag}.svg`)} alt="" width="22" height="15" />
-              {g.name}
+              <img class="flag" src={url(`/flags/${g.code}.svg`)} alt="" width="22" height="15" />
+              {g.label}
             </h2>
-            <span class="count">
-              {g.photos.length ? t.photos(g.photos.length) : t.comingSoon}
-            </span>
+            <span class="count">{t.photos(g.photos.length)}</span>
           </div>
-          {g.photos.length === 0 && (
-            <div class="placeholder">
-              <ul class="ph-grid" aria-hidden="true">
-                <li />
-                <li />
-                <li />
-              </ul>
-              <p class="ph-text">
-                <Icon name="map" size={16} /> {t.photosFrom(g.name)}
-              </p>
-            </div>
-          )}
           <ul class="photos">
-            {g.photos.map((p, i) => (
+            {g.photos.map((p) => (
               <li>
                 <button
                   type="button"
                   class="thumb"
-                  data-photo
-                  data-country={g.slug}
-                  data-index={i}
-                  data-full={p.full}
-                  data-page={p.page}
-                  data-title={p.title}
-                  data-place={g.name}
-                  style={`aspect-ratio: ${p.width} / ${p.height}`}
+                  data-photo={p.id}
+                  style={`aspect-ratio: ${p.thumbWidth} / ${p.thumbHeight}`}
                 >
                   <img
                     src={p.thumb}
-                    alt={p.title}
-                    width={p.width}
-                    height={p.height}
+                    alt={[p.title ?? p.place, p.date].filter(Boolean).join(', ')}
+                    width={p.thumbWidth}
+                    height={p.thumbHeight}
                     loading="lazy"
                     decoding="async"
                   />
                   <span class="overlay" aria-hidden="true">
-                    <span class="title">{p.title}</span>
+                    <span class="title">{p.title ?? p.place}</span>
+                    {p.date && <span class="date">{p.date}</span>}
                   </span>
                 </button>
               </li>
@@ -92,87 +84,515 @@ const gallery = getGallery(lang);
     }
   </div>
 
-  <dialog id="lightbox" aria-label={t.viewer}>
-    <div class="lb-stage">
-      <img class="lb-img" alt="" />
-      <button type="button" class="lb-nav prev" data-prev aria-label={t.prev}><Icon name="chevron-left" size={20} /></button>
-      <button type="button" class="lb-nav next" data-next aria-label={t.next}><Icon name="chevron-right" size={20} /></button>
-      <button type="button" class="lb-close" data-close aria-label={t.close}>
-        <Icon name="close" size={20} />
-      </button>
-    </div>
-    <div class="lb-bar">
-      <div class="lb-text">
-        <p class="lb-title"></p>
-        <p class="lb-place"></p>
+  <dialog
+    id="viewer"
+    class="viewer"
+    aria-label={t.viewer}
+    data-play={t.play}
+    data-pause={t.pause}
+    data-zoom={t.zoom}
+    data-fit={t.fit}
+    data-loading={t.loadingFull}
+    data-full={t.full}
+  >
+    <div class="v-main">
+      <div class="v-bar">
+        <div class="v-heading">
+          <p class="v-title"></p>
+          <p class="v-sub"></p>
+        </div>
+        <span class="v-status" aria-live="polite"></span>
+        <div class="v-tools">
+          <button type="button" class="v-btn" data-play aria-label={t.play} title={t.play}>
+            <Icon name="play" size={18} class="i-play" />
+            <Icon name="pause" size={18} class="i-pause" />
+          </button>
+          <button type="button" class="v-btn" data-zoom aria-label={t.zoom} title={t.zoom}>
+            <Icon name="zoom-in" size={18} class="i-zoom-in" />
+            <Icon name="zoom-out" size={18} class="i-zoom-out" />
+          </button>
+          <button
+            type="button"
+            class="v-btn"
+            data-info
+            aria-label={t.info}
+            title={t.info}
+            aria-pressed="false"
+            aria-controls="viewer-info"
+          >
+            <Icon name="info" size={18} />
+          </button>
+          <a class="v-btn" data-download href="#" download aria-label={t.download} title={t.download}>
+            <Icon name="download" size={18} />
+          </a>
+          <button type="button" class="v-btn" data-close aria-label={t.close} title={t.close}>
+            <Icon name="close" size={18} />
+          </button>
+        </div>
       </div>
-      <span class="lb-count"></span>
-      <a class="pill lb-flickr" href="#" target="_blank" rel="noopener">
-        <Icon name="external-link" size={14} /> {t.flickr}
-      </a>
+
+      <div class="v-stage" tabindex="-1">
+        <img class="v-img" alt="" draggable="false" />
+        <button type="button" class="v-nav prev" data-prev aria-label={t.prev}>
+          <Icon name="chevron-left" size={20} />
+        </button>
+        <button type="button" class="v-nav next" data-next aria-label={t.next}>
+          <Icon name="chevron-right" size={20} />
+        </button>
+        <p class="v-hint" aria-hidden="true">{t.hint}</p>
+      </div>
+
+      <div class="v-strip"></div>
     </div>
+
+    <aside id="viewer-info" class="v-info" aria-label={t.info}>
+      <section class="v-section v-where">
+        <h3>{t.location}</h3>
+        <div class="v-map"></div>
+        <dl data-details="location"></dl>
+        <a class="v-maplink" href="#" target="_blank" rel="noopener">
+          <Icon name="external-link" size={14} />
+          {t.openMap}
+        </a>
+      </section>
+      <section class="v-section">
+        <h3>{t.capture}</h3>
+        <dl data-details="capture"></dl>
+      </section>
+      <section class="v-section">
+        <h3>{t.file}</h3>
+        <dl data-details="file"></dl>
+      </section>
+    </aside>
   </dialog>
+
+  <script type="application/json" id="gallery-data" set:html={data} />
 </BaseLayout>
 
 <script>
-  function initGallery() {
-    const dialog = document.querySelector<HTMLDialogElement>('#lightbox');
-    if (!dialog) return;
-    const img = dialog.querySelector<HTMLImageElement>('.lb-img')!;
-    const title = dialog.querySelector<HTMLElement>('.lb-title')!;
-    const place = dialog.querySelector<HTMLElement>('.lb-place')!;
-    const count = dialog.querySelector<HTMLElement>('.lb-count')!;
-    const flickr = dialog.querySelector<HTMLAnchorElement>('.lb-flickr')!;
-    const thumbs = [...document.querySelectorAll<HTMLButtonElement>('[data-photo]')];
-    let group: HTMLButtonElement[] = [];
-    let index = 0;
+  import type * as Leaflet from 'leaflet';
+  import type { Detail, ViewerPhoto } from '../../lib/gallery';
 
-    const show = (i: number) => {
+  type LeafletModule = typeof Leaflet;
+
+  function initGallery() {
+    const dialog = document.querySelector<HTMLDialogElement>('#viewer');
+    const source = document.querySelector('#gallery-data');
+    if (!dialog || !source || dialog.dataset.bound) return;
+    dialog.dataset.bound = 'true';
+
+    const photos: ViewerPhoto[] = JSON.parse(source.textContent ?? '[]');
+    const byId = new Map(photos.map((p) => [p.id, p]));
+    const labels = dialog.dataset;
+    const $ = <T extends Element>(selector: string) => dialog.querySelector<T>(selector)!;
+    const stage = $<HTMLElement>('.v-stage');
+    const img = $<HTMLImageElement>('.v-img');
+    const title = $<HTMLElement>('.v-title');
+    const sub = $<HTMLElement>('.v-sub');
+    const status = $<HTMLElement>('.v-status');
+    const strip = $<HTMLElement>('.v-strip');
+    const playBtn = $<HTMLButtonElement>('[data-play]');
+    const zoomBtn = $<HTMLButtonElement>('[data-zoom]');
+    const infoBtn = $<HTMLButtonElement>('[data-info]');
+    const download = $<HTMLAnchorElement>('[data-download]');
+    const mapEl = $<HTMLElement>('.v-map');
+    const mapLink = $<HTMLAnchorElement>('.v-maplink');
+    const where = $<HTMLElement>('.v-where');
+    const lists = {
+      capture: $<HTMLElement>('[data-details="capture"]'),
+      location: $<HTMLElement>('[data-details="location"]'),
+      file: $<HTMLElement>('[data-details="file"]'),
+    };
+
+    let group: ViewerPhoto[] = [];
+    let index = 0;
+    let current: ViewerPhoto | undefined;
+
+    /* ---------- zoom and pan ----------
+     * The image box is fitted into the stage (box), then moved and scaled with a transform
+     * (origin top left): a point p of the box is drawn at box.x + tx + s·p.
+     */
+    let s = 1;
+    let tx = 0;
+    let ty = 0;
+    let box = { x: 0, y: 0, w: 1, h: 1 };
+    let view = { w: 1, h: 1 };
+    let fullFor = '';
+    let animTimer = 0;
+
+    const zoomed = () => s > 1.001;
+    const oneToOne = () => (current ? Math.max(2, current.width / (box.w * devicePixelRatio)) : 2);
+    const maxScale = () => oneToOne() * 2;
+
+    function clamp() {
+      const w = box.w * s;
+      const h = box.h * s;
+      tx = w <= view.w ? (box.w - w) / 2 : Math.min(-box.x, Math.max(view.w - box.x - w, tx));
+      ty = h <= view.h ? (box.h - h) / 2 : Math.min(-box.y, Math.max(view.h - box.y - h, ty));
+    }
+
+    function apply() {
+      clamp();
+      img.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+      dialog!.classList.toggle('zoomed', zoomed());
+      const label = zoomed() ? labels.fit! : labels.zoom!;
+      zoomBtn.setAttribute('aria-label', label);
+      zoomBtn.title = label;
+      if (zoomed()) loadFull();
+    }
+
+    function fit() {
+      if (!current) return;
+      const r = stage.getBoundingClientRect();
+      view = { w: r.width, h: r.height };
+      const k = Math.min(r.width / current.width, r.height / current.height);
+      const w = current.width * k;
+      const h = current.height * k;
+      box = { x: (r.width - w) / 2, y: (r.height - h) / 2, w, h };
+      Object.assign(img.style, { left: `${box.x}px`, top: `${box.y}px`, width: `${w}px`, height: `${h}px` });
+      apply();
+    }
+
+    /** Zoom to scale `next` keeping the stage point (cx, cy) still. */
+    function zoomAt(next: number, cx: number, cy: number) {
+      next = Math.min(maxScale(), Math.max(1, next));
+      const px = (cx - box.x - tx) / s;
+      const py = (cy - box.y - ty) / s;
+      s = next;
+      tx = cx - box.x - s * px;
+      ty = cy - box.y - s * py;
+      apply();
+    }
+
+    function animate() {
+      img.classList.add('animating');
+      clearTimeout(animTimer);
+      animTimer = window.setTimeout(() => img.classList.remove('animating'), 250);
+    }
+
+    function toggleZoom(cx = view.w / 2, cy = view.h / 2) {
+      animate();
+      stopPlaying();
+      if (zoomed()) {
+        s = 1;
+        apply();
+      } else zoomAt(oneToOne(), cx, cy);
+    }
+
+    /** Swap in the full-resolution file the first time a photo is zoomed. */
+    function loadFull() {
+      const p = current;
+      if (!p || fullFor === p.id) return;
+      fullFor = p.id;
+      setStatus(labels.loading!, true);
+      const hi = new Image();
+      hi.src = p.full;
+      hi.decode()
+        .then(() => {
+          if (current !== p) return;
+          img.src = p.full;
+          setStatus(`${labels.full} · ${p.fullSize}`);
+        })
+        .catch(() => current === p && setStatus(''));
+    }
+
+    function setStatus(text: string, busy = false) {
+      status.textContent = text;
+      status.classList.toggle('busy', busy);
+    }
+
+    /* ---------- showing a photo ---------- */
+
+    function fill(list: HTMLElement, rows: Detail[]) {
+      list.replaceChildren(
+        ...rows.flatMap(([label, value]) => {
+          const dt = document.createElement('dt');
+          dt.textContent = label;
+          const dd = document.createElement('dd');
+          dd.textContent = value;
+          return [dt, dd];
+        }),
+      );
+    }
+
+    function buildStrip() {
+      strip.replaceChildren(
+        ...group.map((p, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.addEventListener('click', () => show(i));
+          const thumb = document.createElement('img');
+          thumb.src = p.thumb;
+          thumb.alt = p.title ?? p.place;
+          thumb.loading = 'lazy';
+          thumb.decoding = 'async';
+          b.append(thumb);
+          return b;
+        }),
+      );
+    }
+
+    function show(i: number) {
       index = (i + group.length) % group.length;
-      const t = group[index];
+      const p = group[index];
+      current = p;
+      s = 1;
+      fullFor = '';
+      setStatus('');
       img.classList.remove('loaded');
       img.onload = () => img.classList.add('loaded');
-      img.src = t.dataset.full!;
-      img.alt = t.dataset.title ?? '';
-      title.textContent = t.dataset.title ?? '';
-      place.textContent = t.dataset.place ?? '';
-      count.textContent = `${index + 1} / ${group.length}`;
-      flickr.href = t.dataset.page!;
+      // The grid thumbnail (already loaded) stands in until the large version is decoded.
+      img.src = p.thumb;
+      img.alt = p.title ?? p.place;
+      const large = new Image();
+      large.src = p.large;
+      large
+        .decode()
+        .then(() => current === p && fullFor !== p.id && (img.src = p.large))
+        .catch(() => {});
+      fit();
+
+      title.textContent = p.title ?? p.place;
+      sub.textContent = [`${index + 1} / ${group.length}`, p.title && p.place, p.date].filter(Boolean).join(' · ');
+      download.href = p.full;
+      download.setAttribute('download', `${p.id}.avif`);
+      fill(lists.capture, p.capture);
+      fill(lists.location, p.location);
+      fill(lists.file, p.file);
+      where.classList.toggle('no-gps', !p.gps);
+      if (p.gps) mapLink.href = `https://www.openstreetmap.org/?mlat=${p.gps.lat}&mlon=${p.gps.lon}#map=17/${p.gps.lat}/${p.gps.lon}`;
+      updateMap();
+
+      strip.querySelectorAll('button').forEach((b, j) => {
+        if (j === index) {
+          b.setAttribute('aria-current', 'true');
+          strip.scrollTo({ left: b.offsetLeft - (strip.clientWidth - b.clientWidth) / 2, behavior: 'smooth' });
+        } else b.removeAttribute('aria-current');
+      });
       // Warm up the neighbours.
-      for (const d of [1, -1]) {
-        const n = group[(index + d + group.length) % group.length];
-        if (n) new Image().src = n.dataset.full!;
+      for (const d of [1, -1]) new Image().src = group[(index + d + group.length) % group.length].large;
+      history.replaceState(history.state, '', `#${p.id}`);
+    }
+
+    function open(id: string) {
+      const p = byId.get(id);
+      if (!p) return;
+      group = photos.filter((o) => o.country === p.country);
+      buildStrip();
+      dialog!.showModal();
+      // Keyboard focus on the photo (arrows, +/-) rather than on the first toolbar button.
+      stage.focus({ preventScroll: true });
+      setInfo(wideQuery.matches && readInfoPref() !== 'closed');
+      show(group.indexOf(p));
+      dialog!.classList.add('hinting');
+      window.setTimeout(() => dialog!.classList.remove('hinting'), 3500);
+    }
+
+    /* ---------- details panel and map ---------- */
+
+    const wideQuery = window.matchMedia('(min-width: 900px)');
+    const readInfoPref = () => {
+      try {
+        return localStorage.getItem('gallery-info');
+      } catch {
+        return null;
       }
     };
 
-    thumbs.forEach((t) =>
-      t.addEventListener('click', () => {
-        group = thumbs.filter((o) => o.dataset.country === t.dataset.country);
-        show(group.indexOf(t));
-        dialog.showModal();
-      }),
+    function setInfo(on: boolean, remember = false) {
+      dialog!.classList.toggle('info-open', on);
+      infoBtn.setAttribute('aria-pressed', String(on));
+      if (remember && wideQuery.matches) {
+        try {
+          localStorage.setItem('gallery-info', on ? 'open' : 'closed');
+        } catch {
+          /* private mode */
+        }
+      }
+      requestAnimationFrame(() => {
+        fit();
+        updateMap();
+      });
+    }
+
+    let L: LeafletModule | undefined;
+    let map: Leaflet.Map | undefined;
+    let marker: Leaflet.Marker | undefined;
+
+    const pin = (Lf: LeafletModule, dir?: number) =>
+      Lf.divIcon({
+        className: 'v-pin',
+        html: `${dir === undefined ? '' : `<span class="v-cone" style="transform: rotate(${dir}deg)"></span>`}<span class="v-dot"></span>`,
+        iconSize: [64, 64],
+        iconAnchor: [32, 32],
+      });
+
+    async function updateMap() {
+      const p = current;
+      if (!p?.gps || !dialog!.classList.contains('info-open')) return;
+      if (!L) {
+        const [mod] = await Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')]);
+        L = ((mod as { default?: LeafletModule }).default ?? mod) as LeafletModule;
+      }
+      if (current !== p || !p.gps) return;
+      const pos: [number, number] = [p.gps.lat, p.gps.lon];
+      if (!map) {
+        map = L.map(mapEl, { scrollWheelZoom: 'center', attributionControl: true }).setView(pos, 15);
+        map.attributionControl.setPrefix(false);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution:
+            '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+        }).addTo(map);
+        marker = L.marker(pos, { icon: pin(L, p.gps.dir), keyboard: false, interactive: false }).addTo(map);
+      } else {
+        map.invalidateSize();
+        map.setView(pos, Math.max(map.getZoom(), 13));
+        marker!.setLatLng(pos).setIcon(pin(L, p.gps.dir));
+      }
+    }
+
+    /* ---------- slideshow ---------- */
+
+    let playTimer = 0;
+    function setPlaying(on: boolean) {
+      clearInterval(playTimer);
+      playTimer = on ? window.setInterval(() => show(index + 1), 5000) : 0;
+      dialog!.classList.toggle('playing', on);
+      const label = on ? labels.pause! : labels.play!;
+      playBtn.setAttribute('aria-label', label);
+      playBtn.title = label;
+    }
+    const stopPlaying = () => playTimer && setPlaying(false);
+    /** Manual navigation restarts the slideshow's clock. */
+    const go = (d: number) => {
+      show(index + d);
+      if (playTimer) setPlaying(true);
+    };
+
+    /* ---------- events ---------- */
+
+    document.querySelectorAll<HTMLButtonElement>('[data-photo]').forEach((b) =>
+      b.addEventListener('click', () => open(b.dataset.photo!)),
     );
-    dialog.querySelector('[data-prev]')!.addEventListener('click', () => show(index - 1));
-    dialog.querySelector('[data-next]')!.addEventListener('click', () => show(index + 1));
-    dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', (e) => {
-      if (e.target === dialog) dialog.close();
-    });
-    dialog.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') show(index + 1);
-      if (e.key === 'ArrowLeft') show(index - 1);
+    $('[data-prev]').addEventListener('click', () => go(-1));
+    $('[data-next]').addEventListener('click', () => go(1));
+    $('[data-close]').addEventListener('click', () => dialog.close());
+    playBtn.addEventListener('click', () => setPlaying(!playTimer));
+    zoomBtn.addEventListener('click', () => toggleZoom());
+    infoBtn.addEventListener('click', () => setInfo(!dialog.classList.contains('info-open'), true));
+
+    dialog.addEventListener('close', () => {
+      setPlaying(false);
+      current = undefined;
+      img.removeAttribute('src');
+      const country = group[0]?.country;
+      history.replaceState(history.state, '', country ? `#${country}` : location.pathname);
     });
 
-    // Swipe on touch screens.
-    let x0: number | null = null;
-    dialog.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
-    dialog.addEventListener('touchend', (e) => {
-      if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
-      x0 = null;
+    dialog.addEventListener('keydown', (e) => {
+      if (e.target instanceof HTMLElement && e.target.closest('.v-map')) return;
+      if (e.key === 'ArrowRight') go(1);
+      else if (e.key === 'ArrowLeft') go(-1);
+      else if (e.key === 'i') setInfo(!dialog.classList.contains('info-open'), true);
+      else if (e.key === '+' || e.key === '=') zoomAt(s * 1.5, view.w / 2, view.h / 2);
+      else if (e.key === '-') zoomAt(s / 1.5, view.w / 2, view.h / 2);
+      else if (e.key === '0') toggleZoom();
+      else return;
+      e.preventDefault();
     });
+
+    new ResizeObserver(() => current && fit()).observe(stage);
+
+    const at = (e: { clientX: number; clientY: number }) => {
+      const r = stage.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    };
+
+    stage.addEventListener(
+      'wheel',
+      (e) => {
+        e.preventDefault();
+        stopPlaying();
+        const p = at(e);
+        zoomAt(s * Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.002)), p.x, p.y);
+      },
+      { passive: false },
+    );
+    stage.addEventListener('dblclick', (e) => {
+      if ((e.target as Element).closest('button')) return;
+      const p = at(e);
+      toggleZoom(p.x, p.y);
+    });
+
+    // Drag to pan, pinch to zoom, swipe to change photo, double tap to zoom.
+    const pointers = new Map<number, { x: number; y: number }>();
+    let pinch: { d: number; s: number } | null = null;
+    let press: { x: number; y: number; t: number } | null = null;
+    let lastTap = { t: 0, x: 0, y: 0 };
+    const spread = () => {
+      const [a, b] = [...pointers.values()];
+      return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    };
+
+    stage.addEventListener('pointerdown', (e) => {
+      if ((e.target as Element).closest('button')) return;
+      stage.setPointerCapture(e.pointerId);
+      const p = at(e);
+      pointers.set(e.pointerId, p);
+      if (pointers.size === 1) press = { ...p, t: Date.now() };
+      if (pointers.size === 2) {
+        pinch = { d: spread().d, s };
+        press = null;
+        stopPlaying();
+      }
+    });
+    stage.addEventListener('pointermove', (e) => {
+      const prev = pointers.get(e.pointerId);
+      if (!prev) return;
+      const p = at(e);
+      pointers.set(e.pointerId, p);
+      if (pinch && pointers.size === 2) {
+        const now = spread();
+        zoomAt((pinch.s * now.d) / pinch.d, now.x, now.y);
+      } else if (pointers.size === 1 && zoomed()) {
+        tx += p.x - prev.x;
+        ty += p.y - prev.y;
+        dialog.classList.add('panning');
+        apply();
+      }
+    });
+    const release = (e: PointerEvent) => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.delete(e.pointerId);
+      if (pointers.size < 2) pinch = null;
+      dialog.classList.remove('panning');
+      const start = press;
+      press = null;
+      if (!start || e.type === 'pointercancel' || pointers.size > 0) return;
+      const p = at(e);
+      const dx = p.x - start.x;
+      const dy = p.y - start.y;
+      if (!zoomed() && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        go(dx < 0 ? 1 : -1);
+        return;
+      }
+      // Mice get dblclick; touch and pens need their own double tap.
+      if (e.pointerType === 'mouse' || Math.hypot(dx, dy) > 10 || Date.now() - start.t > 300) return;
+      const now = Date.now();
+      if (now - lastTap.t < 320 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 30) {
+        toggleZoom(p.x, p.y);
+        lastTap.t = 0;
+      } else lastTap = { t: now, ...p };
+    };
+    stage.addEventListener('pointerup', release);
+    stage.addEventListener('pointercancel', release);
+
+    // A link to a photo (#<id>) opens it.
+    const linked = decodeURIComponent(location.hash.slice(1));
+    if (byId.has(linked)) open(linked);
   }
+
   document.addEventListener('astro:page-load', initGallery);
 </script>
 
@@ -182,7 +602,6 @@ const gallery = getGallery(lang);
     flex-direction: column;
     gap: 3.5rem;
   }
-  .page-header a { color: var(--accent-soft); }
   .countries {
     display: flex;
     flex-wrap: wrap;
@@ -204,11 +623,16 @@ const gallery = getGallery(lang);
       border-color var(--dur-fast) var(--ease),
       background-color var(--dur-fast) var(--ease);
   }
-  .chip:hover {
+  a.chip:hover {
     color: var(--fg);
     border-color: var(--border-strong);
     background-color: var(--bg-soft);
   }
+  .chip.soon {
+    color: var(--fg-mute);
+    border-style: dashed;
+  }
+  .chip.soon .flag { opacity: 0.6; }
   .chip .n {
     font-family: var(--font-mono);
     font-size: 0.75rem;
@@ -264,157 +688,374 @@ const gallery = getGallery(lang);
     height: 100%;
     object-fit: cover;
   }
-  /* The photo's title shows on hover and keyboard focus. */
+  /* Place and date show on hover and keyboard focus. */
   .overlay {
     position: absolute;
     inset: 0;
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 0;
     padding: 0.75rem 1rem;
-    background: linear-gradient(180deg, transparent 55%, rgb(0 0 0 / 0.55));
+    background: linear-gradient(180deg, transparent 55%, rgb(0 0 0 / 0.6));
+    color: #fff;
+    text-align: left;
     opacity: 0;
     transition: opacity var(--dur-menu) var(--ease);
   }
   .overlay .title {
-    color: #fff;
     font-size: 0.875rem;
     font-weight: 600;
-    text-align: left;
+  }
+  .overlay .date {
+    font-size: 0.8125rem;
+    color: rgb(255 255 255 / 0.8);
   }
   .thumb:hover .overlay,
   .thumb:focus-visible .overlay { opacity: 1; }
+</style>
 
-  /* ----- placeholder ----- */
-  .placeholder {
-    position: relative;
-  }
-  .ph-grid {
-    list-style: none;
-    display: grid;
-    grid-template-columns: 1.4fr 0.8fr 1.2fr;
-    gap: 1rem;
-    height: 10rem;
-  }
-  .ph-grid li {
-    border-radius: 12px;
-    background-color: var(--bg-soft);
-  }
-  .ph-text {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 0.875rem;
-    color: var(--fg-soft);
-    background-color: var(--bg);
-    white-space: nowrap;
-    transform: translate(-50%, -50%);
-  }
-  .ph-text :global(svg) { color: var(--fg-mute); }
-  @media (max-width: 560px) {
-    .ph-grid { grid-template-columns: 1.3fr 1fr; height: 8rem; }
-    .ph-grid li:nth-child(3) { display: none; }
-  }
-
-  /* ----- lightbox ----- */
-  dialog {
-    width: min(94vw, 76rem);
+<style is:global>
+  /* ----- viewer: always dark, whatever the site theme ----- */
+  .viewer {
+    --v-bg: #05090e;
+    --v-panel: #0b1119;
+    --v-line: rgb(255 255 255 / 0.08);
+    --v-fg: #e5ebf2;
+    --v-mute: #8fa0b3;
+    --v-control: rgb(255 255 255 / 0.1);
+    --v-control-hover: rgb(255 255 255 / 0.2);
+    width: 100vw;
+    height: 100dvh;
     max-width: none;
-    max-height: 94vh;
+    max-height: none;
+    margin: 0;
     padding: 0;
     border: none;
-    border-radius: 16px;
+    background: var(--v-bg);
+    color: var(--v-fg);
     overflow: hidden;
-    background: #0b1119;
-    color: #e5ebf2;
-    box-shadow: var(--shadow-lg);
   }
-  dialog[open] { animation: pop var(--dur-menu) var(--ease); }
-  @keyframes pop {
-    from { opacity: 0; transform: scale(0.98); }
-  }
-  dialog::backdrop {
-    background: rgb(6 12 20 / 0.85);
-  }
-  .lb-stage {
-    position: relative;
+  .viewer[open] {
     display: grid;
-    place-items: center;
-    min-height: 40vh;
-    background: #05090e;
+    grid-template-columns: minmax(0, 1fr) auto;
+    animation: v-in var(--dur-menu) var(--ease);
   }
-  .lb-img {
-    max-width: 100%;
-    max-height: calc(94vh - 4.5rem);
-    object-fit: contain;
-    opacity: 0;
-    transition: opacity var(--dur-menu) var(--ease);
+  @keyframes v-in {
+    from { opacity: 0; }
   }
-  .lb-img:global(.loaded) { opacity: 1; }
-  .lb-nav,
-  .lb-close {
-    position: absolute;
+  .viewer::backdrop { background: var(--v-bg); }
+  /* The page behind does not scroll while the viewer is open. */
+  html:has(.viewer[open]) { overflow: hidden; }
+
+  .v-main {
     display: grid;
-    place-items: center;
-    padding: 0;
-    border: none;
-    border-radius: 10px;
-    color: #fff;
-    background: rgb(255 255 255 / 0.12);
-    backdrop-filter: blur(8px);
-    cursor: pointer;
-    transition: background-color var(--dur-fast) var(--ease);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-width: 0;
+    height: 100dvh;
   }
-  .lb-nav {
-    top: 50%;
-    width: 2.75rem;
-    height: 2.75rem;
-    margin-top: -1.375rem;
-  }
-  .lb-nav.prev { left: 1rem; }
-  .lb-nav.next { right: 1rem; }
-  .lb-close {
-    top: 0.75rem;
-    right: 0.75rem;
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-  .lb-nav:hover,
-  .lb-close:hover {
-    background: rgb(255 255 255 / 0.24);
-  }
-  .lb-bar {
+
+  /* top bar */
+  .v-bar {
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: 0.75rem 1rem;
+    padding: 8px 12px 8px 20px;
   }
-  .lb-text { flex: 1; min-width: 0; }
-  .lb-title {
+  .v-heading {
+    flex: 1;
+    min-width: 0;
+  }
+  .v-title {
     font-weight: 600;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .lb-place,
-  .lb-count {
+  .v-sub,
+  .v-status {
     font-size: 0.8125rem;
-    color: #8fa0b3;
+    color: var(--v-mute);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .v-status.busy::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 8px;
+    border: 2px solid var(--v-mute);
+    border-right-color: transparent;
+    border-radius: 50%;
+    vertical-align: -1px;
+    animation: v-spin 0.8s linear infinite;
+  }
+  @keyframes v-spin {
+    to { transform: rotate(360deg); }
+  }
+  .v-tools {
+    display: flex;
+    gap: 4px;
+  }
+  .v-btn,
+  .v-nav {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    color: var(--v-fg);
+    background: transparent;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  }
+  .v-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .v-btn:hover {
+    color: #fff;
+    background: var(--v-control);
+  }
+  .v-btn[aria-pressed='true'] { background: var(--v-control); }
+  .v-btn .i-pause,
+  .v-btn .i-zoom-out,
+  .viewer.playing .v-btn .i-play,
+  .viewer.zoomed .v-btn .i-zoom-in { display: none; }
+  .viewer.playing .v-btn .i-pause,
+  .viewer.zoomed .v-btn .i-zoom-out { display: block; }
+
+  /* stage */
+  .v-stage {
+    position: relative;
+    overflow: hidden;
+    touch-action: none;
+    cursor: zoom-in;
+    user-select: none;
+    outline: none;
+  }
+  .viewer.zoomed .v-stage { cursor: grab; }
+  .viewer.zoomed.panning .v-stage { cursor: grabbing; }
+  .v-img {
+    position: absolute;
+    max-width: none;
+    transform-origin: 0 0;
+    opacity: 0;
+    transition: opacity var(--dur-menu) var(--ease);
+    will-change: transform;
+  }
+  .v-img.loaded { opacity: 1; }
+  .v-img.animating {
+    transition:
+      opacity var(--dur-menu) var(--ease),
+      transform var(--dur-menu) var(--ease);
+  }
+  .v-nav {
+    position: absolute;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    background: var(--v-control);
+    backdrop-filter: blur(8px);
+    transition: background-color var(--dur-fast) var(--ease), opacity var(--dur-menu) var(--ease);
+  }
+  .v-nav:hover { background: var(--v-control-hover); }
+  .v-nav.prev { left: 16px; }
+  .v-nav.next { right: 16px; }
+  .viewer.zoomed .v-nav {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .v-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 0.8125rem;
+    color: var(--v-fg);
+    background: rgb(0 0 0 / 0.55);
+    white-space: nowrap;
+    transform: translateX(-50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-enter) var(--ease);
+  }
+  .viewer.hinting:not(.zoomed) .v-hint { opacity: 1; }
+
+  /* filmstrip */
+  .v-strip {
+    display: flex;
+    gap: 8px;
+    padding: 8px 20px 12px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--v-control-hover) transparent;
+  }
+  .v-strip button {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--v-panel);
+    opacity: 0.5;
+    cursor: pointer;
+    transition: opacity var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+  }
+  .v-strip button:hover { opacity: 0.85; }
+  .v-strip button[aria-current] {
+    opacity: 1;
+    box-shadow: 0 0 0 2px var(--v-fg);
+  }
+  .v-strip img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* details panel */
+  .v-info {
+    display: none;
+    width: 22rem;
+    height: 100dvh;
+    padding: 20px;
+    overflow-y: auto;
+    border-left: 1px solid var(--v-line);
+    background: var(--v-panel);
+    scrollbar-width: thin;
+    scrollbar-color: var(--v-control-hover) transparent;
+  }
+  .viewer.info-open .v-info {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .v-section h3 {
+    margin-bottom: 12px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--v-mute);
+  }
+  /* Label above value; 12px between pairs. */
+  .v-section dl {
+    display: grid;
+    row-gap: 2px;
+    margin: 0;
+  }
+  .v-section dt {
+    font-size: 0.75rem;
+    color: var(--v-mute);
+  }
+  .v-section dd {
+    margin: 0 0 10px;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
     font-variant-numeric: tabular-nums;
   }
-  .lb-flickr {
-    color: #e5ebf2;
-    background: transparent;
-    border-color: rgb(255 255 255 / 0.2);
+  .v-section dd:last-child { margin-bottom: 0; }
+  .v-map {
+    height: 200px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #1a2533;
   }
-  a.lb-flickr:hover {
-    color: #fff;
-    background: rgb(255 255 255 / 0.1);
-    border-color: rgb(255 255 255 / 0.4);
+  .v-where.no-gps .v-map,
+  .v-where.no-gps .v-maplink { display: none; }
+  .v-maplink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8125rem;
+    color: var(--v-fg);
+  }
+  .v-maplink:hover { color: #fff; text-decoration: underline; }
+
+  /* Leaflet in the dark viewer: darkened tiles, quiet controls. */
+  .v-map .leaflet-container { background: #1a2533; }
+  .v-map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9) saturate(0.5); }
+  .v-map .leaflet-bar a {
+    color: var(--v-fg);
+    background: var(--v-panel);
+    border-color: var(--v-line);
+  }
+  .v-map .leaflet-bar a:hover { background: #1a2533; }
+  .v-map .leaflet-control-attribution {
+    font-size: 0.6875rem;
+    color: var(--v-mute);
+    background: rgb(11 17 25 / 0.8);
+  }
+  .v-map .leaflet-control-attribution a { color: var(--v-fg); }
+  .v-pin { pointer-events: none; }
+  .v-dot {
+    position: absolute;
+    left: 25px;
+    top: 25px;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #3d8bfd;
+    box-shadow: 0 0 0 4px rgb(61 139 253 / 0.3);
+  }
+  /* View direction: a cone pointing where the camera faced (0° = north). */
+  .v-cone {
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from -25deg, rgb(61 139 253 / 0.45) 0deg 50deg, transparent 50deg);
+    -webkit-mask: radial-gradient(circle, #000 0 31px, transparent 32px);
+    mask: radial-gradient(circle, #000 0 31px, transparent 32px);
+  }
+
+  /* Phones and narrow windows: the details slide up over the photo. */
+  @media (max-width: 899px) {
+    .viewer[open] { grid-template-columns: minmax(0, 1fr); }
+    .v-bar { padding-left: 16px; gap: 8px; }
+    .v-status { display: none; }
+    .v-tools { gap: 0; }
+    .v-btn { width: 36px; }
+    .v-nav { display: none; }
+    .v-strip { padding-inline: 16px; }
+    .v-info,
+    .viewer.info-open .v-info {
+      position: fixed;
+      inset: auto 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      width: auto;
+      height: auto;
+      max-height: 65dvh;
+      padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+      border-left: none;
+      border-top: 1px solid var(--v-line);
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 -16px 40px rgb(0 0 0 / 0.5);
+      transform: translateY(100%);
+      visibility: hidden;
+      transition:
+        transform var(--dur-enter) var(--ease),
+        visibility 0s linear var(--dur-enter);
+    }
+    .viewer.info-open .v-info {
+      transform: none;
+      visibility: visible;
+      transition: transform var(--dur-enter) var(--ease);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .viewer[open],
+    .v-img,
+    .v-info { animation: none; transition: none; }
   }
 </style>

@@ -1,0 +1,1710 @@
+[
+  {
+    "id": "2023-07-08-img-1844",
+    "source": "IMG_1844.JPG",
+    "country": "kr",
+    "taken": "2023-07-08T22:30:12+09:00",
+    "zone": "Asia/Seoul",
+    "width": 3024,
+    "height": 4032,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 1760073,
+      "large": 515263,
+      "thumb": 68698
+    },
+    "gps": {
+      "lat": 37.56144,
+      "lon": 126.98596,
+      "alt": 37,
+      "dir": 354
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 14 Pro Max",
+      "lens": "iPhone 14 Pro Max back triple camera 6.86mm f/1.78",
+      "focal": 6.86,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.016667,
+      "iso": 640,
+      "flash": false
+    },
+    "format": {
+      "type": "JPEG",
+      "profile": "Display P3",
+      "bytes": 2274351,
+      "software": "16.6"
+    }
+  },
+  {
+    "id": "2023-07-09-img-1846",
+    "source": "IMG_1846.JPG",
+    "country": "kr",
+    "taken": "2023-07-09T13:43:39+09:00",
+    "zone": "Asia/Seoul",
+    "width": 3024,
+    "height": 4032,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 1754417,
+      "large": 635997,
+      "thumb": 84887
+    },
+    "gps": {
+      "lat": 37.56143,
+      "lon": 126.9892,
+      "alt": 46,
+      "dir": 193
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 14 Pro Max",
+      "lens": "iPhone 14 Pro Max back triple camera 6.86mm f/1.78",
+      "focal": 6.86,
+      "focal35": 43,
+      "aperture": 1.78,
+      "exposure": 0.00104,
+      "iso": 80,
+      "flash": false
+    },
+    "format": {
+      "type": "JPEG",
+      "profile": "Display P3",
+      "bytes": 2429433,
+      "software": "16.6"
+    }
+  },
+  {
+    "id": "2023-07-09-img-1862",
+    "source": "IMG_1862.JPG",
+    "country": "kr",
+    "taken": "2023-07-09T18:18:05+09:00",
+    "zone": "Asia/Seoul",
+    "width": 4032,
+    "height": 3024,
+    "large": [
+      2560,
+      1920
+    ],
+    "thumb": [
+      960,
+      720
+    ],
+    "bytes": {
+      "full": 5003309,
+      "large": 1732303,
+      "thumb": 251541
+    },
+    "gps": {
+      "lat": 37.50966,
+      "lon": 127.06141,
+      "alt": 40,
+      "dir": 198
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 14 Pro Max",
+      "lens": "iPhone 14 Pro Max back triple camera 6.86mm f/1.78",
+      "focal": 6.86,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.016667,
+      "iso": 160,
+      "flash": false
+    },
+    "format": {
+      "type": "JPEG",
+      "profile": "Display P3",
+      "bytes": 6718996,
+      "software": "16.6"
+    }
+  },
+  {
+    "id": "2023-07-09-img-1874",
+    "source": "IMG_1874.JPG",
+    "country": "kr",
+    "taken": "2023-07-09T18:38:51+09:00",
+    "zone": "Asia/Seoul",
+    "width": 3024,
+    "height": 4032,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 3699450,
+      "large": 1252408,
+      "thumb": 170311
+    },
+    "gps": {
+      "lat": 37.51441,
+      "lon": 127.05793,
+      "alt": 25,
+      "dir": 343
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 14 Pro Max",
+      "lens": "iPhone 14 Pro Max back triple camera 6.86mm f/1.78",
+      "focal": 6.86,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.008264,
+      "iso": 160,
+      "flash": false
+    },
+    "format": {
+      "type": "JPEG",
+      "profile": "Display P3",
+      "bytes": 4758764,
+      "software": "16.6"
+    }
+  },
+  {
+    "id": "2023-07-09-img-1907",
+    "source": "IMG_1907.JPG",
+    "country": "kr",
+    "taken": "2023-07-09T20:45:45+09:00",
+    "zone": "Asia/Seoul",
+    "width": 3024,
+    "height": 4032,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 1964009,
+      "large": 700082,
+      "thumb": 125554
+    },
+    "gps": {
+      "lat": 37.56607,
+      "lon": 126.98547,
+      "alt": 115,
+      "dir": 342
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 14 Pro Max",
+      "lens": "iPhone 14 Pro Max back triple camera 6.86mm f/1.78",
+      "focal": 6.86,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.033333,
+      "iso": 1600,
+      "flash": false
+    },
+    "format": {
+      "type": "JPEG",
+      "profile": "Display P3",
+      "bytes": 2490968,
+      "software": "16.6"
+    }
+  },
+  {
+    "id": "2023-07-10-img-1959",
+    "source": "IMG_1959.JPG",
+    "country": "kr",
+    "taken": "2023-07-10T21:01:16+09:00",
+    "zone": "Asia/Seoul",
+    "width": 3024,
+    "height": 4032,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 3648157,
+      "large": 1160677,
+      "thumb": 150401
+    },
+    "gps": {
+      "lat": 37.56951,
+      "lon": 126.98453,
+      "alt": 57,
+      "dir": 92
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 14 Pro Max",
+      "lens": "iPhone 14 Pro Max back triple camera 6.86mm f/1.78",
+      "focal": 6.86,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.016667,
+      "iso": 250,
+      "flash": false
+    },
+    "format": {
+      "type": "JPEG",
+      "profile": "Display P3",
+      "bytes": 4661638,
+      "software": "16.6"
+    }
+  },
+  {
+    "id": "2023-07-12-img-2071",
+    "source": "IMG_2071.JPG",
+    "country": "kr",
+    "taken": "2023-07-12T20:33:41+09:00",
+    "zone": "Asia/Seoul",
+    "width": 3024,
+    "height": 4032,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 980709,
+      "large": 282486,
+      "thumb": 35936
+    },
+    "gps": {
+      "lat": 37.53826,
+      "lon": 127.04195,
+      "alt": 32,
+      "dir": 286
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 14 Pro Max",
+      "lens": "iPhone 14 Pro Max back triple camera 6.86mm f/1.78",
+      "focal": 6.86,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.02,
+      "iso": 320,
+      "flash": false
+    },
+    "format": {
+      "type": "JPEG",
+      "profile": "Display P3",
+      "bytes": 1401102,
+      "software": "16.6"
+    }
+  },
+  {
+    "id": "2026-01-28-img-1199",
+    "source": "IMG_1199.HEIC",
+    "country": "cn",
+    "taken": "2026-01-28T14:39:34+08:00",
+    "zone": "Asia/Shanghai",
+    "width": 3024,
+    "height": 4032,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 2484934,
+      "large": 986314,
+      "thumb": 162072
+    },
+    "gps": {
+      "lat": 39.88179,
+      "lon": 116.407,
+      "alt": 49,
+      "dir": 332
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 16.891mm f/2.8",
+      "focal": 16.89,
+      "focal35": 200,
+      "aperture": 2.8,
+      "exposure": 0.001658,
+      "iso": 50,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 2362234,
+      "software": "26.2"
+    }
+  },
+  {
+    "id": "2026-01-28-img-1200",
+    "source": "IMG_1200.HEIC",
+    "country": "cn",
+    "taken": "2026-01-28T07:39:37+01:00",
+    "zone": "Asia/Shanghai",
+    "width": 3024,
+    "height": 4032,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 1752596,
+      "large": 657135,
+      "thumb": 103825
+    },
+    "gps": {
+      "lat": 39.88179,
+      "lon": 116.407,
+      "alt": 50,
+      "dir": 334
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 48,
+      "aperture": 1.78,
+      "exposure": 0.000192,
+      "iso": 64,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 1864388,
+      "software": "26.2"
+    }
+  },
+  {
+    "id": "2026-01-28-img-1205",
+    "source": "IMG_1205.HEIC",
+    "country": "cn",
+    "taken": "2026-01-28T14:43:31+08:00",
+    "zone": "Asia/Shanghai",
+    "width": 4032,
+    "height": 3024,
+    "large": [
+      2560,
+      1920
+    ],
+    "thumb": [
+      960,
+      720
+    ],
+    "bytes": {
+      "full": 1410429,
+      "large": 642350,
+      "thumb": 104712
+    },
+    "gps": {
+      "lat": 39.88212,
+      "lon": 116.40625,
+      "alt": 53,
+      "dir": 259
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 54,
+      "aperture": 1.78,
+      "exposure": 0.000153,
+      "iso": 64,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 1657072,
+      "software": "26.2"
+    }
+  },
+  {
+    "id": "2026-01-28-img-1209",
+    "source": "IMG_1209.HEIC",
+    "country": "cn",
+    "taken": "2026-01-28T08:37:32+01:00",
+    "zone": "Asia/Shanghai",
+    "width": 3024,
+    "height": 4032,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 1411159,
+      "large": 471911,
+      "thumb": 71124
+    },
+    "gps": {
+      "lat": 39.89489,
+      "lon": 116.39455,
+      "alt": 48,
+      "dir": 262
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 48,
+      "aperture": 1.78,
+      "exposure": 0.000127,
+      "iso": 64,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 1614587,
+      "software": "26.2"
+    }
+  },
+  {
+    "id": "2026-01-28-img-1212",
+    "source": "IMG_1212.HEIC",
+    "country": "cn",
+    "taken": "2026-01-28T08:53:26+01:00",
+    "zone": "Asia/Shanghai",
+    "width": 3024,
+    "height": 4032,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 3917205,
+      "large": 1430580,
+      "thumb": 240214
+    },
+    "gps": {
+      "lat": 39.895,
+      "lon": 116.39184,
+      "alt": 51,
+      "dir": 84
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 48,
+      "aperture": 1.78,
+      "exposure": 0.001104,
+      "iso": 64,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 4070713,
+      "software": "26.2"
+    }
+  },
+  {
+    "id": "2026-01-28-img-1216",
+    "source": "IMG_1216.HEIC",
+    "country": "cn",
+    "taken": "2026-01-28T17:05:11+08:00",
+    "zone": "Asia/Shanghai",
+    "width": 6048,
+    "height": 8064,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 7910448,
+      "large": 733367,
+      "thumb": 117859
+    },
+    "gps": {
+      "lat": 39.8947,
+      "lon": 116.39269,
+      "alt": 48,
+      "dir": 254
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.002667,
+      "iso": 64,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 8248502,
+      "software": "26.2"
+    }
+  },
+  {
+    "id": "2026-04-02-img-3074",
+    "source": "IMG_3074.HEIC",
+    "country": "au",
+    "taken": "2026-04-02T09:09:24+11:00",
+    "zone": "Australia/Sydney",
+    "width": 6048,
+    "height": 8064,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 6739341,
+      "large": 873212,
+      "thumb": 137160
+    },
+    "gps": {
+      "lat": -33.87086,
+      "lon": 151.21052,
+      "alt": 25,
+      "dir": 303
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.000558,
+      "iso": 80,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 7051972,
+      "software": "26.4"
+    }
+  },
+  {
+    "id": "2026-04-02-img-3084",
+    "source": "IMG_3084.HEIC",
+    "country": "au",
+    "taken": "2026-04-02T09:37:22+11:00",
+    "zone": "Australia/Sydney",
+    "width": 6048,
+    "height": 8064,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 4410764,
+      "large": 681307,
+      "thumb": 107455
+    },
+    "gps": {
+      "lat": -33.87323,
+      "lon": 151.20696,
+      "alt": 26,
+      "dir": 262
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 2.22mm f/2.2",
+      "focal": 2.22,
+      "focal35": 14,
+      "aperture": 2.2,
+      "exposure": 0.005495,
+      "iso": 16,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 4406384,
+      "software": "26.4"
+    }
+  },
+  {
+    "id": "2026-04-02-img-3087",
+    "source": "IMG_3087.HEIC",
+    "country": "au",
+    "taken": "2026-04-02T09:39:08+11:00",
+    "zone": "Australia/Sydney",
+    "width": 6048,
+    "height": 8064,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 7835428,
+      "large": 956767,
+      "thumb": 139475
+    },
+    "gps": {
+      "lat": -33.87416,
+      "lon": 151.20656,
+      "alt": 24,
+      "dir": 171
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.000813,
+      "iso": 64,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 7095592,
+      "software": "26.4"
+    }
+  },
+  {
+    "id": "2026-04-02-img-3151",
+    "source": "IMG_3151.HEIC",
+    "country": "au",
+    "taken": "2026-04-02T12:43:52+11:00",
+    "zone": "Australia/Sydney",
+    "width": 3024,
+    "height": 4032,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 2313734,
+      "large": 834894,
+      "thumb": 125862
+    },
+    "gps": {
+      "lat": -33.87086,
+      "lon": 151.21259,
+      "alt": 32,
+      "dir": 146
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 48,
+      "aperture": 1.78,
+      "exposure": 0.000244,
+      "iso": 64,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 2442442,
+      "software": "26.4"
+    }
+  },
+  {
+    "id": "2026-04-02-img-3175",
+    "source": "IMG_3175.HEIC",
+    "country": "au",
+    "taken": "2026-04-02T13:18:16+11:00",
+    "zone": "Australia/Sydney",
+    "width": 6048,
+    "height": 8064,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 5406086,
+      "large": 617213,
+      "thumb": 91907
+    },
+    "gps": {
+      "lat": -33.8594,
+      "lon": 151.20956,
+      "alt": 6,
+      "dir": 13
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 16.891mm f/2.8",
+      "focal": 16.89,
+      "focal35": 100,
+      "aperture": 2.8,
+      "exposure": 0.000756,
+      "iso": 16,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 5591462,
+      "software": "26.4"
+    }
+  },
+  {
+    "id": "2026-04-03-img-3295",
+    "source": "IMG_3295.JPG",
+    "country": "au",
+    "taken": "2026-04-03T11:28:47+11:00",
+    "zone": "Australia/Sydney",
+    "width": 2160,
+    "height": 3840,
+    "large": [
+      1440,
+      2560
+    ],
+    "thumb": [
+      540,
+      960
+    ],
+    "bytes": {
+      "full": 1961813,
+      "large": 766876,
+      "thumb": 117883
+    },
+    "gps": {
+      "lat": -33.84361,
+      "lon": 151.24046,
+      "alt": 49
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 16.891mm f/2.8",
+      "focal": 16.89,
+      "focal35": 256,
+      "aperture": 2.8,
+      "exposure": 0.00346,
+      "iso": 16,
+      "flash": false
+    },
+    "format": {
+      "type": "JPEG",
+      "bytes": 2549493,
+      "software": "26.4"
+    }
+  },
+  {
+    "id": "2026-04-03-img-3335",
+    "source": "IMG_3335.HEIC",
+    "country": "au",
+    "taken": "2026-04-03T13:26:32+11:00",
+    "zone": "Australia/Sydney",
+    "width": 6048,
+    "height": 8064,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 6274752,
+      "large": 626566,
+      "thumb": 90610
+    },
+    "gps": {
+      "lat": -33.85635,
+      "lon": 151.2119,
+      "alt": 9,
+      "dir": 98
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.000104,
+      "iso": 80,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 5781867,
+      "software": "26.4"
+    }
+  },
+  {
+    "id": "2026-04-03-img-3358",
+    "source": "IMG_3358.HEIC",
+    "country": "au",
+    "taken": "2026-04-03T15:04:50+11:00",
+    "zone": "Australia/Sydney",
+    "width": 6048,
+    "height": 8064,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 5428472,
+      "large": 832475,
+      "thumb": 115769
+    },
+    "gps": {
+      "lat": -33.84372,
+      "lon": 151.28477,
+      "alt": 24,
+      "dir": 4
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.000121,
+      "iso": 64,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 5564299,
+      "software": "26.4"
+    }
+  },
+  {
+    "id": "2026-04-03-img-3361",
+    "source": "IMG_3361.HEIC",
+    "country": "au",
+    "taken": "2026-04-03T16:24:10+11:00",
+    "zone": "Australia/Sydney",
+    "width": 6048,
+    "height": 8064,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 8660744,
+      "large": 965279,
+      "thumb": 130154
+    },
+    "gps": {
+      "lat": -33.87729,
+      "lon": 151.20686,
+      "alt": 16,
+      "dir": 52
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.00083,
+      "iso": 64,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 9121427,
+      "software": "26.4"
+    }
+  },
+  {
+    "id": "2026-04-03-img-3386",
+    "source": "IMG_3386.HEIC",
+    "country": "au",
+    "taken": "2026-04-03T18:47:07+11:00",
+    "zone": "Australia/Sydney",
+    "width": 6920,
+    "height": 5190,
+    "large": [
+      2560,
+      1920
+    ],
+    "thumb": [
+      960,
+      720
+    ],
+    "bytes": {
+      "full": 3610693,
+      "large": 649818,
+      "thumb": 88825
+    },
+    "gps": {
+      "lat": -33.85681,
+      "lon": 151.21443,
+      "alt": 4,
+      "dir": 225
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 28,
+      "aperture": 1.78,
+      "exposure": 0.006757,
+      "iso": 50,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 3733082,
+      "software": "26.4"
+    }
+  },
+  {
+    "id": "2026-04-03-img-3403",
+    "source": "IMG_3403.HEIC",
+    "country": "au",
+    "taken": "2026-04-03T19:25:06+11:00",
+    "zone": "Australia/Sydney",
+    "width": 8064,
+    "height": 6048,
+    "large": [
+      2560,
+      1920
+    ],
+    "thumb": [
+      960,
+      720
+    ],
+    "bytes": {
+      "full": 4115128,
+      "large": 450498,
+      "thumb": 69209
+    },
+    "gps": {
+      "lat": -33.85753,
+      "lon": 151.21037,
+      "alt": 10,
+      "dir": 167
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.04,
+      "iso": 500,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 4454480,
+      "software": "26.4"
+    }
+  },
+  {
+    "id": "2026-04-04-img-3430",
+    "source": "IMG_3430.HEIC",
+    "country": "au",
+    "taken": "2026-04-04T12:31:42+11:00",
+    "zone": "Australia/Sydney",
+    "width": 6048,
+    "height": 8064,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 5731855,
+      "large": 504169,
+      "thumb": 94489
+    },
+    "gps": {
+      "lat": -33.87484,
+      "lon": 151.20592,
+      "alt": 23,
+      "dir": 306
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.02,
+      "iso": 100,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 5008119,
+      "software": "26.4"
+    }
+  },
+  {
+    "id": "2026-04-04-img-3450",
+    "source": "IMG_3450.HEIC",
+    "country": "au",
+    "taken": "2026-04-04T16:40:11+11:00",
+    "zone": "Australia/Sydney",
+    "width": 6048,
+    "height": 8064,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 8085256,
+      "large": 362195,
+      "thumb": 66421
+    },
+    "gps": {
+      "lat": -33.85636,
+      "lon": 151.21507,
+      "alt": 11,
+      "dir": 261
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.030303,
+      "iso": 400,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 6556141,
+      "software": "26.4"
+    }
+  },
+  {
+    "id": "2026-04-04-img-3471",
+    "source": "IMG_3471.HEIC",
+    "country": "au",
+    "taken": "2026-04-04T17:00:28+11:00",
+    "zone": "Australia/Sydney",
+    "width": 3024,
+    "height": 4032,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 2088997,
+      "large": 698207,
+      "thumb": 104035
+    },
+    "gps": {
+      "lat": -33.85722,
+      "lon": 151.21513,
+      "alt": 11,
+      "dir": 52
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 48,
+      "aperture": 1.78,
+      "exposure": 0.000192,
+      "iso": 64,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 2360746,
+      "software": "26.4"
+    }
+  },
+  {
+    "id": "2026-04-04-img-3482",
+    "source": "IMG_3482.HEIC",
+    "country": "au",
+    "taken": "2026-04-04T18:14:21+11:00",
+    "zone": "Australia/Sydney",
+    "width": 8064,
+    "height": 6048,
+    "large": [
+      2560,
+      1920
+    ],
+    "thumb": [
+      960,
+      720
+    ],
+    "bytes": {
+      "full": 5814725,
+      "large": 593613,
+      "thumb": 86246
+    },
+    "gps": {
+      "lat": -33.87334,
+      "lon": 151.20117,
+      "alt": 8,
+      "dir": 318
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.000385,
+      "iso": 100,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 5638621,
+      "software": "26.4"
+    }
+  },
+  {
+    "id": "2026-04-06-img-3755",
+    "source": "IMG_3755.HEIC",
+    "country": "au",
+    "taken": "2026-04-06T10:32:23+10:00",
+    "zone": "Australia/Sydney",
+    "width": 6048,
+    "height": 8064,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 5128422,
+      "large": 514479,
+      "thumb": 66852
+    },
+    "gps": {
+      "lat": -33.7326,
+      "lon": 150.31215,
+      "alt": 960,
+      "dir": 128
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 16.891mm f/2.8",
+      "focal": 16.89,
+      "focal35": 100,
+      "aperture": 2.8,
+      "exposure": 0.001764,
+      "iso": 50,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 4541926,
+      "software": "26.4"
+    }
+  },
+  {
+    "id": "2026-04-28-img-4137",
+    "source": "IMG_4137.HEIC",
+    "country": "sg",
+    "taken": "2026-04-28T17:58:31+08:00",
+    "zone": "Asia/Singapore",
+    "width": 6048,
+    "height": 8064,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 8028457,
+      "large": 1070727,
+      "thumb": 158544
+    },
+    "gps": {
+      "lat": 1.35701,
+      "lon": 103.98771,
+      "alt": 15,
+      "dir": 108
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.001908,
+      "iso": 64,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 7863740,
+      "software": "26.4.2"
+    }
+  },
+  {
+    "id": "2026-04-28-img-4143",
+    "source": "IMG_4143.HEIC",
+    "country": "sg",
+    "taken": "2026-04-28T19:31:16+08:00",
+    "zone": "Asia/Singapore",
+    "width": 6048,
+    "height": 8064,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 2708858,
+      "large": 313442,
+      "thumb": 49117
+    },
+    "gps": {
+      "lat": 1.282,
+      "lon": 103.86138,
+      "alt": 20,
+      "dir": 343
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.030303,
+      "iso": 500,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 3026458,
+      "software": "26.4.2"
+    }
+  },
+  {
+    "id": "2026-04-28-img-4149",
+    "source": "IMG_4149.HEIC",
+    "country": "sg",
+    "taken": "2026-04-28T19:34:19+08:00",
+    "zone": "Asia/Singapore",
+    "width": 6048,
+    "height": 8064,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 1889097,
+      "large": 274158,
+      "thumb": 47826
+    },
+    "gps": {
+      "lat": 1.28252,
+      "lon": 103.86156,
+      "alt": 24,
+      "dir": 316
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 2.22mm f/2.2",
+      "focal": 2.22,
+      "focal35": 14,
+      "aperture": 2.2,
+      "exposure": 0.04,
+      "iso": 320,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 2424584,
+      "software": "26.4.2"
+    }
+  },
+  {
+    "id": "2026-04-28-img-4153",
+    "source": "IMG_4153.HEIC",
+    "country": "sg",
+    "taken": "2026-04-28T19:34:54+08:00",
+    "zone": "Asia/Singapore",
+    "width": 6048,
+    "height": 8064,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 2956719,
+      "large": 321738,
+      "thumb": 60393
+    },
+    "gps": {
+      "lat": 1.28257,
+      "lon": 103.86156,
+      "alt": 23,
+      "dir": 353
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.04,
+      "iso": 500,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 3168684,
+      "software": "26.4.2"
+    }
+  },
+  {
+    "id": "2026-04-28-img-4159",
+    "source": "IMG_4159.HEIC",
+    "country": "sg",
+    "taken": "2026-04-28T19:40:33+08:00",
+    "zone": "Asia/Singapore",
+    "width": 6048,
+    "height": 8064,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 6887458,
+      "large": 946945,
+      "thumb": 154876
+    },
+    "gps": {
+      "lat": 1.28234,
+      "lon": 103.86362,
+      "alt": 21,
+      "dir": 157
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.030303,
+      "iso": 320,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 7694128,
+      "software": "26.4.2"
+    }
+  },
+  {
+    "id": "2026-04-28-img-4170",
+    "source": "IMG_4170.HEIC",
+    "country": "sg",
+    "taken": "2026-04-28T19:52:19+08:00",
+    "zone": "Asia/Singapore",
+    "width": 4032,
+    "height": 3024,
+    "large": [
+      2560,
+      1920
+    ],
+    "thumb": [
+      960,
+      720
+    ],
+    "bytes": {
+      "full": 1093691,
+      "large": 447913,
+      "thumb": 72383
+    },
+    "gps": {
+      "lat": 1.28325,
+      "lon": 103.86301,
+      "alt": 8,
+      "dir": 44
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.052632,
+      "iso": 800,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 1293259,
+      "software": "26.4.2"
+    }
+  },
+  {
+    "id": "2026-04-28-img-4180",
+    "source": "IMG_4180.HEIC",
+    "country": "sg",
+    "taken": "2026-04-28T20:19:12+08:00",
+    "zone": "Asia/Singapore",
+    "width": 8064,
+    "height": 6048,
+    "large": [
+      2560,
+      1920
+    ],
+    "thumb": [
+      960,
+      720
+    ],
+    "bytes": {
+      "full": 5269391,
+      "large": 547544,
+      "thumb": 77851
+    },
+    "gps": {
+      "lat": 1.2889,
+      "lon": 103.85576,
+      "alt": 14,
+      "dir": 218
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.02381,
+      "iso": 250,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 5972834,
+      "software": "26.4.2"
+    }
+  },
+  {
+    "id": "2026-04-28-img-4185",
+    "source": "IMG_4185.HEIC",
+    "country": "sg",
+    "taken": "2026-04-28T20:24:03+08:00",
+    "zone": "Asia/Singapore",
+    "width": 3024,
+    "height": 4032,
+    "large": [
+      1920,
+      2560
+    ],
+    "thumb": [
+      720,
+      960
+    ],
+    "bytes": {
+      "full": 1535446,
+      "large": 555756,
+      "thumb": 96684
+    },
+    "gps": {
+      "lat": 1.28785,
+      "lon": 103.85434,
+      "alt": 14,
+      "dir": 207
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 48,
+      "aperture": 1.78,
+      "exposure": 0.020408,
+      "iso": 200,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 1667584,
+      "software": "26.4.2"
+    }
+  },
+  {
+    "id": "2026-04-28-img-4193",
+    "source": "IMG_4193.HEIC",
+    "country": "sg",
+    "taken": "2026-04-28T21:22:43+08:00",
+    "zone": "Asia/Singapore",
+    "width": 8064,
+    "height": 6048,
+    "large": [
+      2560,
+      1920
+    ],
+    "thumb": [
+      960,
+      720
+    ],
+    "bytes": {
+      "full": 3670284,
+      "large": 513242,
+      "thumb": 89919
+    },
+    "gps": {
+      "lat": 1.36023,
+      "lon": 103.98934,
+      "alt": 25,
+      "dir": 115
+    },
+    "camera": {
+      "make": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
+      "focal": 6.76,
+      "focal35": 24,
+      "aperture": 1.78,
+      "exposure": 0.037037,
+      "iso": 640,
+      "flash": false
+    },
+    "format": {
+      "type": "HEIC",
+      "profile": "Display P3",
+      "bytes": 3921439,
+      "software": "26.4.2"
+    }
+  }
+]
