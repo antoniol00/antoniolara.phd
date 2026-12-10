@@ -27,13 +27,14 @@ const sep = lang === 'zh' ? ' · ' : '. ';
 <BaseLayout lang={lang} title={t.home.title}>
   <div class="stack">
     <section class="hero">
-      <div class="intro" data-reveal-stagger="90">
-        <span class="eyebrow">{t.site.eyebrow}</span>
-        <h1>{site.firstName} <strong>{site.lastName}</strong></h1>
-        <p class="role">{t.site.role}{sep}{t.site.tagline}</p>
-        <p class="affiliation">
-          <a href="https://www.nics.uma.es/" target="_blank" rel="noopener">{t.site.lab}</a>{sep}{t.site.dept}{sep}ETSI Informática{lang === 'zh' ? sep : ', '}<a href="https://www.uma.es/" target="_blank" rel="noopener">{t.site.university}</a>
-        </p>
+      <div class="intro">
+        <div class="id">
+          <h1>{site.firstName} <strong>{site.lastName}</strong></h1>
+          <p class="role">{t.site.role}{sep}{t.site.tagline}</p>
+          <p class="affiliation">
+            <a href="https://www.nics.uma.es/" target="_blank" rel="noopener">{t.site.lab}</a>{sep}{t.site.dept}{sep}ETSI Informática{lang === 'zh' ? sep : ', '}<a href="https://www.uma.es/" target="_blank" rel="noopener">{t.site.university}</a>
+          </p>
+        </div>
 
         <div class="bio serif">
           {t.home.bio.map((p) => <p set:html={p} />)}
@@ -43,32 +44,34 @@ const sep = lang === 'zh' ? ' · ' : '. ';
           {researchInterests.map((i) => <li class="tag">{i}</li>)}
         </ul>
 
-        <div class="actions">
-          <a class="button" href={url(cvFile(lang))} download>
-            <Icon name="file-down" size={16} /> {t.common.downloadCv}
-          </a>
-          <a class="button ghost" href={localUrl('/publications', lang)}>{t.nav.publications}</a>
+        <div class="cta">
+          <div class="actions">
+            <a class="button" href={url(cvFile(lang))} download>
+              <Icon name="file-down" size={16} /> {t.common.downloadCv}
+            </a>
+            <a class="button ghost" href={localUrl('/publications', lang)}>{t.nav.publications}</a>
+          </div>
+          <ul class="socials" aria-label={t.home.profiles}>
+            {
+              socials.map((s) => (
+                <li>
+                  <a
+                    href={s.href}
+                    aria-label={socialLabel(s, t)}
+                    data-label={socialLabel(s, t)}
+                    target={s.name === 'email' ? undefined : '_blank'}
+                    rel="noopener noreferrer"
+                  >
+                    <Icon name={s.icon} size={16} />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
         </div>
-        <ul class="socials" aria-label={t.home.profiles}>
-          {
-            socials.map((s) => (
-              <li>
-                <a
-                  href={s.href}
-                  aria-label={socialLabel(s, t)}
-                  data-label={socialLabel(s, t)}
-                  target={s.name === 'email' ? undefined : '_blank'}
-                  rel="noopener noreferrer"
-                >
-                  <Icon name={s.icon} size={18} />
-                </a>
-              </li>
-            ))
-          }
-        </ul>
       </div>
 
-      <figure class="portrait" data-reveal style="--reveal-delay: 200ms">
+      <figure class="portrait">
         <div class="frame">
           <Image
             src={profile}
@@ -86,23 +89,22 @@ const sep = lang === 'zh' ? ' · ' : '. ';
     </section>
 
     <section>
-      <div class="section-head" data-reveal>
+      <div class="section-head">
         <h2>{t.home.activities}</h2>
         <a href={localUrl('/activities', lang)}>{t.home.allActivities}</a>
       </div>
-      <ul class="activities" data-reveal-stagger="80">
+      <ul class="activities">
         {
           activities.map((n) => (
             <li>
               <a
                 class="act"
                 data-cat={n.data.category}
-                data-spotlight
                 href={`${localUrl('/activities', lang)}#${n.id}`}
                 transition:name={`act-${n.id}`}
               >
                 <span class="act-meta">
-                  <span class="act-cat">{t.activities.categories[n.data.category]}</span>
+                  <span class="cat-label">{t.activities.categories[n.data.category]}</span>
                   <time datetime={n.data.date}>
                     {formatRange(
                       parseDate(n.data.date),
@@ -126,7 +128,7 @@ const sep = lang === 'zh' ? ' · ' : '. ';
     {
       selected.length > 0 && (
         <section>
-          <div class="section-head" data-reveal>
+          <div class="section-head">
             <h2>{t.home.selected}</h2>
             <a href={localUrl('/publications', lang)}>{t.common.viewAll}</a>
           </div>
@@ -146,42 +148,10 @@ const sep = lang === 'zh' ? ' · ' : '. ';
 
   /* ----- hero ----- */
   .hero {
-    position: relative;
-    isolation: isolate;
     display: grid;
     grid-template-columns: 1fr;
     gap: 2.5rem;
     align-items: center;
-  }
-  /* Full-bleed animated backdrop: drifting navy glows over a faint dot grid. */
-  .hero::before,
-  .hero::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: -5rem calc(50% - 50vw) -3rem;
-    pointer-events: none;
-  }
-  .hero::before {
-    background:
-      radial-gradient(38rem 26rem at 78% 30%, color-mix(in srgb, var(--accent-soft) 26%, transparent), transparent 70%),
-      radial-gradient(30rem 22rem at 12% 10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
-      radial-gradient(26rem 20rem at 45% 95%, color-mix(in srgb, #2a8a96 12%, transparent), transparent 70%);
-    background-size: 140% 140%;
-    animation: drift 22s ease-in-out infinite alternate;
-    filter: blur(6px);
-  }
-  .hero::after {
-    background-image: radial-gradient(color-mix(in srgb, var(--accent) 22%, transparent) 1px, transparent 1.2px);
-    background-size: 22px 22px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 65% at 60% 40%, #000 30%, transparent 75%);
-    mask-image: radial-gradient(ellipse 70% 65% at 60% 40%, #000 30%, transparent 75%);
-    opacity: 0.55;
-  }
-  @keyframes drift {
-    0% { background-position: 0% 0%, 100% 0%, 50% 100%; }
-    50% { background-position: 30% 20%, 70% 30%, 30% 70%; }
-    100% { background-position: 10% 40%, 90% 10%, 70% 80%; }
   }
   @media (min-width: 820px) {
     .hero {
@@ -192,21 +162,28 @@ const sep = lang === 'zh' ? ' · ' : '. ';
   .intro {
     display: flex;
     flex-direction: column;
-    gap: 0.9rem;
+    gap: 1.5rem;
     max-width: var(--prose-width);
   }
+  .id {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
   h1 {
-    font-size: 2.9rem;
+    font-size: 2.75rem;
+    margin-bottom: 0.5rem;
   }
   @media (min-width: 768px) {
-    h1 { font-size: 3.6rem; }
+    h1 { font-size: 3.5rem; }
   }
   .role {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
+    line-height: 1.4;
     color: var(--fg);
   }
   .affiliation {
-    font-size: 0.95rem;
+    font-size: 0.9375rem;
     color: var(--fg-mute);
   }
   .affiliation a { color: var(--fg-soft); border-bottom: 1px solid var(--border-strong); }
@@ -214,30 +191,33 @@ const sep = lang === 'zh' ? ' · ' : '. ';
   .bio {
     display: flex;
     flex-direction: column;
-    gap: 0.8rem;
+    gap: 0.75rem;
     font-size: 1rem;
     line-height: 1.75;
     color: var(--fg-soft);
-    padding-top: 0.6rem;
-    margin-top: 0.4rem;
+    padding-top: 1.5rem;
     border-top: 1px solid var(--border);
   }
-  .bio strong { color: var(--fg); font-weight: 700; }
+  .bio :global(strong) { color: var(--fg); }
   .interests {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0.5rem;
+  }
+  .cta {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem 1rem;
-    padding-top: 0.6rem;
+    gap: 0.75rem;
   }
 
-  /* Social links: round buttons with a label that slides in on hover. */
+  /* Profile links: quiet icon buttons with a label on hover and focus. */
   .socials {
     list-style: none;
     display: flex;
@@ -248,50 +228,40 @@ const sep = lang === 'zh' ? ' · ' : '. ';
     position: relative;
     display: grid;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.25rem;
+    height: 2.25rem;
     border: 1px solid var(--border);
-    border-radius: 999px;
-    color: var(--fg-soft);
-    background-color: color-mix(in srgb, var(--bg) 80%, transparent);
-    backdrop-filter: blur(4px);
-    transition:
-      color 0.25s var(--ease),
-      border-color 0.25s var(--ease),
-      background-color 0.25s var(--ease),
-      transform 0.35s var(--ease),
-      box-shadow 0.35s var(--ease);
+    border-radius: 8px;
+    color: var(--fg-mute);
+    background-color: var(--bg);
   }
   .socials a:hover,
   .socials a:focus-visible {
-    color: var(--on-accent);
-    background-color: var(--accent);
-    border-color: var(--accent);
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
+    color: var(--fg);
+    border-color: var(--border-strong);
+    background-color: var(--bg-soft);
   }
   .socials a::after {
     content: attr(data-label);
     position: absolute;
-    bottom: calc(100% + 0.55rem);
+    bottom: calc(100% + 0.5rem);
     left: 50%;
-    padding: 0.25rem 0.6rem;
+    padding: 4px 8px;
     border-radius: 6px;
     font-size: 0.75rem;
-    font-weight: 600;
+    line-height: 16px;
     white-space: nowrap;
-    color: var(--on-accent);
-    background-color: var(--accent);
-    box-shadow: var(--shadow-md);
+    color: var(--bg);
+    background-color: var(--fg);
     opacity: 0;
-    transform: translate(-50%, 6px) scale(0.95);
+    transform: translate(-50%, 4px);
     pointer-events: none;
-    transition: opacity 0.25s var(--ease), transform 0.3s var(--ease);
+    transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
   }
   .socials a:hover::after,
   .socials a:focus-visible::after {
     opacity: 1;
-    transform: translate(-50%, 0) scale(1);
+    transform: translate(-50%, 0);
   }
 
   .portrait {
@@ -304,22 +274,21 @@ const sep = lang === 'zh' ? ' · ' : '. ';
   .frame {
     border-radius: 1rem;
     overflow: hidden;
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-md);
   }
   .frame :global(img) {
     width: 100%;
     height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    transition: transform 0.8s var(--ease);
   }
-  .frame:hover :global(img) { transform: scale(1.04); }
   figcaption {
     display: flex;
     flex-direction: column;
     align-items: center;
     margin-top: 1rem;
-    font-size: 0.8rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
     color: var(--fg-mute);
   }
 
@@ -339,42 +308,26 @@ const sep = lang === 'zh' ? ' · ' : '. ';
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
-    padding: 1.1rem 1.2rem 1.2rem;
+    gap: 0.5rem;
+    padding: 1.25rem;
     border: 1px solid var(--border);
-    border-top: 3px solid var(--cat);
     border-radius: 12px;
     background-color: var(--bg);
-    background-image: linear-gradient(180deg, var(--cat-bg), transparent 5rem);
     color: inherit;
-    transition:
-      transform 0.45s var(--ease),
-      box-shadow 0.45s var(--ease),
-      border-color 0.45s var(--ease);
+    transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
   }
   .act:hover {
     color: inherit;
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-md);
-    border-color: color-mix(in srgb, var(--cat) 45%, var(--border));
-    border-top-color: var(--cat);
+    border-color: var(--border-strong);
+    background-color: var(--bg-tint);
   }
   .act-meta {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 0.78rem;
+    gap: 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 20px;
     color: var(--fg-mute);
-  }
-  .act-cat {
-    font-size: 0.66rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 0.1rem 0.45rem;
-    border-radius: 3px;
-    color: var(--cat-fg);
-    background-color: var(--cat-bg);
   }
   .act-title {
     font-weight: 600;
@@ -383,20 +336,23 @@ const sep = lang === 'zh' ? ' · ' : '. ';
     padding-right: 1.5rem;
   }
   .act-summary {
-    font-size: 0.9rem;
+    font-size: 0.9375rem;
     line-height: 1.6;
     color: var(--fg-soft);
   }
+  /* Centred on the 20px meta row. */
   .act-go {
     position: absolute;
-    top: 1rem;
-    right: 1rem;
-    color: var(--cat);
+    top: 22px;
+    right: 1.25rem;
+    display: flex;
+    color: var(--accent);
     opacity: 0;
-    transform: translateX(-6px);
-    transition: opacity 0.3s var(--ease), transform 0.35s var(--ease);
+    transform: translateX(-4px);
+    transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
   }
-  .act:hover .act-go {
+  .act:hover .act-go,
+  .act:focus-visible .act-go {
     opacity: 1;
     transform: none;
   }

@@ -10,7 +10,6 @@ const en = {
   site: {
     role: 'PhD Student & FPU Predoctoral Researcher',
     tagline: 'AI for Cybersecurity',
-    eyebrow: 'PhD Student · AI for Cybersecurity',
     description:
       'PhD student and FPU predoctoral researcher at the University of Málaga (NICS Lab), working at the intersection of Artificial Intelligence and Cybersecurity.',
     dept: 'Dept. of Languages and Computer Science',
@@ -60,19 +59,18 @@ const en = {
     portrait: (name: string) => `Portrait of ${name}`,
     activities: 'Activities',
     allActivities: 'All activities →',
-    selected: 'Selected Publications',
+    selected: 'Selected publications',
   },
   activities: {
     title: 'Activities',
     description: 'Talks, awards, conferences and research activity of Antonio Lara Gutiérrez.',
-    eyebrow: 'Month by month',
     intro:
       'Talks, awards, conferences, publications, competitions and research stays, month by month. Pick a year, or use the calendar to jump to any entry.',
     filter: 'Filter by type',
     all: 'All',
     year: 'Year',
-    noResults: (year: number) => `No activities of the selected types in ${year}.`,
-    empty: 'No activities yet.',
+    noResults: (year: number) => `No activities of the selected types in ${year}`,
+    empty: 'No activities yet',
     categories: {
       award: 'Award',
       talk: 'Talk',
@@ -92,7 +90,7 @@ const en = {
       weekdays: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
       monthInitials: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
       overview: 'Activity',
-      nothing: 'Nothing this month.',
+      nothing: 'Nothing this month',
       entry: 'entry',
       entries: 'entries',
     },
@@ -100,10 +98,9 @@ const en = {
   publications: {
     title: 'Publications',
     description: 'Peer-reviewed publications on AI for cybersecurity by Antonio Lara Gutiérrez.',
-    eyebrow: 'Research output',
     intro:
       'Research on AI-driven threat detection, concept drift, adversarial robustness, malware classification and generative cyber deception. Impact factor and quartile from Journal Citation Reports (JCR).',
-    types: { journal: 'Journal Articles', conference: 'National Conferences' },
+    types: { journal: 'Journal articles', conference: 'National conferences' },
     stats: {
       label: 'Publications at a glance',
       total: 'peer-reviewed publications',
@@ -135,7 +132,6 @@ const en = {
     title: 'Projects',
     description:
       'Research and personal projects by Antonio Lara Gutiérrez: honeypots, GANs, concept drift and malware analysis.',
-    eyebrow: 'Code & prototypes',
     intro:
       'Open-source tools and research prototypes: generative honeypots, synthetic traffic for intrusion detection, concept-drift adaptation, malware classification and attribution.',
     featured: 'Featured',
@@ -143,7 +139,7 @@ const en = {
   cv: {
     title: 'CV',
     description: 'Curriculum Vitae of Antonio Lara Gutiérrez.',
-    eyebrow: 'Curriculum Vitae',
+    eyebrow: 'Curriculum vitae',
     updated: (date: string) => `Last updated: ${date}`,
     downloadPdf: 'Download PDF',
     viewInBrowser: 'View in browser',
@@ -161,7 +157,6 @@ const en = {
   gallery: {
     title: 'Gallery',
     description: 'Photographs by Antonio Lara Gutiérrez, grouped by country.',
-    eyebrow: 'Photography',
     intro:
       'Photographs taken along the way, grouped by country. All photos are hosted on <a href="https://www.flickr.com/" target="_blank" rel="noopener">Flickr</a>.',
     countries: 'Countries',
@@ -189,7 +184,6 @@ const es: UI = {
   site: {
     role: 'Estudiante de doctorado con contrato predoctoral FPU',
     tagline: 'IA para la ciberseguridad',
-    eyebrow: 'Estudiante de doctorado · IA para la ciberseguridad',
     description:
       'Estudiante de doctorado con contrato predoctoral FPU en la Universidad de Málaga (NICS Lab), en la intersección entre la inteligencia artificial y la ciberseguridad.',
     dept: 'Dpto. de Lenguajes y Ciencias de la Computación',
@@ -244,14 +238,13 @@ const es: UI = {
   activities: {
     title: 'Actividades',
     description: 'Charlas, premios, congresos y actividad investigadora de Antonio Lara Gutiérrez.',
-    eyebrow: 'Mes a mes',
     intro:
       'Charlas, premios, congresos, publicaciones, competiciones y estancias de investigación, mes a mes. Elige un año o usa el calendario para ir a cualquier entrada.',
     filter: 'Filtrar por tipo',
     all: 'Todas',
     year: 'Año',
-    noResults: (year: number) => `No hay actividades de los tipos seleccionados en ${year}.`,
-    empty: 'Todavía no hay actividades.',
+    noResults: (year: number) => `No hay actividades de los tipos seleccionados en ${year}`,
+    empty: 'Todavía no hay actividades',
     categories: {
       award: 'Premio',
       talk: 'Charla',
@@ -271,7 +264,7 @@ const es: UI = {
       weekdays: ['L', 'M', 'X', 'J', 'V', 'S', 'D'],
       monthInitials: ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
       overview: 'Actividad',
-      nothing: 'Nada este mes.',
+      nothing: 'Nada este mes',
       entry: 'entrada',
       entries: 'entradas',
     },
@@ -279,7 +272,6 @@ const es: UI = {
   publications: {
     title: 'Publicaciones',
     description: 'Publicaciones revisadas por pares sobre IA para la ciberseguridad de Antonio Lara Gutiérrez.',
-    eyebrow: 'Producción científica',
     intro:
       'Investigación sobre detección de amenazas basada en IA, concept drift, robustez adversarial, clasificación de malware y ciberengaño generativo. Factor de impacto y cuartil según Journal Citation Reports (JCR).',
     types: { journal: 'Artículos en revistas', conference: 'Congresos nacionales' },
@@ -314,7 +306,6 @@ const es: UI = {
     title: 'Proyectos',
     description:
       'Proyectos de investigación y personales de Antonio Lara Gutiérrez: honeypots, GAN, concept drift y análisis de malware.',
-    eyebrow: 'Código y prototipos',
     intro:
       'Herramientas de código abierto y prototipos de investigación: honeypots generativos, tráfico sintético para la detección de intrusiones, adaptación al concept drift, y clasificación y atribución de malware.',
     featured: 'Destacado',
@@ -340,7 +331,6 @@ const es: UI = {
   gallery: {
     title: 'Galería',
     description: 'Fotografías de Antonio Lara Gutiérrez, agrupadas por país.',
-    eyebrow: 'Fotografía',
     intro:
       'Fotografías tomadas por el camino, agrupadas por país. Todas las fotos están alojadas en <a href="https://www.flickr.com/" target="_blank" rel="noopener">Flickr</a>.',
     countries: 'Países',
@@ -366,7 +356,6 @@ const fr: UI = {
   site: {
     role: 'Doctorat en cours, contrat prédoctoral FPU',
     tagline: 'IA pour la cybersécurité',
-    eyebrow: 'Doctorat · IA pour la cybersécurité',
     description:
       'Doctorat en cours (contrat prédoctoral FPU) à l’Université de Malaga (NICS Lab), à l’intersection de l’intelligence artificielle et de la cybersécurité.',
     dept: 'Département de Langages et Sciences de l’informatique',
@@ -421,14 +410,13 @@ const fr: UI = {
   activities: {
     title: 'Activités',
     description: 'Présentations, prix, conférences et activités de recherche d’Antonio Lara Gutiérrez.',
-    eyebrow: 'Mois par mois',
     intro:
       'Présentations, prix, conférences, publications, compétitions et séjours de recherche, mois par mois. Choisissez une année ou utilisez le calendrier pour accéder à n’importe quelle entrée.',
     filter: 'Filtrer par type',
     all: 'Toutes',
     year: 'Année',
-    noResults: (year: number) => `Aucune activité des types sélectionnés en ${year}.`,
-    empty: 'Aucune activité pour le moment.',
+    noResults: (year: number) => `Aucune activité des types sélectionnés en ${year}`,
+    empty: 'Aucune activité pour le moment',
     categories: {
       award: 'Prix',
       talk: 'Présentation',
@@ -448,7 +436,7 @@ const fr: UI = {
       weekdays: ['L', 'M', 'M', 'J', 'V', 'S', 'D'],
       monthInitials: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
       overview: 'Activité',
-      nothing: 'Rien ce mois-ci.',
+      nothing: 'Rien ce mois-ci',
       entry: 'entrée',
       entries: 'entrées',
     },
@@ -456,7 +444,6 @@ const fr: UI = {
   publications: {
     title: 'Publications',
     description: 'Publications évaluées par les pairs d’Antonio Lara Gutiérrez sur l’IA pour la cybersécurité.',
-    eyebrow: 'Production scientifique',
     intro:
       'Travaux sur la détection de menaces fondée sur l’IA, la dérive conceptuelle, la robustesse adversariale, la classification de logiciels malveillants et la cyberdéception générative. Facteur d’impact et quartile selon les Journal Citation Reports (JCR).',
     types: { journal: 'Articles de revues', conference: 'Conférences nationales' },
@@ -491,7 +478,6 @@ const fr: UI = {
     title: 'Projets',
     description:
       'Projets de recherche et personnels d’Antonio Lara Gutiérrez : honeypots, GAN, dérive conceptuelle et analyse de logiciels malveillants.',
-    eyebrow: 'Code et prototypes',
     intro:
       'Outils open source et prototypes de recherche : honeypots génératifs, trafic synthétique pour la détection d’intrusions, adaptation à la dérive conceptuelle, classification et attribution de logiciels malveillants.',
     featured: 'À la une',
@@ -517,7 +503,6 @@ const fr: UI = {
   gallery: {
     title: 'Galerie',
     description: 'Photographies d’Antonio Lara Gutiérrez, classées par pays.',
-    eyebrow: 'Photographie',
     intro:
       'Photographies prises au fil des voyages, classées par pays. Toutes les photos sont hébergées sur <a href="https://www.flickr.com/" target="_blank" rel="noopener">Flickr</a>.',
     countries: 'Pays',
@@ -543,7 +528,6 @@ const zh: UI = {
   site: {
     role: '博士研究生 · FPU 博士前研究员',
     tagline: '面向网络安全的人工智能',
-    eyebrow: '博士研究生 · 面向网络安全的人工智能',
     description: '马拉加大学（NICS 实验室）博士研究生、FPU 博士前研究员，研究方向为人工智能与网络安全的交叉领域。',
     dept: '语言与计算机科学系',
     university: '马拉加大学',
@@ -597,13 +581,12 @@ const zh: UI = {
   activities: {
     title: '学术动态',
     description: 'Antonio Lara Gutiérrez 的学术报告、奖项、会议与科研活动。',
-    eyebrow: '按月浏览',
     intro: '按月汇总的学术报告、奖项、会议、论文、竞赛与研究访问。可选择年份，或通过日历跳转到任意条目。',
     filter: '按类型筛选',
     all: '全部',
     year: '年份',
     noResults: (year: number) => `${year} 年没有所选类型的动态。`,
-    empty: '暂无动态。',
+    empty: '暂无动态',
     categories: {
       award: '奖项',
       talk: '报告',
@@ -623,7 +606,7 @@ const zh: UI = {
       weekdays: ['一', '二', '三', '四', '五', '六', '日'],
       monthInitials: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
       overview: '活跃度',
-      nothing: '本月暂无动态。',
+      nothing: '本月暂无动态',
       entry: '条',
       entries: '条',
     },
@@ -631,7 +614,6 @@ const zh: UI = {
   publications: {
     title: '论文发表',
     description: 'Antonio Lara Gutiérrez 关于人工智能与网络安全的同行评审论文。',
-    eyebrow: '科研成果',
     intro:
       '研究涵盖基于人工智能的威胁检测、概念漂移、对抗鲁棒性、恶意软件分类与生成式网络欺骗。影响因子与分区数据来自 Journal Citation Reports（JCR）。',
     types: { journal: '期刊论文', conference: '西班牙国内会议论文' },
@@ -665,7 +647,6 @@ const zh: UI = {
   projects: {
     title: '项目',
     description: 'Antonio Lara Gutiérrez 的科研与个人项目：蜜罐、GAN、概念漂移与恶意软件分析。',
-    eyebrow: '代码与原型',
     intro: '开源工具与科研原型：生成式蜜罐、用于入侵检测的合成流量、概念漂移自适应，以及恶意软件分类与溯源。',
     featured: '精选',
   },
@@ -690,7 +671,6 @@ const zh: UI = {
   gallery: {
     title: '相册',
     description: 'Antonio Lara Gutiérrez 的摄影作品，按国家分类。',
-    eyebrow: '摄影',
     intro:
       '旅途中拍摄的照片，按国家分类。所有照片均托管于 <a href="https://www.flickr.com/" target="_blank" rel="noopener">Flickr</a>。',
     countries: '国家',

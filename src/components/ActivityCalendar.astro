@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import type { Activity } from '../lib/activities';
 import { languages, type Lang } from '../i18n/config';
 import { ui } from '../i18n/ui';
@@ -33,9 +34,9 @@ const events = Astro.props.items.map((n) => ({
 
   <div class="card">
     <div class="cal-head">
-      <button type="button" class="nav" data-prev aria-label={t.prev}>‹</button>
+      <button type="button" class="nav" data-prev aria-label={t.prev}><Icon name="chevron-left" size={16} /></button>
       <span class="cal-title" data-title aria-live="polite"></span>
-      <button type="button" class="nav" data-next aria-label={t.next}>›</button>
+      <button type="button" class="nav" data-next aria-label={t.next}><Icon name="chevron-right" size={16} /></button>
     </div>
     <div class="weekdays" aria-hidden="true">
       {t.weekdays.map((d) => <span>{d}</span>)}
@@ -215,7 +216,7 @@ const events = Astro.props.items.map((n) => ({
         btn.dataset.cat = e.category;
         const [sy, sm, sd] = e.start.split('-').map(Number);
         const startsHere = sy === viewYear && sm === viewMonth;
-        btn.innerHTML = `<span class="dot"></span><span class="when">${sd && startsHere ? sd : '·'}</span><span class="what"></span>`;
+        btn.innerHTML = `<span class="cat-dot"></span><span class="when">${sd && startsHere ? sd : '·'}</span><span class="what"></span>`;
         btn.querySelector('.what')!.textContent = e.title;
         btn.addEventListener('click', () => emit('activities:select', { ids: [e.id] }));
         li.append(btn);
@@ -373,11 +374,10 @@ const events = Astro.props.items.map((n) => ({
     .calendar { display: none; }
   }
   .card {
-    padding: 1.1rem;
+    padding: 1rem;
     border: 1px solid var(--border);
     border-radius: 12px;
     background-color: var(--bg);
-    box-shadow: var(--shadow-sm);
   }
   .cal-head {
     display: flex;
@@ -386,25 +386,30 @@ const events = Astro.props.items.map((n) => ({
     margin-bottom: 0.75rem;
   }
   .cal-title {
+    font-size: 1rem;
     font-weight: 600;
-    color: var(--accent);
+    color: var(--fg);
   }
   .nav {
+    display: grid;
+    place-items: center;
     width: 2rem;
     height: 2rem;
+    padding: 0;
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: 8px;
     background: var(--bg);
     color: var(--fg-soft);
-    font-size: 1.1rem;
-    line-height: 1;
     cursor: pointer;
-    transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+    transition:
+      color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease),
+      background-color var(--dur-fast) var(--ease);
   }
   .nav:hover {
-    color: var(--accent);
-    border-color: var(--accent-soft);
-    background-color: var(--accent-tint);
+    color: var(--fg);
+    border-color: var(--border-strong);
+    background-color: var(--bg-soft);
   }
   .weekdays,
   .grid {
@@ -413,25 +418,23 @@ const events = Astro.props.items.map((n) => ({
     text-align: center;
   }
   .weekdays {
-    font-size: 0.7rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-size: 0.75rem;
     color: var(--fg-mute);
-    margin-bottom: 0.3rem;
+    margin-bottom: 4px;
   }
   .grid {
-    row-gap: 0.2rem;
+    row-gap: 4px;
   }
+  /* Days with activity take their category's colour: the one place the colours fill a shape. */
   .grid :global(.day) {
     display: grid;
     place-items: center;
     height: 2rem;
     width: 100%;
-    max-width: 2.6rem;
+    max-width: 2.5rem;
     justify-self: center;
     font: inherit;
-    font-size: 0.85rem;
+    font-size: 0.8125rem;
     color: var(--fg-soft);
     border: none;
     background: none;
@@ -446,11 +449,10 @@ const events = Astro.props.items.map((n) => ({
     font-weight: 600;
     background-color: var(--cat);
     cursor: pointer;
-    transition: transform 0.25s var(--ease), background-color 0.25s var(--ease);
+    transition: background-color var(--dur-fast) var(--ease);
   }
   .grid :global(.day.has-event:hover) {
     filter: brightness(0.88);
-    transform: scale(1.1);
   }
   .grid :global(.day.range) {
     border-radius: 0;
@@ -459,7 +461,6 @@ const events = Astro.props.items.map((n) => ({
   .grid :global(.day.range.range-start) { border-radius: 999px 0 0 999px; background-color: var(--cat); }
   .grid :global(.day.range.range-end) { border-radius: 0 999px 999px 0; background-color: var(--cat); }
   .grid :global(.day.range.range-start.range-end) { border-radius: 999px; }
-  .grid :global(.day.range:hover) { transform: none; }
   /* Several kinds of activity on the same day: small marker. */
   .grid :global(.day.multi) { position: relative; }
   .grid :global(.day.multi::after) {
@@ -478,105 +479,89 @@ const events = Astro.props.items.map((n) => ({
   .grid :global(.day.long.range-start),
   .grid :global(.day.long.range-end) {
     color: var(--cat-fg);
-    font-weight: 500;
+    font-weight: 400;
     background-color: var(--cat-bg);
   }
   .grid :global(.day.long:hover) { filter: brightness(0.95); }
   .grid :global(.day.hl) {
-    color: #fff;
-    background-color: var(--cat);
-    filter: brightness(0.85);
-    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--cat);
-    transform: scale(1.08);
     position: relative;
     z-index: 1;
+    color: #fff;
+    background-color: var(--cat);
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--cat);
   }
   .grid :global(.day.range.hl) {
     box-shadow: none;
-    transform: none;
+    filter: brightness(0.85);
   }
   .grid :global(.day.long.hl) {
     color: #fff;
     background-color: var(--cat);
-    filter: none;
     box-shadow: none;
-    transform: none;
+    filter: none;
   }
 
   .month-events {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
-    margin-top: 0.9rem;
+    gap: 2px;
+    margin-top: 1rem;
     padding-top: 0.75rem;
     border-top: 1px solid var(--border);
   }
   .month-events :global(button) {
     display: flex;
-    align-items: baseline;
-    gap: 0.6rem;
+    align-items: flex-start;
+    gap: 8px;
     width: 100%;
-    padding: 0.35rem 0.4rem;
+    padding: 4px 8px;
     border: none;
     border-radius: 6px;
     background: none;
     text-align: left;
     font: inherit;
-    font-size: 0.85rem;
+    font-size: 0.8125rem;
+    line-height: 20px;
     color: var(--fg-soft);
     cursor: pointer;
-    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+    transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
   }
   .month-events :global(button.hl),
   .month-events :global(button:hover) {
-    background-color: var(--accent-tint);
-    color: var(--accent);
+    background-color: var(--bg-soft);
+    color: var(--fg);
   }
-  .month-events :global(.dot) {
-    flex-shrink: 0;
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 999px;
-    background-color: var(--cat);
-    transform: translateY(-1px);
-  }
-  .month-events :global(button) { align-items: center; }
-  .month-events :global(button.hl),
-  .month-events :global(button:hover) {
-    background-color: var(--cat-bg);
-    color: var(--cat-fg);
-  }
+  /* Dot and day sit on the first line of a wrapped title. */
+  .month-events :global(.cat-dot) { margin-top: 6px; }
   .month-events :global(.when) {
-    min-width: 1.4rem;
-    font-weight: 600;
-    color: var(--accent-soft);
+    min-width: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--fg-mute);
     font-variant-numeric: tabular-nums;
   }
   .month-events :global(.empty) {
-    font-size: 0.85rem;
+    font-size: 0.8125rem;
     color: var(--fg-mute);
-    font-style: italic;
-    padding: 0.2rem 0.4rem;
+    padding: 4px 8px;
   }
 
   .years-title {
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--accent);
-    margin-bottom: 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--fg);
+    margin-bottom: 0.75rem;
   }
   .years :global(.year-row) {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.5rem;
   }
-  .years :global(.year-row + .year-row) { margin-top: 0.4rem; }
+  .years :global(.year-row + .year-row) { margin-top: 0.5rem; }
   .years :global(.year-label) {
-    font-size: 0.8rem;
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
     color: var(--fg-mute);
     font-variant-numeric: tabular-nums;
   }
@@ -584,7 +569,7 @@ const events = Astro.props.items.map((n) => ({
     flex: 1;
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 3px;
+    gap: 2px;
   }
   .years :global(.month) {
     aspect-ratio: 1;
@@ -596,13 +581,13 @@ const events = Astro.props.items.map((n) => ({
     border: none;
     border-radius: 4px;
     font: inherit;
-    font-size: 0.6rem;
+    font-size: 0.6875rem;
+    line-height: 1;
     color: var(--fg-mute);
     background-color: var(--bg-soft);
     cursor: pointer;
-    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
   }
-  .years :global(.month:hover) { transform: scale(1.15); }
+  .years :global(.month:hover) { box-shadow: inset 0 0 0 1px var(--border-strong); }
   .years :global(.month.level-1) { background-color: color-mix(in srgb, var(--accent) 32%, var(--bg)); color: var(--accent); }
   .years :global(.month.level-2) { background-color: var(--accent-soft); color: var(--on-accent); }
   .years :global(.month.level-3) { background-color: var(--accent); color: var(--on-accent); }

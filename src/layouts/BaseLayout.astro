@@ -72,7 +72,7 @@ const alternates = !translated
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Charis+SIL:ital,wght@0,400;0,700;1,400&family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Charis+SIL:ital,wght@0,400;0,700;1,400&family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,400&display=swap"
     />
     <script is:inline>
       // Apply the saved theme (light by default) before first paint and after each page swap.
@@ -100,54 +100,6 @@ const alternates = !translated
       </main>
       <SiteFooter lang={lang} />
     </div>
-
-    <script>
-      // Fade/slide elements in as they scroll into view. Children of
-      // [data-reveal-stagger] get incremental delays.
-      function initReveal() {
-        document.querySelectorAll<HTMLElement>('[data-reveal-stagger]').forEach((group) => {
-          const step = Number(group.dataset.revealStagger) || 70;
-          Array.from(group.children).forEach((child, i) => {
-            const el = child as HTMLElement;
-            el.setAttribute('data-reveal', '');
-            el.style.setProperty('--reveal-delay', `${Math.min(i, 8) * step}ms`);
-          });
-        });
-
-        const items = document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-visible)');
-        if (!('IntersectionObserver' in window)) {
-          items.forEach((el) => el.classList.add('is-visible'));
-          return;
-        }
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                io.unobserve(entry.target);
-              }
-            }
-          },
-          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
-        );
-        items.forEach((el) => io.observe(el));
-      }
-
-      document.addEventListener('astro:page-load', initReveal);
-
-      // Spotlight cards: track the pointer position inside each card.
-      document.addEventListener(
-        'pointermove',
-        (e) => {
-          const card = (e.target as HTMLElement | null)?.closest?.('[data-spotlight]') as HTMLElement | null;
-          if (!card) return;
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-          card.style.setProperty('--my', `${e.clientY - r.top}px`);
-        },
-        { passive: true },
-      );
-    </script>
   </body>
 </html>
 
@@ -160,9 +112,9 @@ const alternates = !translated
   main {
     flex: 1;
     width: 100%;
-    padding-block: 3.5rem;
+    padding-block: 3rem 4rem;
   }
   @media (min-width: 768px) {
-    main { padding-block: 4.5rem; }
+    main { padding-block: 4rem 5rem; }
   }
 </style>

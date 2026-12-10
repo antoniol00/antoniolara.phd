@@ -9,11 +9,11 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<ol class="timeline" data-timeline>
-  <li class="track" aria-hidden="true"><span class="fill"></span></li>
+<ol class="timeline">
+  <li class="track" aria-hidden="true"></li>
   {
     items.map((e) => (
-      <li class="item" data-reveal>
+      <li class="item">
         <div class="period">{e.period}</div>
         <div class="node" aria-hidden={!e.logo}>
           {e.logo ? (
@@ -44,52 +44,11 @@ const { items } = Astro.props;
   }
 </ol>
 
-<script>
-  // Draw the timeline line as the reader scrolls; light up nodes the line has reached.
-  function initTimelines() {
-    const lines = [...document.querySelectorAll<HTMLElement>('[data-timeline]')];
-    if (!lines.length) return;
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const mark = window.innerHeight * 0.6;
-      for (const tl of lines) {
-        const r = tl.getBoundingClientRect();
-        const p = Math.min(Math.max((mark - r.top) / r.height, 0), 1);
-        tl.style.setProperty('--progress', p.toFixed(4));
-        tl.querySelectorAll<HTMLElement>('.item').forEach((item) => {
-          const node = item.querySelector('.node')!.getBoundingClientRect();
-          item.classList.toggle('passed', node.top + node.height / 2 < mark);
-        });
-      }
-    };
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    document.addEventListener(
-      'astro:before-swap',
-      () => {
-        window.removeEventListener('scroll', onScroll);
-        window.removeEventListener('resize', onScroll);
-      },
-      { once: true },
-    );
-  }
-  document.addEventListener('astro:page-load', initTimelines);
-</script>
-
 <style>
   .timeline {
     --node: 2.75rem;
     --period: 9.5rem;
     --col-gap: 1.25rem;
-    --progress: 0;
     position: relative;
     list-style: none;
     display: flex;
@@ -107,17 +66,6 @@ const { items } = Astro.props;
     border-radius: 2px;
     background-color: var(--border);
   }
-  .fill {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: linear-gradient(var(--accent-soft), var(--accent));
-    transform: scaleY(var(--progress));
-    transform-origin: top;
-  }
-  @media (scripting: none) {
-    .fill { transform: none; }
-  }
 
   .item {
     position: relative;
@@ -127,12 +75,9 @@ const { items } = Astro.props;
       'node period'
       'node entry';
     column-gap: var(--col-gap);
-    row-gap: 0.2rem;
+    row-gap: 0.25rem;
   }
   @media (min-width: 768px) {
-    .timeline {
-      padding-left: 0;
-    }
     .track {
       left: calc(var(--period) + var(--col-gap) + var(--node) / 2 - 1px);
     }
@@ -142,7 +87,7 @@ const { items } = Astro.props;
     }
     .period {
       text-align: right;
-      padding-top: 0.15rem;
+      padding-top: 2px;
     }
   }
 
@@ -150,9 +95,8 @@ const { items } = Astro.props;
     grid-area: period;
     font-size: 0.875rem;
     color: var(--fg-mute);
-    transition: color 0.4s var(--ease);
+    font-variant-numeric: tabular-nums;
   }
-  .item:global(.passed) .period { color: var(--accent-soft); }
 
   .node {
     grid-area: node;
@@ -167,16 +111,11 @@ const { items } = Astro.props;
     display: block;
     width: var(--node);
     height: var(--node);
-    padding: 0.3rem;
+    padding: 4px;
     border: 1px solid var(--border);
     border-radius: 10px;
     background-color: var(--logo-bg);
-    box-shadow: 0 0 0 4px var(--bg), var(--shadow-sm);
-    transform: scale(0.92);
-    transition:
-      transform 0.5s var(--ease),
-      box-shadow 0.5s var(--ease),
-      border-color 0.5s var(--ease);
+    box-shadow: 0 0 0 4px var(--bg);
   }
   .logo :global(img) {
     width: 100%;
@@ -184,36 +123,21 @@ const { items } = Astro.props;
     object-fit: contain;
   }
   .dot {
-    margin-top: calc(var(--node) / 2 - 0.4rem);
-    width: 0.8rem;
-    height: 0.8rem;
-    border-radius: 999px;
+    margin-top: calc(var(--node) / 2 - 6px);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
     background-color: var(--bg);
-    border: 2px solid var(--border-strong);
+    border: 2px solid var(--accent-soft);
     box-shadow: 0 0 0 4px var(--bg);
-    transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease), transform 0.4s var(--ease);
   }
-  .item:global(.passed) .logo {
-    transform: none;
-    border-color: var(--accent-soft);
-    box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px color-mix(in srgb, var(--accent-soft) 45%, transparent), var(--shadow-md);
-  }
-  .item:global(.passed) .dot {
-    background-color: var(--accent);
-    border-color: var(--accent);
-    transform: scale(1.15);
-  }
-  .item:hover .logo { transform: scale(1.08); }
 
   .entry {
     grid-area: entry;
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 0.25rem;
     min-width: 0;
-  }
-  @media (min-width: 768px) {
-    .entry { padding-top: 0.05rem; }
   }
   .head {
     display: flex;
@@ -223,7 +147,7 @@ const { items } = Astro.props;
     flex-wrap: wrap;
   }
   h3 {
-    font-size: 1.05rem;
+    font-size: 1.0625rem;
     color: var(--fg);
   }
   .location {
@@ -231,14 +155,15 @@ const { items } = Astro.props;
     color: var(--fg-mute);
     white-space: nowrap;
   }
+  /* Institution in italics, as in the PDF CV. */
   .where {
     font-style: italic;
-    font-size: 0.95rem;
+    font-size: 0.9375rem;
     color: var(--fg-soft);
   }
   .summary,
   ul {
-    font-size: 0.925rem;
+    font-size: 0.9375rem;
     color: var(--fg-soft);
     padding-top: 0.25rem;
     line-height: 1.6;
@@ -251,8 +176,9 @@ const { items } = Astro.props;
   }
   ul li {
     position: relative;
-    padding-left: 1.1rem;
+    padding-left: 1rem;
   }
+  /* Bullets: the CV's small accent triangles. */
   ul li::before {
     content: '';
     position: absolute;

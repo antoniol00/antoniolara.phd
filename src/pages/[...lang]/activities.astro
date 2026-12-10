@@ -45,8 +45,7 @@ for (const entry of activities) {
 
 <BaseLayout lang={lang} title={t.activities.title} description={t.activities.description}>
   <div class="stack">
-    <header class="page-header" data-reveal>
-      <span class="eyebrow">{t.activities.eyebrow}</span>
+    <header class="page-header">
       <h1>{t.activities.title}</h1>
       <p>{t.activities.intro}</p>
     </header>
@@ -66,7 +65,7 @@ for (const entry of activities) {
           {
             categories.map((c) => (
               <button type="button" class="chip" aria-pressed="false" data-filter={c.key} data-cat={c.key}>
-                <span class="dot" aria-hidden="true" />
+                <span class="cat-dot" aria-hidden="true" />
                 {c.label} <span class="n">{c.count}</span>
               </button>
             ))
@@ -108,8 +107,8 @@ for (const entry of activities) {
               <p class="no-results" hidden>{t.activities.noResults(y.year)}</p>
               {y.months.map((m) => (
                 <div class="month" id={`m-${m.key}`} data-month={m.key}>
-                  <h3 class="month-label" data-reveal>{m.label}</h3>
-                  <ol class="entries" data-reveal-stagger="80">
+                  <h3 class="month-label">{m.label}</h3>
+                  <ol class="entries">
                     {m.entries.map(({ entry, Content, start, end }) => (
                       <li
                         class="entry"
@@ -119,7 +118,6 @@ for (const entry of activities) {
                         data-start={entry.data.date}
                         data-year={start.year}
                         data-cat={entry.data.category}
-                        data-spotlight
                         tabindex="-1"
                       >
                         <div class="date" aria-hidden="true">
@@ -137,7 +135,7 @@ for (const entry of activities) {
                         </div>
                         <article class="body">
                           <div class="meta">
-                            <span class="cat">
+                            <span class="cat-label">
                               {t.activities.categories[entry.data.category]}
                             </span>
                             <time datetime={entry.data.date}>{formatRange(start, end, lang)}</time>
@@ -151,12 +149,12 @@ for (const entry of activities) {
                             <div class="links">
                               {entry.data.links.map((l) => (
                                 <a class="pill" href={l.href} target="_blank" rel="noopener">
-                                  <Icon name="external-link" size={12} /> {linkLabel(l.label, lang)}
+                                  <Icon name="external-link" size={14} /> {linkLabel(l.label, lang)}
                                 </a>
                               ))}
                               {entry.data.publications.map((key) => (
                                 <a class="pill" href={`${localUrl('/publications', lang)}#${key}`}>
-                                  <Icon name="file-text" size={12} /> {t.common.paper} · {pubLabels.get(key) ?? key}
+                                  <Icon name="file-text" size={14} /> {t.common.paper} · {pubLabels.get(key) ?? key}
                                 </a>
                               ))}
                             </div>
@@ -170,7 +168,7 @@ for (const entry of activities) {
             </section>
           ))
         }
-        {activities.length === 0 && <p class="muted italic">{t.activities.empty}</p>}
+        {activities.length === 0 && <p class="muted">{t.activities.empty}</p>}
       </div>
     </div>
   </div>
@@ -249,8 +247,6 @@ for (const entry of activities) {
       if (!targets.length) return;
       showYear(Number(targets[0].dataset.year));
       for (const c of cards) c.classList.remove('focused');
-      // Restart the pulse animation even if the same card is picked twice.
-      void feed!.offsetWidth;
       for (const t of targets) t.classList.add('focused');
       feed!.classList.add('has-focus');
       targets[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -337,6 +333,8 @@ for (const entry of activities) {
     flex-direction: column;
     gap: 2.5rem;
   }
+
+  /* ----- year tabs ----- */
   .tabs {
     display: flex;
     flex-wrap: wrap;
@@ -348,126 +346,107 @@ for (const entry of activities) {
     position: relative;
     display: inline-flex;
     align-items: baseline;
-    gap: 0.45rem;
-    padding: 0.35rem 0.9rem 0.6rem;
+    gap: 0.5rem;
+    padding: 0.25rem 1rem 0.75rem;
     border: none;
     background: none;
     font: inherit;
-    font-size: 1.9rem;
+    font-size: 2rem;
     font-weight: 300;
     line-height: 1;
     color: var(--fg-mute);
+    font-variant-numeric: tabular-nums;
     cursor: pointer;
-    transition: color 0.25s var(--ease);
+    transition: color var(--dur-fast) var(--ease);
   }
   .tab::after {
     content: '';
     position: absolute;
-    left: 0.6rem;
-    right: 0.6rem;
+    left: 0.75rem;
+    right: 0.75rem;
     bottom: -1px;
-    height: 3px;
-    border-radius: 3px 3px 0 0;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
     background-color: var(--accent);
     transform: scaleX(0);
-    transition: transform 0.35s var(--ease);
+    transition: transform var(--dur-menu) var(--ease);
   }
-  .tab:hover { color: var(--accent-soft); }
+  .tab:hover { color: var(--fg-soft); }
   .tab:global(.empty) { opacity: 0.45; }
+  .tab[aria-selected='true'] { color: var(--accent); }
+  .tab[aria-selected='true']::after { transform: scaleX(1); }
+  .tab-count {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--fg-mute);
+  }
 
+  /* ----- category filters ----- */
   .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0.5rem;
     margin-bottom: 0.25rem;
   }
   .chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.3rem 0.75rem;
+    gap: 6px;
+    padding: 4px 12px;
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: 8px;
     background-color: var(--bg);
     font: inherit;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
+    line-height: 20px;
     color: var(--fg-soft);
     cursor: pointer;
     transition:
-      background-color 0.25s var(--ease),
-      border-color 0.25s var(--ease),
-      color 0.25s var(--ease),
-      transform 0.25s var(--ease);
+      color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease),
+      background-color var(--dur-fast) var(--ease);
   }
   .chip:hover {
-    border-color: var(--cat);
-    color: var(--cat-fg);
-    transform: translateY(-1px);
+    color: var(--fg);
+    border-color: var(--border-strong);
   }
   .chip[aria-pressed='true'] {
-    color: var(--cat-fg);
-    border-color: var(--cat);
-    background-color: var(--cat-bg);
-    font-weight: 600;
-  }
-  .chip.all {
-    --cat: var(--accent);
-    --cat-bg: var(--accent-tint);
-    --cat-fg: var(--accent);
-  }
-  .chip.all[aria-pressed='true'] {
-    color: var(--on-accent);
-    background-color: var(--accent);
-    border-color: var(--accent);
-  }
-  .dot {
-    width: 0.6rem;
-    height: 0.6rem;
-    border-radius: 999px;
-    background-color: var(--cat);
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent-soft) 50%, var(--border));
+    background-color: var(--accent-tint);
   }
   .n {
-    font-size: 0.72rem;
-    font-weight: 600;
-    opacity: 0.7;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--fg-mute);
+    font-variant-numeric: tabular-nums;
   }
   .no-results {
     margin-top: 2rem;
-    font-style: italic;
     color: var(--fg-mute);
   }
   .month[hidden],
   .entry[hidden],
-  .no-results[hidden] { display: none; }
-  .tab[aria-selected='true'] { color: var(--accent); }
-  .tab[aria-selected='true']::after { transform: scaleX(1); }
-  .tab-count {
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 0.1rem 0.45rem;
-    border-radius: 999px;
-    color: var(--accent);
-    background-color: var(--accent-tint);
-  }
+  .no-results[hidden],
   .year[hidden] { display: none; }
   .year:not([hidden]) {
-    animation: fade-in 0.45s var(--ease);
+    animation: fade-in var(--dur-enter) var(--ease);
   }
   @keyframes fade-in {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: none; }
+    from { opacity: 0; transform: translateY(8px); }
   }
+
+  /* ----- entries ----- */
   .month {
     scroll-margin-top: 6rem;
     margin-top: 1.75rem;
   }
   .month-label {
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--accent-soft);
-    margin-bottom: 0.9rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--fg);
+    margin-bottom: 0.75rem;
   }
   .entries {
     list-style: none;
@@ -480,29 +459,18 @@ for (const entry of activities) {
     display: grid;
     grid-template-columns: 3.5rem 1fr;
     gap: 1rem;
-    padding: 1.1rem;
+    padding: 1.25rem;
     border: 1px solid var(--border);
-    border-left: 4px solid var(--cat);
     border-radius: 12px;
     background-color: var(--bg);
-    background-image: linear-gradient(90deg, var(--cat-bg), transparent 9rem);
-    transition:
-      border-color 0.4s var(--ease),
-      box-shadow 0.4s var(--ease),
-      transform 0.4s var(--ease),
-      opacity 0.4s var(--ease),
-      background-color 0.4s var(--ease);
-  }
-  .entry:hover {
-    border-color: var(--border-strong);
-    border-left-color: var(--cat);
-    box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
-  }
-  .entry {
     outline: none;
+    transition:
+      border-color var(--dur-fast) var(--ease),
+      background-color var(--dur-fast) var(--ease),
+      opacity var(--dur-menu) var(--ease);
   }
-  /* A card picked from the calendar stays highlighted; the rest fade back. */
+  .entry:hover { border-color: var(--border-strong); }
+  /* Entries picked in the calendar stay marked; the rest fade back. */
   .feed:global(.has-focus) .entry:not(:global(.focused)) {
     opacity: 0.45;
   }
@@ -510,93 +478,74 @@ for (const entry of activities) {
     opacity: 0.85;
   }
   .entry:global(.focused) {
-    border-color: var(--cat);
+    border-color: var(--accent-soft);
     background-color: var(--bg-tint);
-    box-shadow: 0 0 0 4px var(--cat-bg), var(--shadow-md);
-    animation: pulse 1.6s var(--ease);
+    box-shadow: 0 0 0 3px var(--accent-tint);
   }
   .entry:global(.focused) .date {
-    color: #fff;
-    background-color: var(--cat);
+    color: var(--on-accent);
+    background-color: var(--accent);
     box-shadow: none;
   }
-  @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cat) 45%, transparent), var(--shadow-md); transform: scale(1.01); }
-    60% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--cat) 0%, transparent), var(--shadow-md); transform: none; }
-    100% { box-shadow: 0 0 0 4px var(--cat-bg), var(--shadow-md); }
-  }
+  .entry:global(.focused) .mon { color: inherit; }
   .date {
-    transition: background-color 0.35s var(--ease);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     height: 3.5rem;
-    border-radius: 10px;
+    border-radius: 8px;
     background-color: var(--bg);
-    color: var(--cat-fg);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cat) 30%, transparent);
+    color: var(--fg);
+    box-shadow: inset 0 0 0 1px var(--border);
     line-height: 1;
+    transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
   }
   .day {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
-  .day.small {
-    font-size: 0.95rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
+  .day.small { font-size: 0.9375rem; }
   .mon {
-    font-size: 0.65rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin-top: 0.2rem;
+    margin-top: 4px;
+    font-size: 0.75rem;
+    color: var(--fg-mute);
   }
   .body {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.5rem;
     min-width: 0;
   }
   .meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.4rem;
-    font-size: 0.8rem;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 20px;
     color: var(--fg-mute);
   }
-  .cat {
-    font-size: 0.68rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 0.1rem 0.45rem;
-    border-radius: 3px;
-    color: var(--cat-fg);
-    background-color: var(--cat-bg);
-  }
+  .meta .cat-label { margin-right: 4px; }
   h4 {
-    font-size: 1.1rem;
+    font-size: 1.125rem;
     font-weight: 600;
     line-height: 1.35;
     color: var(--fg);
   }
   .content {
-    font-size: 0.95rem;
+    font-size: 1rem;
     line-height: 1.7;
     color: var(--fg-soft);
   }
-  .content :global(p + p) { margin-top: 0.6rem; }
+  .content :global(p + p) { margin-top: 0.75rem; }
   .content :global(strong) { color: var(--fg); }
   .content :global(img) { border-radius: 8px; margin-top: 0.5rem; }
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
-    padding-top: 0.3rem;
+    gap: 0.5rem;
+    padding-top: 0.25rem;
   }
 </style>

@@ -40,9 +40,9 @@ const isActive = (href: string) => current === localizePath(href, lang);
     <div class="tools">
       <details class="lang-menu" data-lang-menu>
         <summary class="lang-btn" aria-label={`${t.header.language}: ${languages[lang].name}`} title={t.header.language}>
-          <Icon name="globe" size={17} />
+          <Icon name="globe" size={16} />
           <span class="code">{languages[lang].short}</span>
-          <Icon name="chevron-down" size={13} class="chev" />
+          <Icon name="chevron-down" size={14} class="chev" />
         </summary>
         <ul class="lang-list" aria-label={t.header.language}>
           {
@@ -64,8 +64,8 @@ const isActive = (href: string) => current === localizePath(href, lang);
         </ul>
       </details>
       <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label={t.header.toggleTheme}>
-        <Icon name="sun" size={18} class="sun" />
-        <Icon name="moon" size={18} class="moon" />
+        <Icon name="sun" size={16} class="sun" />
+        <Icon name="moon" size={16} class="moon" />
       </button>
       <button
         type="button"
@@ -77,8 +77,8 @@ const isActive = (href: string) => current === localizePath(href, lang);
         data-open-label={t.header.openMenu}
         data-close-label={t.header.closeMenu}
       >
-        <Icon name="menu" size={20} class="open" />
-        <Icon name="close" size={20} class="shut" />
+        <Icon name="menu" size={16} class="open" />
+        <Icon name="close" size={16} class="shut" />
       </button>
     </div>
   </div>
@@ -86,12 +86,11 @@ const isActive = (href: string) => current === localizePath(href, lang);
   <div class="mobile-panel" id="mobile-nav" data-menu-panel>
     <nav class="container mobile-nav" aria-label={t.header.mainMobile}>
       {
-        nav.map((item, i) => (
+        nav.map((item) => (
           <a
             href={localUrl(item.href, lang)}
             class:list={['m-link', { active: isActive(item.href) }]}
             aria-current={isActive(item.href) ? 'page' : undefined}
-            style={`--i: ${i}`}
           >
             {t.nav[item.key]}
           </a>
@@ -194,15 +193,14 @@ const isActive = (href: string) => current === localizePath(href, lang);
     top: 0;
     z-index: 30;
     border-bottom: 1px solid transparent;
-    background-color: color-mix(in srgb, var(--bg) 85%, transparent);
-    backdrop-filter: saturate(180%) blur(10px);
-    -webkit-backdrop-filter: saturate(180%) blur(10px);
-    transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.4s var(--ease);
+    background-color: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: border-color var(--dur-menu) var(--ease), background-color var(--dur-enter) var(--ease);
   }
   .site-header:global(.scrolled),
   .site-header:global(.menu-open) {
     border-bottom-color: var(--border);
-    box-shadow: 0 4px 20px -12px rgb(0 0 0 / 0.25);
   }
   .bar {
     display: flex;
@@ -211,7 +209,7 @@ const isActive = (href: string) => current === localizePath(href, lang);
     min-height: 4rem;
   }
   .brand {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     font-weight: 300;
     letter-spacing: -0.01em;
     color: var(--accent);
@@ -224,8 +222,8 @@ const isActive = (href: string) => current === localizePath(href, lang);
   .desktop-nav {
     display: flex;
     align-items: center;
-    gap: 1.6rem;
-    font-size: 0.95rem;
+    gap: 1.5rem;
+    font-size: 0.9375rem;
   }
   .nav-link {
     position: relative;
@@ -246,20 +244,17 @@ const isActive = (href: string) => current === localizePath(href, lang);
   .nav-link::after {
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.35s var(--ease);
+    transition: transform var(--dur-menu) var(--ease);
   }
   .nav-link:hover { color: var(--accent); }
   .nav-link:hover::after { transform: scaleX(1); }
-  .nav-link.active {
-    color: var(--accent);
-    font-weight: 600;
-  }
+  .nav-link.active { color: var(--accent); }
   .nav-link.active::after { display: none; }
 
   .tools {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 4px;
   }
   .icon-btn {
     display: grid;
@@ -267,20 +262,20 @@ const isActive = (href: string) => current === localizePath(href, lang);
     width: 2.25rem;
     height: 2.25rem;
     padding: 0;
-    border: 1px solid transparent;
-    border-radius: 999px;
+    border: none;
+    border-radius: 8px;
     background: none;
     color: var(--fg-soft);
     cursor: pointer;
-    transition: color 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+    transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
   }
   .icon-btn:hover {
-    color: var(--accent);
-    background-color: var(--accent-tint);
+    color: var(--fg);
+    background-color: var(--bg-soft);
   }
   .icon-btn :global(svg) {
     grid-area: 1 / 1;
-    transition: transform 0.5s var(--ease), opacity 0.3s var(--ease);
+    transition: transform var(--dur-menu) var(--ease), opacity var(--dur-menu) var(--ease);
   }
   /* sun in light mode, moon in dark mode */
   .theme-toggle :global(.moon) { opacity: 0; transform: rotate(-90deg) scale(0.5); }
@@ -292,40 +287,38 @@ const isActive = (href: string) => current === localizePath(href, lang);
   .lang-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
+    gap: 4px;
     height: 2.25rem;
-    padding: 0 0.6rem;
-    border-radius: 999px;
+    padding: 0 8px;
+    border-radius: 8px;
     list-style: none;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-size: 0.8125rem;
     color: var(--fg-soft);
     cursor: pointer;
     user-select: none;
-    transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+    transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
   }
   .lang-btn::-webkit-details-marker { display: none; }
   .lang-btn:hover,
   .lang-menu[open] .lang-btn {
-    color: var(--accent);
-    background-color: var(--accent-tint);
+    color: var(--fg);
+    background-color: var(--bg-soft);
   }
-  .lang-btn :global(.chev) { transition: transform 0.3s var(--ease); }
+  .lang-btn :global(.chev) { transition: transform var(--dur-menu) var(--ease); }
   .lang-menu[open] .lang-btn :global(.chev) { transform: rotate(180deg); }
   .lang-list {
     position: absolute;
-    top: calc(100% + 0.4rem);
+    top: calc(100% + 0.5rem);
     right: 0;
     z-index: 40;
     min-width: 10rem;
     list-style: none;
-    padding: 0.35rem;
+    padding: 4px;
     border: 1px solid var(--border);
     border-radius: 12px;
     background-color: var(--bg);
     box-shadow: var(--shadow-lg);
-    animation: lang-pop 0.2s var(--ease);
+    animation: lang-pop var(--dur-menu) var(--ease);
   }
   @keyframes lang-pop {
     from { opacity: 0; transform: translateY(-4px); }
@@ -335,23 +328,19 @@ const isActive = (href: string) => current === localizePath(href, lang);
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.45rem 0.7rem;
+    padding: 6px 12px;
     border-radius: 8px;
-    font-size: 0.92rem;
+    font-size: 0.9375rem;
     color: var(--fg-soft);
   }
   .lang-list a:hover {
-    color: var(--accent);
-    background-color: var(--accent-tint);
+    color: var(--fg);
+    background-color: var(--bg-soft);
   }
-  .lang-list a[aria-current] {
-    color: var(--accent);
-    font-weight: 600;
-  }
+  .lang-list a[aria-current] { color: var(--accent); }
   .lang-list .short {
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
     color: var(--fg-mute);
   }
 
@@ -360,39 +349,33 @@ const isActive = (href: string) => current === localizePath(href, lang);
   .site-header:global(.menu-open) .menu-toggle :global(.open) { opacity: 0; transform: rotate(90deg); }
   .site-header:global(.menu-open) .menu-toggle :global(.shut) { opacity: 1; transform: none; }
 
-  .mobile-panel {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.45s var(--ease);
+  /* Mobile menu: fades in and drops a few pixels from the bar. */
+  .mobile-panel { display: none; }
+  .site-header:global(.menu-open) .mobile-panel {
+    display: block;
+    animation: menu-in var(--dur-menu) var(--ease);
+  }
+  @keyframes menu-in {
+    from { opacity: 0; transform: translateY(-4px); }
   }
   .mobile-nav {
-    overflow: hidden;
     display: flex;
     flex-direction: column;
   }
-  .site-header:global(.menu-open) .mobile-panel { grid-template-rows: 1fr; }
   .m-link {
-    padding: 0.7rem 0;
-    font-size: 1.1rem;
+    padding: 0.75rem 0;
+    font-size: 1.125rem;
     color: var(--fg-soft);
     border-top: 1px solid var(--border);
-    opacity: 0;
-    transform: translateY(-6px);
-    transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), color 0.2s var(--ease);
   }
   .m-link:last-child { margin-bottom: 0.75rem; }
-  .m-link.active { color: var(--accent); font-weight: 600; }
-  .site-header:global(.menu-open) .m-link {
-    opacity: 1;
-    transform: none;
-    transition-delay: calc(var(--i) * 40ms + 80ms);
-  }
+  .m-link.active { color: var(--accent); }
 
   @media (max-width: 900px) {
     .desktop-nav { display: none; }
     .menu-toggle { display: grid; }
   }
   @media (min-width: 901px) {
-    .mobile-panel { display: none; }
+    .site-header:global(.menu-open) .mobile-panel { display: none; }
   }
 </style>

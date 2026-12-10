@@ -21,8 +21,7 @@ const groups = publicationTypes
 
 <BaseLayout lang={lang} title={t.title} description={t.description}>
   <div class="stack">
-    <header class="page-header" data-reveal>
-      <span class="eyebrow">{t.eyebrow}</span>
+    <header class="page-header">
       <h1>{t.title}</h1>
       <p>{t.intro}</p>
     </header>
@@ -32,7 +31,7 @@ const groups = publicationTypes
     {
       groups.map((g) => (
         <section>
-          <div class="section-head" data-reveal>
+          <div class="section-head">
             <h2>{g.label}</h2>
             <span class="count">{g.items.length}</span>
           </div>
@@ -50,13 +49,9 @@ const groups = publicationTypes
     gap: 3rem;
   }
   .count {
-    font-size: 0.8rem;
-    font-weight: 600;
-    min-width: 1.6rem;
-    text-align: center;
-    padding: 0.05rem 0.5rem;
-    border-radius: 999px;
-    color: var(--accent);
-    background-color: var(--accent-tint);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--fg-mute);
+    font-variant-numeric: tabular-nums;
   }
 </style>

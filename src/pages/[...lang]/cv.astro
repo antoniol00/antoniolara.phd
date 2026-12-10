@@ -23,7 +23,7 @@ const pdf = url(cvFile(lang));
   <div class="stack">
     <header class="page-header split">
       <div class="head">
-        <span class="eyebrow">{t.eyebrow}</span>
+        <p class="kicker">{t.eyebrow}</p>
         <h1>Antonio <strong>Lara Gutiérrez</strong></h1>
         <p>{cv.researchProfile}</p>
         <p class="updated muted">{t.updated(longMonthYear(parseDate(cvUpdated), lang))}</p>
@@ -37,17 +37,17 @@ const pdf = url(cvFile(lang));
     </header>
 
     <section>
-      <h2 class="section-title" data-reveal>{t.education}</h2>
+      <h2 class="section-title">{t.education}</h2>
       <Timeline items={cv.education} />
     </section>
 
     <section>
-      <h2 class="section-title" data-reveal>{t.research}</h2>
+      <h2 class="section-title">{t.research}</h2>
       <Timeline items={cv.researchExperience} />
     </section>
 
     <section>
-      <div class="section-head" data-reveal>
+      <div class="section-head">
         <h2>{t.publications}</h2>
         <a href={localUrl('/publications', lang)}>{t.byCategory}</a>
       </div>
@@ -55,23 +55,23 @@ const pdf = url(cvFile(lang));
     </section>
 
     <section>
-      <h2 class="section-title" data-reveal>{t.awards}</h2>
+      <h2 class="section-title">{t.awards}</h2>
       <Timeline items={cv.awards} />
     </section>
 
     <section>
-      <h2 class="section-title" data-reveal>{t.teaching}</h2>
+      <h2 class="section-title">{t.teaching}</h2>
       <Timeline items={cv.teaching} />
     </section>
 
     <section>
-      <h2 class="section-title" data-reveal>{t.industry}</h2>
+      <h2 class="section-title">{t.industry}</h2>
       <Timeline items={cv.industryExperience} />
     </section>
 
     <section>
-      <h2 class="section-title" data-reveal>{t.languages}</h2>
-      <ul class="languages" data-reveal-stagger="60">
+      <h2 class="section-title">{t.languages}</h2>
+      <ul class="languages">
         {
           cv.languages.map((l) => (
             <li>
@@ -96,9 +96,14 @@ const pdf = url(cvFile(lang));
     flex-direction: column;
     gap: 0.75rem;
   }
+  .head .kicker {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    color: var(--fg-mute);
+  }
   .head .updated {
     font-family: var(--font-sans);
-    font-size: 0.85rem;
+    font-size: 0.8125rem;
   }
   .downloads {
     display: flex;
@@ -107,7 +112,7 @@ const pdf = url(cvFile(lang));
     gap: 0.5rem;
     flex-shrink: 0;
   }
-  .downloads .button { justify-content: center; }
+  .downloads .button { justify-content: center; align-self: stretch; }
 
   .languages {
     list-style: none;
@@ -116,13 +121,14 @@ const pdf = url(cvFile(lang));
     display: grid;
     grid-template-columns: 1fr;
     gap: 0.25rem;
-    padding-block: 0.4rem;
-    font-size: 0.95rem;
+    padding-block: 0.25rem;
+    font-size: 0.9375rem;
   }
   @media (min-width: 768px) {
     .languages > li {
+      /* Same columns as the timeline: period, node, entry. */
       grid-template-columns: 9.5rem 1fr;
-      gap: 1.75rem;
+      gap: 5.25rem;
     }
     .languages > li > span:first-child { text-align: right; }
   }

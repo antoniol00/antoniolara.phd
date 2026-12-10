@@ -18,7 +18,7 @@ const t = ui[defaultLang].notFound;
 <BaseLayout lang={defaultLang} title={t.title} translated={false}>
   <div class="notfound" data-notfound>
     <script type="application/json" data-texts set:html={JSON.stringify(texts)} />
-    <span class="eyebrow">404</span>
+    <p class="code">404</p>
     <h1 data-heading set:html={t.heading} />
     <p class="soft" data-text>{t.text}</p>
     <a href={url('/')} data-back>{t.back}</a>
@@ -51,5 +51,10 @@ const t = ui[defaultLang].notFound;
     flex-direction: column;
     gap: 1rem;
     padding-block: 3rem;
+  }
+  .code {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--fg-mute);
   }
 </style>

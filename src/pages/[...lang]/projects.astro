@@ -19,19 +19,18 @@ const rendered = await Promise.all(projects.map(async (p) => ({ p, Content: (awa
 
 <BaseLayout lang={lang} title={t.projects.title} description={t.projects.description}>
   <div class="stack">
-    <header class="page-header" data-reveal>
-      <span class="eyebrow">{t.projects.eyebrow}</span>
+    <header class="page-header">
       <h1>{t.projects.title}</h1>
       <p>{t.projects.intro}</p>
     </header>
 
-    <ul class="grid" data-reveal-stagger="80">
+    <ul class="grid">
       {
         rendered.map(({ p, Content }) => (
-          <li class="card" data-spotlight>
+          <li class="card">
             <div class="top">
-              <span class="eyebrow">{p.data.year}</span>
-              {p.data.featured && <span class="featured" data-cat="award">{t.projects.featured}</span>}
+              <span class="year">{p.data.year}</span>
+              {p.data.featured && <span class="featured">{t.projects.featured}</span>}
             </div>
             <h2>
               {p.data.repo ? (
@@ -56,17 +55,17 @@ const rendered = await Promise.all(projects.map(async (p) => ({ p, Content: (awa
             <div class="links">
               {p.data.repo && (
                 <a class="pill" href={p.data.repo} target="_blank" rel="noopener">
-                  <Icon name="github" size={12} /> {t.common.code}
+                  <Icon name="github" size={14} /> {t.common.code}
                 </a>
               )}
               {p.data.links.map((l) => (
                 <a class="pill" href={l.href} target="_blank" rel="noopener">
-                  <Icon name="external-link" size={12} /> {linkLabel(l.label, lang)}
+                  <Icon name="external-link" size={14} /> {linkLabel(l.label, lang)}
                 </a>
               ))}
               {p.data.publications.map((key) => (
                 <a class="pill" href={`${localUrl('/publications', lang)}#${key}`}>
-                  <Icon name="file-text" size={12} /> {pubLabels.get(key) ?? t.common.paper}
+                  <Icon name="file-text" size={14} /> {pubLabels.get(key) ?? t.common.paper}
                 </a>
               ))}
             </div>
@@ -100,35 +99,24 @@ const rendered = await Promise.all(projects.map(async (p) => ({ p, Content: (awa
     background-color: var(--bg);
     border: 1px solid var(--border);
     border-radius: 12px;
-    box-shadow: var(--shadow-sm);
-    transition:
-      transform 0.45s var(--ease),
-      border-color 0.45s var(--ease),
-      box-shadow 0.45s var(--ease);
+    transition: border-color var(--dur-fast) var(--ease);
   }
-  .card:hover {
-    border-color: var(--border-strong);
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-md);
-  }
+  .card:hover { border-color: var(--border-strong); }
   .top {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: baseline;
+    font-size: 0.8125rem;
   }
-  .featured {
-    font-size: 0.7rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--cat-fg);
-    background-color: var(--cat-bg);
-    padding: 0.1rem 0.5rem;
-    border-radius: 3px;
+  .year {
+    font-family: var(--font-mono);
+    color: var(--fg-mute);
+    font-variant-numeric: tabular-nums;
   }
+  .featured { color: var(--fg-soft); }
   h2 {
-    font-size: 1.35rem;
-    line-height: 1.25;
+    font-size: 1.25rem;
+    line-height: 1.3;
   }
   h2 a { color: var(--accent); }
   h2 a:hover { color: var(--accent-strong); }
@@ -139,7 +127,7 @@ const rendered = await Promise.all(projects.map(async (p) => ({ p, Content: (awa
   }
   .body {
     font-family: var(--font-serif);
-    font-size: 0.9rem;
+    font-size: 0.9375rem;
     line-height: 1.65;
   }
   .body :global(p + p) { margin-top: 0.5rem; }
@@ -147,7 +135,7 @@ const rendered = await Promise.all(projects.map(async (p) => ({ p, Content: (awa
     list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
+    gap: 0.5rem;
   }
   .links {
     display: flex;
