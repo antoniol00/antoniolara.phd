@@ -3,7 +3,7 @@ title: Maintainable AI-driven Threat Detection
 summary: Comparative study of 112 intrusion-detection experiments across four datasets, preprocessing techniques and models, plus a modular detection framework.
 year: 2025
 tags: [NIDS, Benchmarking, Machine learning]
-repo: https://github.com/antoniol00/CiberIA_O1_A1
+repo: https://github.com/antoniol00/maintainable-ai-threat-detection
 publications: [J2]
 ---
 

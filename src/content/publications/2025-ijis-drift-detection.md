@@ -11,6 +11,7 @@ details: 24, 199
 year: 2025
 abbr: IJIS
 cover: ../../assets/publications/ijis.png
+code: https://github.com/antoniol00/maintainable-ai-threat-detection
 jcr:
   quartile: Q1
   impactFactor: 5.0

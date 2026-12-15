@@ -8,6 +8,8 @@ location: UPC, Barcelona, Spain
 links:
   - label: JNIC 2026
     href: https://www.incibe.es/eventos/JNIC/JNIC2026
+  - label: Code
+    href: https://github.com/antoniol00/maintainable-ai-threat-detection
 publications: [C2]
 ---
 

@@ -6,6 +6,8 @@ category: publication
 links:
   - label: DOI
     href: https://doi.org/10.1007/s10462-026-11667-7
+  - label: Code
+    href: https://github.com/antoniol00/maintainable-ai-threat-detection
 publications: [J2]
 ---
 

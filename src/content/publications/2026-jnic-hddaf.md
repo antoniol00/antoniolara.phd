@@ -18,6 +18,7 @@ detailsI18n:
 year: 2026
 abbr: JNIC 2026
 cover: ../../assets/publications/jnic2026.png
+code: https://github.com/antoniol00/maintainable-ai-threat-detection
 pdf: /papers/jnic2026-hddaf.pdf
 venueUrl: https://www.incibe.es/eventos/JNIC/JNIC2026
 ---
