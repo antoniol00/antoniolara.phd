@@ -8,6 +8,8 @@ links:
     href: https://doi.org/10.1016/j.jnca.2026.104626
   - label: Code
     href: https://github.com/antoniol00/ai-malware-classification
+  - label: Dataset
+    href: https://doi.org/10.5281/zenodo.22728867
 publications: [J5]
 ---
 

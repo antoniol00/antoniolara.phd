@@ -46,6 +46,7 @@ const en = {
   common: {
     downloadCv: 'Download CV',
     code: 'Code',
+    dataset: 'Dataset',
     paper: 'Paper',
     viewAll: 'View all →',
   },
@@ -253,6 +254,7 @@ const es: UI = {
   common: {
     downloadCv: 'Descargar CV',
     code: 'Código',
+    dataset: 'Datos',
     paper: 'Artículo',
     viewAll: 'Ver todas →',
   },
@@ -458,6 +460,7 @@ const fr: UI = {
   common: {
     downloadCv: 'Télécharger le CV',
     code: 'Code',
+    dataset: 'Données',
     paper: 'Article',
     viewAll: 'Tout voir →',
   },
@@ -662,6 +665,7 @@ const zh: UI = {
   common: {
     downloadCv: '下载简历',
     code: '代码',
+    dataset: '数据集',
     paper: '论文',
     viewAll: '查看全部 →',
   },
@@ -826,5 +830,6 @@ const zh: UI = {
 export const ui: Record<Lang, UI> = { en, es, fr, zh };
 export const useTranslations = (lang: Lang) => ui[lang];
 
-/** Link labels from content files: generic ones ("Code") are translated, names are kept. */
-export const linkLabel = (label: string, lang: Lang) => (label === 'Code' ? ui[lang].common.code : label);
+/** Link labels from content files: generic ones ("Code", "Dataset") are translated, names are kept. */
+export const linkLabel = (label: string, lang: Lang) =>
+  label === 'Code' ? ui[lang].common.code : label === 'Dataset' ? ui[lang].common.dataset : label;

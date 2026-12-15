@@ -109,6 +109,11 @@ const self = 'Lara-Gutiérrez, A.';
                   <Icon name="github" size={14} /> {t.common.code}
                 </a>
               )}
+              {pub.data && (
+                <a class="pill" href={pub.data} target="_blank" rel="noopener">
+                  <Icon name="database" size={14} /> {t.common.dataset}
+                </a>
+              )}
             </div>
           </div>
         </li>

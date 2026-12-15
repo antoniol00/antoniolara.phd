@@ -37,6 +37,8 @@ const publications = defineCollection({
       venueUrl: z.url().optional(),
       /** Source code repository. */
       code: z.url().optional(),
+      /** Dataset released with the paper (e.g. a Zenodo DOI). */
+      data: z.url().optional(),
       selected: z.boolean().default(false),
     }),
 });
