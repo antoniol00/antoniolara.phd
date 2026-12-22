@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis décimos · Navidad 2026</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0d6b47">
+<link rel="icon" href="/loteria/icono-192.png">
+<link rel="apple-touch-icon" href="/loteria/icono-180.png">
+<style>
+:root {
+  color-scheme: light dark;
+  --fondo: #eef2ef; --hoja: #ffffff; --tinta: #14231c; --suave: #56665e; --raya: #d3dcd6;
+  --verde: #0d6b47; --verde-claro: #dff0e7; --oro: #f3c64b; --oro-tinta: #3d2c00; --rojo: #a92c2c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0f1713; --hoja: #18221d; --tinta: #e8efeb; --suave: #9db0a6; --raya: #2c3a33;
+    --verde: #5cc796; --verde-claro: #1c3a2d; --oro: #e6b93e; --oro-tinta: #2b1f00; --rojo: #f08a80;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.45 "Segoe UI", system-ui, sans-serif; }
+.pagina { max-width: 1160px; margin: 0 auto; padding: 24px 20px 56px; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0; }
+h2 { font-size: 18px; margin: 0 0 12px; }
+h3 { font-size: 14px; font-weight: 600; color: var(--suave); margin: 20px 0 8px; }
+p { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { border: 1px solid var(--verde); background: transparent; color: var(--verde); border-radius: 6px; padding: 7px 14px; cursor: pointer; font-weight: 600; }
+button:hover { background: var(--verde-claro); }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: .03em; }
+.suave { color: var(--suave); font-size: 14px; }
+
+header { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.estado.mal { color: var(--rojo); font-weight: 600; }
+
+.resumen { background: var(--hoja); border: 1px solid var(--raya); border-radius: 10px; padding: 18px 20px; margin-bottom: 20px; }
+.resumen strong { display: block; font-size: 22px; line-height: 1.3; }
+.resumen.gana { background: var(--oro); border-color: var(--oro); color: var(--oro-tinta); }
+.resumen.gana .suave { color: inherit; }
+.aviso { border: 1px solid var(--rojo); color: var(--rojo); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; font-size: 15px; }
+
+.columnas { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+@media (max-width: 820px) { .columnas { grid-template-columns: minmax(0, 1fr); } }
+section + section { margin-top: 32px; }
+
+.boletos { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px; }
+.boleto { background: var(--hoja); border: 1px solid var(--raya); border-radius: 8px; padding: 12px 14px; }
+.boleto .num { font-size: 30px; line-height: 1.15; }
+.boleto.gana { background: var(--oro); border-color: var(--oro); color: var(--oro-tinta); }
+.boleto.gana .suave { color: inherit; }
+.boleto ul { margin: 6px 0; padding: 0; list-style: none; font-size: 14px; }
+.boleto li { display: flex; justify-content: space-between; gap: 10px; }
+.boleto .total { font-weight: 700; }
+.parte { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 14px; }
+.parte input { width: 62px; padding: 3px 6px; border: 1px solid var(--raya); border-radius: 5px; background: var(--fondo); color: var(--tinta); text-align: right; }
+
+.cestas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.cesta { border: 1px solid var(--raya); background: var(--hoja); border-radius: 6px; padding: 4px 10px; }
+.cesta.gana { background: var(--oro); border-color: var(--oro); color: var(--oro-tinta); }
+
+.tablon { background: var(--hoja); border: 1px solid var(--raya); border-radius: 10px; }
+.fila { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 12px 16px; }
+.fila + .fila { border-top: 1px solid var(--raya); }
+.fila .numeros { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 20px; }
+.fila.gordo .numeros { font-size: 34px; line-height: 1.1; }
+.hueco { color: var(--suave); opacity: .55; font-weight: 400; }
+
+.barra { height: 8px; border-radius: 4px; background: var(--raya); overflow: hidden; margin: 8px 0 6px; }
+.barra i { display: block; height: 100%; background: var(--verde); }
+.recientes { list-style: none; margin: 0; padding: 0; max-height: 340px; overflow: auto; }
+.recientes li { display: grid; grid-template-columns: 74px 1fr auto; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--raya); align-items: baseline; }
+.recientes .mayor { font-weight: 700; color: var(--verde); }
+details { margin-top: 14px; }
+summary { cursor: pointer; color: var(--verde); font-weight: 600; }
+.lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 4px 8px; margin-top: 10px; max-height: 320px; overflow: auto; font-size: 14px; }
+.lista .num { font-weight: 500; }
+form { display: flex; gap: 8px; }
+form input { width: 130px; padding: 7px 10px; border: 1px solid var(--raya); border-radius: 6px; background: var(--hoja); }
+.nota ol { margin: 0 0 8px; padding-left: 20px; }
+.nota li + li { margin-top: 8px; }
+.nota a { color: var(--verde); font-weight: 600; margin-right: 10px; }
+.canal { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 6px; }
+.canal code { font-size: 16px; font-weight: 600; user-select: all; -webkit-user-select: all; }
+.nota { background: var(--verde-claro); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; font-size: 15px; }
+[hidden] { display: none !important; }
+section[hidden] + section { margin-top: 0; }
+#respuesta { margin-top: 10px; min-height: 1.5em; }
+footer { margin-top: 40px; }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header>
+    <div>
+      <h1>Mis décimos de Navidad 2026</h1>
+      <p class="suave estado" id="estado" role="status">Conectando…</p>
+    </div>
+    <button id="avisar" type="button" aria-expanded="false" aria-controls="panel-avisos" hidden>Activar avisos en este móvil</button>
+  </header>
+
+  <div class="nota" id="panel-avisos" hidden>
+    <ol>
+      <li>Instala la app gratuita ntfy:
+        <a id="tienda-ios" href="https://apps.apple.com/app/ntfy/id1625396347" rel="noopener">iPhone</a>
+        <a id="tienda-android" href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" rel="noopener">Android</a></li>
+      <li id="paso-android"><a id="suscribir">Abre ntfy con el canal ya puesto</a> y acepta las notificaciones.</li>
+      <li id="paso-otros">Ábrela, acepta las notificaciones, pulsa + y pega este código:
+        <span class="canal"><code id="canal"></code> <button id="copiar" type="button">Copiar</button></span></li>
+    </ol>
+    <p>Te llegará un aviso si toca alguno de los vuestros, si hay cesta y cada vez que salga un premio mayor.</p>
+  </div>
+  <div id="avisos"></div>
+  <div class="resumen" id="resumen" aria-live="polite"><strong>Cargando resultados…</strong></div>
+
+  <div class="columnas">
+    <div>
+      <section id="sin-config" hidden>
+        <h2>Tus boletos</h2>
+        <p class="suave">Abre esta página con tu enlace privado para ver tus números, o pégalo aquí.</p>
+        <form id="pegar" style="margin-top:10px">
+          <input id="enlace" type="text" style="flex:1;width:auto;min-width:0" aria-label="Enlace privado" autocomplete="off" required>
+          <button>Guardar</button>
+        </form>
+        <p id="pegar-error" class="suave" role="status"></p>
+      </section>
+      <section class="con-config"><h2>Nuestros boletos</h2><div id="boletos"></div></section>
+      <section class="con-config">
+        <h2>Cestas</h2>
+        <p class="suave" id="cestas-texto"></p>
+        <div class="cestas" id="cestas"></div>
+      </section>
+      <section>
+        <h2>Comprobar otro número</h2>
+        <form id="comprobar">
+          <input id="otro" inputmode="numeric" maxlength="5" pattern="[0-9]{1,5}" placeholder="00000" aria-label="Número a comprobar" required>
+          <button>Comprobar</button>
+        </form>
+        <p id="respuesta" aria-live="polite"></p>
+      </section>
+    </div>
+    <div>
+      <section><h2>Premios mayores</h2><div class="tablon" id="mayores"></div></section>
+      <section>
+        <h2>Pedrea</h2>
+        <p class="suave" id="pedrea-texto"></p>
+        <div class="barra"><i id="pedrea-barra" style="width:0"></i></div>
+        <details><summary>Ver todos los números de la pedrea</summary><div class="lista" id="pedrea-lista"></div></details>
+      </section>
+      <section><h2>Últimos en salir</h2><ul class="recientes" id="recientes"></ul></section>
+    </div>
+  </div>
+
+  <footer class="suave">
+    Datos de <a href="https://www.europapress.es" style="color:inherit">Europa Press</a>. Página personal. Importes por décimo de 20 €. Antes de cobrar o tirar un boleto,
+    compruébalo en la lista oficial de <a href="https://www.loteriasyapuestas.es" style="color:inherit">Loterías y Apuestas del Estado</a>.
+  </footer>
+</div>
+
+<script type="module">
+import { CATEGORIAS, TOTAL_PEDREA, cinco, combinar, evaluar, evaluarCestas, ordenarPedrea, repartirMayores } from '/loteria/premios.js';
+
+const $ = (id) => document.getElementById(id);
+const euros = (n) => n.toLocaleString('es-ES', { maximumFractionDigits: 2, useGrouping: 'always' }) + ' €';
+const hora = (iso) => new Date(iso).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+const el = (tag, clase, ...hijos) => {
+  const e = document.createElement(tag);
+  if (clase) e.className = clase;
+  e.append(...hijos.filter((h) => h != null));
+  return e;
+};
+const guardar = (k, v) => { try { localStorage.setItem('loteria-' + k, JSON.stringify(v)); } catch {} };
+const leer = (k, d) => { try { return JSON.parse(localStorage.getItem('loteria-' + k)) ?? d; } catch { return d; } };
+
+const partes = leer('partes', {});
+const clave = (b) => `${b.grupo}|${b.numero}`;
+const parteDe = (b) => partes[clave(b)] ?? b.parte;
+let datos = null;
+let pintado = '';
+
+function pintarBoletos() {
+  const grupos = Map.groupBy(datos.boletos, (b) => b.grupo);
+  $('boletos').replaceChildren(...[...grupos].flatMap(([grupo, lista]) => [
+    el('h3', '', grupo),
+    el('div', 'boletos', ...lista.map((b) => {
+      const parte = parteDe(b);
+      const caja = el('div', 'boleto' + (b.bruto ? ' gana' : ''), el('div', 'num', b.numero));
+      if (b.bruto) {
+        caja.append(el('ul', '', ...b.premios.map((p) => el('li', '', el('span', '', p.concepto), el('span', '', euros(p.importe))))));
+        caja.append(el('div', 'total', `${euros(b.bruto)} al décimo`));
+        if (b.neto !== b.bruto) caja.append(el('div', 'suave', `${euros(b.neto)} tras Hacienda`));
+        if (parte != null && parte !== 100) caja.append(el('div', 'total', `Tu parte: ${euros(b.neto * parte / 100)}`));
+      } else {
+        caja.append(el('div', 'suave', datos.completo ? 'Sin premio' : 'Sin premio de momento'));
+      }
+      if (b.parte === 100) return caja;
+      const campo = el('input');
+      Object.assign(campo, { type: 'number', min: 0, max: 100, step: 'any', value: parte ?? '', placeholder: '?' });
+      campo.addEventListener('change', () => {
+        const v = campo.valueAsNumber;
+        if (v >= 0 && v <= 100) partes[clave(b)] = v; else delete partes[clave(b)];
+        guardar('partes', partes);
+        pintar();
+      });
+      caja.append(el('label', 'parte', 'Tu parte', campo, '%'));
+      return caja;
+    })),
+  ]));
+}
+
+function pintarResumen() {
+  const ganan = datos.boletos.filter((b) => b.bruto);
+  const cestas = datos.cestas.lista.filter((c) => c.gana);
+  const caja = $('resumen');
+  if (!config) {
+    const gordo = datos.cestas.gordo;
+    caja.className = 'resumen';
+    caja.replaceChildren(el('strong', '', gordo ? `El Gordo es el ${gordo}` : 'El Gordo todavía no ha salido'));
+    return;
+  }
+  caja.className = 'resumen' + (ganan.length || cestas.length ? ' gana' : '');
+  if (!ganan.length && !cestas.length) {
+    caja.replaceChildren(
+      el('strong', '', datos.completo ? 'Este año no ha tocado' : 'Todavía no ha salido ninguno de los nuestros'),
+      el('span', 'suave', datos.completo ? 'El sorteo ha terminado.' : 'Se comprueba solo cada pocos segundos. Deja la página abierta.'));
+    document.title = 'Mis décimos · Navidad 2026';
+    return;
+  }
+  const lineas = [];
+  if (ganan.length) {
+    const numeros = [...new Set(ganan.map((b) => b.numero))];
+    lineas.push(el('strong', '', `¡Premio en el ${numeros.join(', ')}!`));
+    const mio = ganan.reduce((s, b) => s + b.neto * (parteDe(b) ?? 0) / 100, 0);
+    const sinParte = ganan.filter((b) => parteDe(b) == null).length;
+    lineas.push(el('span', 'suave', `Tu parte: ${euros(mio)} tras Hacienda` +
+      (sinParte ? `. Falta indicar tu parte en ${sinParte} ${sinParte > 1 ? 'boletos compartidos' : 'boleto compartido'}.` : '.')));
+  }
+  if (cestas.length) lineas.push(el('strong', '', `¡Cesta ganada con el ${cestas.map((c) => c.valor).join(', ')}!`));
+  caja.replaceChildren(...lineas);
+  document.title = '🎉 ¡Premio! · Navidad 2026';
+}
+
+function pintar() {
+  pintarResumen();
+  pintarBoletos();
+
+  const { gordo, lista } = datos.cestas;
+  $('cestas-texto').textContent = !gordo
+    ? 'Se deciden con El Gordo, que aún no ha salido: tiene que ser uno de estos números o terminar en esas cifras.'
+    : lista.some((c) => c.gana) ? `El Gordo es el ${gordo}. ¡Hay cesta!` : `El Gordo es el ${gordo}. No hay cesta.`;
+  $('cestas').replaceChildren(...lista.map((c) => el('span', 'cesta num' + (c.gana ? ' gana' : ''), (c.valor.length < 5 ? '…' : '') + c.valor)));
+
+  $('mayores').replaceChildren(...datos.mayores.map((c) => el('div', `fila ${c.id}`,
+    el('div', '', el('div', '', c.nombre), el('div', 'suave', euros(c.importe))),
+    el('div', 'numeros', ...Array.from({ length: c.huecos }, (_, i) => {
+      const p = c.numeros[i];
+      const e = el('span', 'num' + (p ? '' : ' hueco'), p?.numero ?? '·····');
+      return e;
+    })))));
+
+  const salidos = datos.pedrea.numeros.length;
+  $('pedrea-texto').textContent = `Han salido ${salidos.toLocaleString('es-ES')} de ${datos.pedrea.total.toLocaleString('es-ES', { useGrouping: 'always' })} números, con 100 € al décimo.`;
+  $('pedrea-barra').style.width = `${Math.min(100, 100 * salidos / datos.pedrea.total)}%`;
+  $('pedrea-lista').replaceChildren(...datos.pedrea.numeros.map((n) => el('span', 'num', n)));
+
+  $('recientes').replaceChildren(...(datos.recientes.length
+    ? datos.recientes.map((p) => el('li', '', el('span', 'num', p.numero),
+        el('span', p.tipo === 'Pedrea' ? 'suave' : 'mayor', p.tipo), el('span', 'suave', hora(p.hora))))
+    : [el('li', 'suave', 'Esperando nuevos números…')]));
+}
+
+// --- Configuración privada: viaja en el enlace (tras #) y se guarda solo en este dispositivo ---
+function leerConfig(texto) {
+  const c = texto.match(/#c=([\w-]+)/)?.[1];
+  if (!c) return null;
+  try {
+    const bytes = Uint8Array.from(atob(c.replaceAll('-', '+').replaceAll('_', '/')), (x) => x.charCodeAt(0));
+    const d = JSON.parse(new TextDecoder().decode(bytes));
+    if (!Array.isArray(d.b) || !Array.isArray(d.c)) return null;
+    return { boletos: d.b.map(([grupo, numero, parte]) => ({ grupo, numero, parte })), cestas: d.c, canal: d.t };
+  } catch { return null; }
+}
+let config = leerConfig(location.hash) ?? leer('config', null);
+function aplicarConfig() {
+  if (config) guardar('config', config);
+  $('sin-config').hidden = Boolean(config);
+  document.querySelectorAll('.con-config').forEach((s) => { s.hidden = !config; });
+  prepararAvisos();
+}
+$('pegar').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const c = leerConfig($('enlace').value);
+  if (!c) { $('pegar-error').textContent = 'Ese enlace no está completo. Cópialo entero, incluido lo que va detrás de #.'; return; }
+  config = c;
+  aplicarConfig();
+  recalcular();
+});
+
+// --- Avisos: llegan por la app gratuita ntfy, suscrita al canal privado que viene en el enlace ---
+function prepararAvisos() {
+  $('avisar').hidden = !config?.canal;
+  if (!config?.canal) { $('panel-avisos').hidden = true; return; }
+  const android = /Android/.test(navigator.userAgent);
+  $('tienda-ios').hidden = android;
+  $('tienda-android').hidden = !android && navigator.maxTouchPoints > 0;
+  $('paso-android').hidden = !android;
+  $('paso-otros').hidden = android;
+  $('suscribir').href = `ntfy://ntfy.sh/${config.canal}?display=${encodeURIComponent('Lotería')}`;
+  $('canal').textContent = config.canal;
+}
+$('avisar').addEventListener('click', () => {
+  $('panel-avisos').hidden = !$('panel-avisos').hidden;
+  $('avisar').setAttribute('aria-expanded', String(!$('panel-avisos').hidden));
+});
+$('copiar').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(config.canal); $('copiar').textContent = 'Copiado'; }
+  catch { $('copiar').textContent = 'Mantén pulsado el código para copiarlo'; }
+});
+
+// --- Datos ---
+// Los ficheros de Europa Press son scripts: se cargan en un marco aislado, sin acceso a esta página.
+const FUENTE = 'https://navidad.europapress.es/rtve/loteria-navidad/';
+const marco = el('iframe');
+marco.hidden = true;
+marco.setAttribute('sandbox', 'allow-scripts');
+marco.srcdoc = `<script>
+addEventListener('message', () => {
+  let faltan = 2, ok = true;
+  const fin = () => { if (!--faltan) parent.postMessage(ok ? { ok, primeros, pedrea, fechas: [primerosActualizacion, pedreaActualizacion] } : { ok }, '*'); };
+  for (const f of ['primeros', 'pedrea']) {
+    const s = document.createElement('script');
+    s.src = '${FUENTE}' + f + '.js?t=' + Math.floor(Date.now() / 15000);
+    s.onload = () => { s.remove(); fin(); };
+    s.onerror = () => { ok = false; s.remove(); fin(); };
+    document.head.append(s);
+  }
+});
+parent.postMessage({ listo: true }, '*');
+<\/script>`;
+
+let bruto = null;
+let ultimoExito = null;
+let vistos = leer('vistos', null);
+
+function recalcular() {
+  if (!bruto) return;
+  const { mayores } = combinar(bruto.mayores, null);
+  const pedrea = bruto.pedrea;
+  const conjunto = new Set(pedrea);
+  const todos = [
+    ...CATEGORIAS.flatMap((c) => mayores[c.id].map((p) => ({ numero: p.numero, tipo: c.nombre, importe: c.importe }))),
+    ...pedrea.map((numero) => ({ numero, tipo: 'Pedrea', importe: 100 })),
+  ];
+  const ahora = new Date().toISOString();
+  const primera = !vistos;
+  vistos ??= {};
+  for (const p of todos) if (!(p.numero in vistos)) vistos[p.numero] = primera ? null : ahora;
+  guardar('vistos', vistos);
+  datos = {
+    mayores: CATEGORIAS.map((c) => ({ ...c, numeros: mayores[c.id] })),
+    pedrea: { total: TOTAL_PEDREA, numeros: pedrea },
+    recientes: todos.map((p) => ({ ...p, hora: vistos[p.numero] })).filter((p) => p.hora)
+      .sort((a, b) => b.hora.localeCompare(a.hora) || b.importe - a.importe).slice(0, 40),
+    completo: Object.values(mayores).flat().length === 13 && pedrea.length >= TOTAL_PEDREA,
+    boletos: (config?.boletos ?? []).map((b) => ({ ...b, ...evaluar(b.numero, mayores, conjunto) })),
+    cestas: evaluarCestas(config?.cestas ?? [], mayores.gordo[0]?.numero),
+  };
+  const firma = JSON.stringify([datos, Boolean(config)]);
+  // No se repinta mientras se escribe un porcentaje, para no borrar lo tecleado.
+  if (firma !== pintado && !$('boletos').contains(document.activeElement)) { pintar(); pintado = firma; }
+}
+
+function pintarEstado() {
+  const mal = !ultimoExito || Date.now() - ultimoExito > 60000;
+  $('estado').classList.toggle('mal', Boolean(mal && ultimoExito));
+  $('estado').textContent = !ultimoExito ? 'Buscando los resultados…'
+    : mal ? `Sin datos nuevos desde las ${hora(ultimoExito)}. Reintentando…`
+    : `${datos?.completo ? 'Sorteo terminado. ' : ''}Comprobado a las ${hora(ultimoExito)}, con resultados de las ${bruto.fecha.slice(11, 19)}`;
+}
+
+addEventListener('message', (ev) => {
+  if (ev.source !== marco.contentWindow) return;
+  if (ev.data.listo) return pedir();
+  try {
+    if (!ev.data.ok) throw new Error('Europa Press no responde');
+    const [f1, f2] = ev.data.fechas;
+    const { mayores } = repartirMayores(ev.data.primeros, f1);
+    const { numeros } = ordenarPedrea(ev.data.pedrea, f2);
+    bruto = { mayores, pedrea: numeros, fecha: f2 };
+    ultimoExito = Date.now();
+    recalcular();
+  } catch (e) { console.error(e); }
+  pintarEstado();
+});
+const pedir = () => marco.contentWindow?.postMessage('cargar', '*');
+setInterval(() => { if (!document.hidden) pedir(); pintarEstado(); }, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) pedir(); });
+
+$('comprobar').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const n = $('otro').value;
+  if (!bruto || !/^\d{1,5}$/.test(n)) { $('respuesta').textContent = bruto ? 'Escribe un número de hasta 5 cifras.' : 'Aún no hay resultados cargados.'; return; }
+  const r = evaluar(n, bruto.mayores, new Set(bruto.pedrea));
+  $('respuesta').textContent = r.bruto
+    ? `El ${cinco(n)} tiene ${euros(r.bruto)} al décimo: ${r.premios.map((p) => p.concepto).join(', ')}.`
+    : `El ${cinco(n)} no tiene premio${datos?.completo ? '' : ' de momento'}.`;
+});
+
+aplicarConfig();
+document.body.append(marco);
+</script>
+</body>
+</html>
